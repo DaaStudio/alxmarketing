@@ -62,44 +62,6 @@ header { background: var(--header-bg); color: white; padding: 8px 0; box-shadow:
 .search-bar button { background: var(--primary); border: none; color: white; padding: 0 12px; cursor: pointer; transition: var(--transition); flex-shrink: 0; }
 .search-bar button:hover { background: var(--primary-dark); }
 
-/* DRAWERS */
-.drawer-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.6); z-index: 2000; opacity: 0; visibility: hidden; transition: all 0.3s ease; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
-.drawer-overlay.show { opacity: 1; visibility: visible; }
-.drawer { position: fixed; top: 0; right: -100%; width: 85%; max-width: 360px; height: 100vh; background: var(--card-bg); color: var(--text-color); z-index: 2001; transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; box-shadow: -5px 0 20px rgba(0,0,0,0.3); overflow: hidden; }
-[dir="rtl"] .drawer { right: auto; left: -100%; }
-[dir="rtl"] .drawer.show { right: auto; left: 0; }
-.drawer.show { right: 0; }
-.drawer-header { padding: 16px; background: var(--header-bg); color: white; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
-.drawer-title { font-size: 1.1rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-.drawer-close { background: rgba(255,255,255,0.2); border: none; color: white; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; transition: var(--transition); }
-.drawer-close:hover { background: rgba(255,255,255,0.35); transform: rotate(90deg); }
-.drawer-body { flex: 1; overflow-y: auto; padding: 12px; }
-.drawer-section { background: var(--bg-color); border: 1px solid var(--dark-gray); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
-.drawer-section-title { font-size: 0.85rem; font-weight: 700; color: var(--primary); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
-.drawer-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: var(--bg-color); border: 1px solid var(--dark-gray); border-radius: 10px; margin-bottom: 8px; cursor: pointer; transition: var(--transition); color: var(--text-color); }
-.drawer-item:hover, .drawer-item:active { border-color: var(--primary); transform: translateX(-2px); }
-.drawer-item-left { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; font-weight: 500; }
-.drawer-item-left i { color: var(--primary); width: 20px; text-align: center; }
-.drawer-item-right { color: var(--gray); font-size: 0.75rem; }
-.email-row { display: flex; align-items: center; gap: 8px; background: var(--bg-color); border: 1px solid var(--dark-gray); border-radius: 10px; padding: 8px 12px; margin-bottom: 8px; }
-.email-text { flex: 1; font-size: 0.78rem; color: var(--primary); text-decoration: none; word-break: break-all; }
-.copy-email-btn { background: var(--primary); color: white; border: none; width: 32px; height: 32px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition); flex-shrink: 0; }
-.copy-email-btn:hover { background: var(--primary-dark); }
-.important-notice { background: linear-gradient(135deg, rgba(255,51,102,0.15), rgba(124,92,255,0.15)); border: 1px solid var(--primary); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
-.important-notice-title { color: var(--primary); font-weight: 700; font-size: 0.85rem; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
-.important-notice-text { font-size: 0.75rem; line-height: 1.5; color: var(--text-color); }
-.settings-item { display: flex; justify-content: space-between; align-items: center; padding: 12px; background: var(--bg-color); border: 1px solid var(--dark-gray); border-radius: 10px; margin-bottom: 8px; }
-.settings-item-label { font-size: 0.85rem; font-weight: 500; display: flex; align-items: center; gap: 10px; }
-.settings-item-label i { color: var(--primary); width: 20px; text-align: center; }
-.toggle-switch { position: relative; display: inline-block; width: 50px; height: 26px; flex-shrink: 0; }
-.toggle-switch input { opacity: 0; width: 0; height: 0; }
-.toggle-slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--dark-gray); transition: 0.3s; border-radius: 26px; }
-.toggle-slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 3px; bottom: 3px; background-color: white; transition: 0.3s; border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,0.3); }
-.toggle-switch input:checked + .toggle-slider { background: linear-gradient(135deg, var(--primary), var(--secondary)); }
-.toggle-switch input:checked + .toggle-slider:before { transform: translateX(24px); }
-.language-select { background: var(--bg-color); color: var(--text-color); border: 1px solid var(--dark-gray); padding: 6px 10px; border-radius: 8px; font-size: 0.8rem; cursor: pointer; outline: none; }
-.language-select option { background: var(--card-bg); color: var(--text-color); }
-
 /* HERO & STATUS */
 .hero { background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)), url('https://images.unsplash.com/photo-1607082350899-7e185aa886ae?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'); background-size: cover; background-position: center; color: white; text-align: center; padding: 25px 12px; margin-bottom: 12px; }
 .hero h1 { font-size: 1.1rem; margin-bottom: 5px; }
@@ -197,6 +159,33 @@ header { background: var(--header-bg); color: white; padding: 8px 0; box-shadow:
 .cancel-btn { background: var(--dark-gray); color: var(--text-color); }
 .cancel-btn:hover { opacity: 0.8; }
 
+/* Info & Settings Modal Specifics */
+.info-section { background: var(--bg-color); border: 1px solid var(--dark-gray); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+.info-section-title { font-size: 0.85rem; font-weight: 700; color: var(--primary); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+.info-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: var(--bg-color); border: 1px solid var(--dark-gray); border-radius: 10px; margin-bottom: 8px; cursor: pointer; transition: var(--transition); color: var(--text-color); }
+.info-item:hover, .info-item:active { border-color: var(--primary); transform: translateX(-2px); }
+.info-item-left { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; font-weight: 500; }
+.info-item-left i { color: var(--primary); width: 20px; text-align: center; }
+.info-item-right { color: var(--gray); font-size: 0.75rem; }
+.email-row { display: flex; align-items: center; gap: 8px; background: var(--bg-color); border: 1px solid var(--dark-gray); border-radius: 10px; padding: 8px 12px; margin-bottom: 8px; }
+.email-text { flex: 1; font-size: 0.78rem; color: var(--primary); text-decoration: none; word-break: break-all; }
+.copy-email-btn { background: var(--primary); color: white; border: none; width: 32px; height: 32px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition); flex-shrink: 0; }
+.copy-email-btn:hover { background: var(--primary-dark); }
+.important-notice { background: linear-gradient(135deg, rgba(255,51,102,0.15), rgba(124,92,255,0.15)); border: 1px solid var(--primary); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+.important-notice-title { color: var(--primary); font-weight: 700; font-size: 0.85rem; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+.important-notice-text { font-size: 0.75rem; line-height: 1.5; color: var(--text-color); }
+.settings-item { display: flex; justify-content: space-between; align-items: center; padding: 12px; background: var(--bg-color); border: 1px solid var(--dark-gray); border-radius: 10px; margin-bottom: 8px; }
+.settings-item-label { font-size: 0.85rem; font-weight: 500; display: flex; align-items: center; gap: 10px; }
+.settings-item-label i { color: var(--primary); width: 20px; text-align: center; }
+.toggle-switch { position: relative; display: inline-block; width: 50px; height: 26px; flex-shrink: 0; }
+.toggle-switch input { opacity: 0; width: 0; height: 0; }
+.toggle-slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--dark-gray); transition: 0.3s; border-radius: 26px; }
+.toggle-slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 3px; bottom: 3px; background-color: white; transition: 0.3s; border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+.toggle-switch input:checked + .toggle-slider { background: linear-gradient(135deg, var(--primary), var(--secondary)); }
+.toggle-switch input:checked + .toggle-slider:before { transform: translateX(24px); }
+.language-select { background: var(--bg-color); color: var(--text-color); border: 1px solid var(--dark-gray); padding: 6px 10px; border-radius: 8px; font-size: 0.8rem; cursor: pointer; outline: none; }
+.language-select option { background: var(--card-bg); color: var(--text-color); }
+
 @media (min-width: 480px) { .container { padding: 0 12px; } .products-grid { gap: 10px; } .product-image-container { height: 150px; } .product-title { font-size: 0.8rem; } .current-price { font-size: 0.95rem; } .logo { height: 34px; } }
 @media (min-width: 768px) { .container { padding: 0 15px; } .products-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; } .product-image-container { height: 160px; } .logo { height: 36px; } }
 @media (min-width: 1024px) { .products-grid { grid-template-columns: repeat(4, 1fr); gap: 15px; } .product-image-container { height: 170px; } .logo { height: 40px; } }
@@ -220,102 +209,12 @@ header { background: var(--header-bg); color: white; padding: 8px 0; box-shadow:
                     <input type="text" id="search-input" placeholder="Search products..." data-translate="searchPlaceholder">
                     <button id="search-btn"><i class="fas fa-search"></i></button>
                 </div>
-                <button class="header-icon-btn" id="info-btn" title="Info"><i class="fas fa-info"></i></button>
-                <button class="header-icon-btn" id="settings-btn" title="Settings"><i class="fas fa-cog"></i></button>
+                <button class="header-icon-btn" id="info-btn" title="Info" onclick="openModal('info-modal')"><i class="fas fa-info"></i></button>
+                <button class="header-icon-btn" id="settings-btn" title="Settings" onclick="openModal('settings-modal')"><i class="fas fa-cog"></i></button>
             </div>
         </div>
     </div>
 </header>
-
-<!-- INFO DRAWER -->
-<div class="drawer-overlay" id="info-overlay"></div>
-<div class="drawer" id="info-drawer">
-    <div class="drawer-header">
-        <div class="drawer-title"><i class="fas fa-info-circle"></i><span data-translate="infoTitle">Information</span></div>
-        <button class="drawer-close" id="info-close"><i class="fas fa-times"></i></button>
-    </div>
-    <div class="drawer-body">
-        <div class="drawer-section">
-            <div class="drawer-section-title"><i class="fas fa-bullseye"></i><span data-translate="appPurpose">App Purpose</span></div>
-            <p style="font-size: 0.78rem; line-height: 1.5;" data-translate="appPurposeText">Budget Buddy Shop helps you discover the best products with daily discount codes and deals. Save money on every purchase!</p>
-        </div>
-        <div class="important-notice">
-            <div class="important-notice-title"><i class="fas fa-exclamation-triangle"></i><span data-translate="importantNotice">Important</span></div>
-            <p class="important-notice-text" data-translate="importantNoticeText">Always keep the app updated. Deals and links are updated regularly. Make sure you're using the latest version.</p>
-        </div>
-        <div class="drawer-item" id="rate-app-btn">
-            <div class="drawer-item-left"><i class="fas fa-star"></i><span data-translate="rateApp">Rate App</span></div>
-            <div class="drawer-item-right"><i class="fas fa-chevron-right"></i></div>
-        </div>
-        <div style="margin-bottom: 8px;">
-            <div style="font-size: 0.75rem; color: var(--gray); margin-bottom: 4px; padding: 0 4px;" data-translate="contact">Contact</div>
-            <div class="email-row">
-                <a href="mailto:daastudio42@gmail.com" class="email-text">daastudio42@gmail.com</a>
-                <button class="copy-email-btn" id="copy-email-btn" title="Copy email"><i class="fas fa-copy"></i></button>
-            </div>
-        </div>
-        <div class="drawer-item" id="privacy-btn">
-            <div class="drawer-item-left"><i class="fas fa-shield-alt"></i><span data-translate="privacyPolicy">Privacy Policy</span></div>
-            <div class="drawer-item-right"><i class="fas fa-chevron-right"></i></div>
-        </div>
-        <div class="drawer-item" id="terms-btn">
-            <div class="drawer-item-left"><i class="fas fa-file-contract"></i><span data-translate="termsAndConditions">Terms & Conditions</span></div>
-            <div class="drawer-item-right"><i class="fas fa-chevron-right"></i></div>
-        </div>
-        <div style="text-align: center; padding: 14px 8px; font-size: 0.7rem; color: var(--gray);">
-            <div>Budget Buddy Shop</div>
-            <div>v1.0.0 · © 2026 DaaStudio</div>
-        </div>
-    </div>
-</div>
-
-<!-- SETTINGS DRAWER -->
-<div class="drawer-overlay" id="settings-overlay"></div>
-<div class="drawer" id="settings-drawer">
-    <div class="drawer-header">
-        <div class="drawer-title"><i class="fas fa-cog"></i><span data-translate="settingsTitle">Settings</span></div>
-        <button class="drawer-close" id="settings-close"><i class="fas fa-times"></i></button>
-    </div>
-    <div class="drawer-body">
-        <div class="settings-item">
-            <div class="settings-item-label"><i class="fas fa-globe"></i><span data-translate="language">Language</span></div>
-            <select class="language-select" id="language-select">
-                <option value="en">🇺🇸 English</option>
-                <option value="tr">🇹🇷 Türkçe</option>
-                <option value="es">🇪🇸 Español</option>
-                <option value="fr">🇫🇷 Français</option>
-                <option value="de">🇩🇪 Deutsch</option>
-                <option value="ru">🇷🇺 Русский</option>
-                <option value="ar">🇸🇦 العربية</option>
-                <option value="zh">🇨🇳 中文</option>
-                <option value="ja">🇯🇵 日本語</option>
-            </select>
-        </div>
-        <div class="settings-item">
-            <div class="settings-item-label">
-                <i class="fas fa-moon" id="theme-icon"></i>
-                <span id="theme-label" data-translate="darkMode">Dark Mode</span>
-            </div>
-            <label class="toggle-switch">
-                <input type="checkbox" id="theme-toggle">
-                <span class="toggle-slider"></span>
-            </label>
-        </div>
-        <div class="settings-item">
-            <div class="settings-item-label">
-                <i class="fas fa-play-circle"></i>
-                <div>
-                    <div data-translate="openInMedia">Open in Media</div>
-                    <div style="font-size: 0.65rem; color: var(--gray); font-weight: 400;" data-translate="openInMediaDesc">Open links in external media/browser apps</div>
-                </div>
-            </div>
-            <label class="toggle-switch">
-                <input type="checkbox" id="open-in-media-toggle" checked>
-                <span class="toggle-slider"></span>
-            </label>
-        </div>
-    </div>
-</div>
 
 <!-- HERO -->
 <section class="hero">
@@ -373,12 +272,104 @@ header { background: var(--header-bg); color: white; padding: 8px 0; box-shadow:
     </div>
 </div>
 
+<!-- INFO MODAL -->
+<div class="modal-overlay" id="info-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 class="modal-title"><i class="fas fa-info-circle"></i> <span data-translate="infoTitle">Information</span></h3>
+            <button class="modal-close" onclick="closeModal('info-modal')"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body padded">
+            <div class="info-section">
+                <div class="info-section-title"><i class="fas fa-bullseye"></i> <span data-translate="appPurpose">App Purpose</span></div>
+                <p style="font-size: 0.78rem; line-height: 1.5;" data-translate="appPurposeText">Budget Buddy Shop helps you discover the best products with daily discount codes and deals. Save money on every purchase!</p>
+            </div>
+            <div class="important-notice">
+                <div class="important-notice-title"><i class="fas fa-exclamation-triangle"></i> <span data-translate="importantNotice">Important</span></div>
+                <p class="important-notice-text" data-translate="importantNoticeText">Always keep the app updated. Deals and links are updated regularly. Make sure you're using the latest version.</p>
+            </div>
+            <div class="info-item" onclick="rateApp()">
+                <div class="info-item-left"><i class="fas fa-star"></i> <span data-translate="rateApp">Rate App</span></div>
+                <div class="info-item-right"><i class="fas fa-chevron-right"></i></div>
+            </div>
+            <div style="margin-bottom: 8px;">
+                <div style="font-size: 0.75rem; color: var(--gray); margin-bottom: 4px; padding: 0 4px;" data-translate="contact">Contact</div>
+                <div class="email-row">
+                    <a href="mailto:daastudio42@gmail.com" class="email-text">daastudio42@gmail.com</a>
+                    <button class="copy-email-btn" onclick="copyEmail(event)" title="Copy email"><i class="fas fa-copy"></i></button>
+                </div>
+            </div>
+            <div class="info-item" onclick="openModal('privacy-modal'); closeModal('info-modal');">
+                <div class="info-item-left"><i class="fas fa-shield-alt"></i> <span data-translate="privacyPolicy">Privacy Policy</span></div>
+                <div class="info-item-right"><i class="fas fa-chevron-right"></i></div>
+            </div>
+            <div class="info-item" onclick="openModal('terms-modal'); closeModal('info-modal');">
+                <div class="info-item-left"><i class="fas fa-file-contract"></i> <span data-translate="termsAndConditions">Terms & Conditions</span></div>
+                <div class="info-item-right"><i class="fas fa-chevron-right"></i></div>
+            </div>
+            <div style="text-align: center; padding: 14px 8px; font-size: 0.7rem; color: var(--gray);">
+                <div>Budget Buddy Shop</div>
+                <div>v1.0.0 · © 2026 DaaStudio</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SETTINGS MODAL -->
+<div class="modal-overlay" id="settings-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 class="modal-title"><i class="fas fa-cog"></i> <span data-translate="settingsTitle">Settings</span></h3>
+            <button class="modal-close" onclick="closeModal('settings-modal')"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body padded">
+            <div class="settings-item">
+                <div class="settings-item-label"><i class="fas fa-globe"></i> <span data-translate="language">Language</span></div>
+                <select class="language-select" id="language-select" onchange="changeLanguage(this.value)">
+                    <option value="en">🇺🇸 English</option>
+                    <option value="tr">🇹🇷 Türkçe</option>
+                    <option value="es">🇪🇸 Español</option>
+                    <option value="fr">🇫🇷 Français</option>
+                    <option value="de">🇩🇪 Deutsch</option>
+                    <option value="ru">🇷🇺 Русский</option>
+                    <option value="ar">🇸🇦 العربية</option>
+                    <option value="zh">🇨🇳 中文</option>
+                    <option value="ja">🇯🇵 日本語</option>
+                </select>
+            </div>
+            <div class="settings-item">
+                <div class="settings-item-label">
+                    <i class="fas fa-moon" id="theme-icon"></i>
+                    <span id="theme-label" data-translate="darkMode">Dark Mode</span>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="theme-toggle" onchange="toggleTheme()">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            <div class="settings-item">
+                <div class="settings-item-label">
+                    <i class="fas fa-play-circle"></i>
+                    <div>
+                        <div id="open-mode-label" data-translate="openInMedia">Open in Media</div>
+                        <div style="font-size: 0.65rem; color: var(--gray); font-weight: 400;" id="open-mode-desc" data-translate="openInMediaDesc">Open links in external media/browser apps</div>
+                    </div>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="open-in-media-toggle" checked onchange="toggleOpenInMedia(this)">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- CATEGORIES MODAL -->
 <div class="modal-overlay" id="categories-modal">
     <div class="modal-content">
         <div class="modal-header">
             <h3 class="modal-title"><i class="fas fa-th-large"></i> <span data-translate="allCategoriesModal">All Categories</span></h3>
-            <button class="modal-close" id="modal-close"><i class="fas fa-times"></i></button>
+            <button class="modal-close" onclick="closeModal('categories-modal')"><i class="fas fa-times"></i></button>
         </div>
         <div class="modal-body">
             <ul class="categories-modal-list" id="categories-modal-list"></ul>
@@ -391,13 +382,13 @@ header { background: var(--header-bg); color: white; padding: 8px 0; box-shadow:
     <div class="modal-content confirmation-content">
         <div class="modal-header">
             <h3 class="modal-title"><i class="fas fa-exclamation-triangle"></i> <span data-translate="confirmationTitle">Are you sure?</span></h3>
-            <button class="modal-close" id="confirmation-close"><i class="fas fa-times"></i></button>
+            <button class="modal-close" onclick="closeModal('confirmation-modal')"><i class="fas fa-times"></i></button>
         </div>
         <div class="confirmation-body">
             <p class="confirmation-message" data-translate="confirmationMessage">Are you sure you want to clear all your favorite products? This action cannot be undone.</p>
             <div class="confirmation-actions">
-                <button class="cancel-btn" id="cancel-clear" data-translate="cancelButton">No</button>
-                <button class="confirm-btn" id="confirm-clear" data-translate="confirmButton">Yes</button>
+                <button class="cancel-btn" onclick="closeModal('confirmation-modal')" data-translate="cancelButton">No</button>
+                <button class="confirm-btn" onclick="clearAllFavorites()" data-translate="confirmButton">Yes</button>
             </div>
         </div>
     </div>
@@ -408,7 +399,7 @@ header { background: var(--header-bg); color: white; padding: 8px 0; box-shadow:
     <div class="modal-content">
         <div class="modal-header">
             <h3 class="modal-title"><i class="fas fa-shield-alt"></i> <span data-translate="privacyPolicy">Privacy Policy</span></h3>
-            <button class="modal-close" id="privacy-close"><i class="fas fa-times"></i></button>
+            <button class="modal-close" onclick="closeModal('privacy-modal')"><i class="fas fa-times"></i></button>
         </div>
         <div class="modal-body padded">
             <div class="text-modal-content" id="privacy-content"></div>
@@ -421,7 +412,7 @@ header { background: var(--header-bg); color: white; padding: 8px 0; box-shadow:
     <div class="modal-content">
         <div class="modal-header">
             <h3 class="modal-title"><i class="fas fa-file-contract"></i> <span data-translate="termsAndConditions">Terms & Conditions</span></h3>
-            <button class="modal-close" id="terms-close"><i class="fas fa-times"></i></button>
+            <button class="modal-close" onclick="closeModal('terms-modal')"><i class="fas fa-times"></i></button>
         </div>
         <div class="modal-body padded">
             <div class="text-modal-content" id="terms-content"></div>
@@ -435,506 +426,218 @@ header { background: var(--header-bg); color: white; padding: 8px 0; box-shadow:
 ================================================================ */
 const translations = {
     en: {
-        searchPlaceholder: "Search products...",
-        heroTitle: "Best Discounts",
-        heroSubtitle: "Discover the most popular products with daily discount codes!",
-        loadingProducts: "Loading",
-        loadingDescription: "Products preparing...",
-        loadingMore: "Loading more products...",
-        allCategories: "All Categories",
-        allCategoriesModal: "All Categories",
-        filterFavorites: "Favorites",
-        sortDefault: "Sort",
-        sortPriceLow: "Price ↑",
-        sortPriceHigh: "Price ↓",
-        sortDiscount: "Discount",
-        sortRating: "Rating",
-        favoritesCount: "Total {count} favorite products",
-        clearAllFavorites: "Clear All Favorites",
-        noFavoritesTitle: "You don't have any favorite products yet",
-        noFavoritesDescription: "Click the heart icon next to products you like to add them to favorites.",
-        endOfResultsTitle: "You've viewed all products!",
-        endOfResultsDescription: "You've viewed all listed products. Try a different category or filter for more results.",
-        noProductsFound: "No products found.",
-        discountCode: "Code:",
-        buyNow: "Buy Now",
-        confirmationTitle: "Are you sure?",
-        confirmationMessage: "Are you sure you want to clear all your favorite products? This action cannot be undone.",
-        cancelButton: "No",
-        confirmButton: "Yes",
-        addedToFavorites: "Added to favorites",
-        removedFromFavorites: "Removed from favorites",
-        allFavoritesCleared: "All favorites cleared",
-        shareText: "Check this product!",
-        codeCopied: "Code copied",
-        copyFailed: "Copy failed!",
-        emailCopied: "Email copied!",
-        homePage: "Home Page (Smart Links)",
-        infoTitle: "Information",
-        appPurpose: "App Purpose",
-        appPurposeText: "Budget Buddy Shop helps you discover the best products with daily discount codes and deals. Save money on every purchase!",
-        importantNotice: "Important",
-        importantNoticeText: "Always keep the app updated. Deals and links are updated regularly. Make sure you're using the latest version.",
-        rateApp: "Rate App",
-        contact: "Contact",
-        privacyPolicy: "Privacy Policy",
-        termsAndConditions: "Terms & Conditions",
-        settingsTitle: "Settings",
-        language: "Language",
-        darkMode: "Dark Mode",
-        lightMode: "Light Mode",
-        openInMedia: "Open in Media",
-        openInMediaDesc: "Open links in external media/browser apps",
-        otherCategory: "Other",
-        imageLoading: "Loading...",
+        searchPlaceholder: "Search products...", heroTitle: "Best Discounts", heroSubtitle: "Discover the most popular products with daily discount codes!",
+        loadingProducts: "Loading", loadingDescription: "Products preparing...", loadingMore: "Loading more products...",
+        allCategories: "All Categories", allCategoriesModal: "All Categories", filterFavorites: "Favorites",
+        sortDefault: "Sort", sortPriceLow: "Price ↑", sortPriceHigh: "Price ↓", sortDiscount: "Discount", sortRating: "Rating",
+        favoritesCount: "Total {count} favorite products", clearAllFavorites: "Clear All Favorites",
+        noFavoritesTitle: "You don't have any favorite products yet", noFavoritesDescription: "Click the heart icon next to products you like to add them to favorites.",
+        endOfResultsTitle: "You've viewed all products!", endOfResultsDescription: "You've viewed all listed products. Try a different category or filter for more results.",
+        noProductsFound: "No products found.", discountCode: "Code:", buyNow: "Buy Now",
+        confirmationTitle: "Are you sure?", confirmationMessage: "Are you sure you want to clear all your favorite products? This action cannot be undone.",
+        cancelButton: "No", confirmButton: "Yes",
+        addedToFavorites: "Added to favorites", removedFromFavorites: "Removed from favorites", allFavoritesCleared: "All favorites cleared",
+        shareText: "Check this product!", codeCopied: "Code copied", copyFailed: "Copy failed!", emailCopied: "Email copied!",
+        homePage: "Home Page (Smart Links)", infoTitle: "Information",
+        appPurpose: "App Purpose", appPurposeText: "Budget Buddy Shop helps you discover the best products with daily discount codes and deals. Save money on every purchase!",
+        importantNotice: "Important", importantNoticeText: "Always keep the app updated. Deals and links are updated regularly. Make sure you're using the latest version.",
+        rateApp: "Rate App", contact: "Contact", privacyPolicy: "Privacy Policy", termsAndConditions: "Terms & Conditions",
+        settingsTitle: "Settings", language: "Language", darkMode: "Dark Mode", lightMode: "Light Mode",
+        openInMedia: "Open in Media", openInMediaDesc: "Open links in external media/browser apps",
+        openInApp: "Open in App", openInAppDesc: "Open links in native app",
+        otherCategory: "Other", imageLoading: "Loading...",
         privacyContent: `<h3>Privacy Policy</h3><p>Last updated: 2025-12-20</p><p>[Developer/Company name] built the Budget Buddy Shop app as a free app. This SERVICE is provided by [Developer/Company name] at no cost and is intended for use as is. This page is used to inform visitors regarding our policies with the collection, use, and disclosure of Personal Information if anyone decided to use our Service.</p><p>If you choose to use our Service, then you agree to the collection and use of information in relation to this policy. The Personal Information that we collect is used for providing and improving the Service. We will not use or share your information with anyone except as described in this Privacy Policy.</p><h3>Information Collection and Use</h3><p>For a better experience, while using our Service, we may require you to provide us with certain personally identifiable information. The information that we request will be retained on your device and is not collected by us in any way. The app does use third party services that may collect information used to identify you.</p><h3>Log Data</h3><p>We want to inform you that whenever you use our Service, in a case of an error in the app we collect data and information (through third party products) on your phone called Log Data. This Log Data may include information such as your device Internet Protocol ("IP") address, device name, operating system version, the configuration of the app when utilizing our Service, the time and date of your use of the Service, and other statistics.</p><h3>Cookies</h3><p>Cookies are files with a small amount of data that are commonly used as anonymous unique identifiers. These are sent to your browser from the websites that you visit and are stored on your device's internal memory. This Service does not use these "cookies" explicitly. However, the app may use third party code and libraries that use "cookies" to collect information and improve their services.</p><h3>Service Providers</h3><p>We may employ third-party companies and individuals due to the following reasons: To facilitate our Service; To provide the Service on our behalf; To perform Service-related services; or To assist us in analyzing how our Service is used.</p><h3>Security</h3><p>Budget Buddy Shop app maker and makers are not responsible for any liability and damages. All responsibility belongs to the user. We value your trust in providing us your Personal Information, thus we are striving to use commercially acceptable means of protecting it. But remember that no method of transmission over the internet, or method of electronic storage is 100% secure and reliable, and we cannot guarantee its absolute security.</p><h3>Links to Other Sites</h3><p>This Service may contain links to other sites. If you click on a third-party link, you will be directed to that site. Note that these external sites are not operated by us. Therefore, we strongly advise you to review the Privacy Policy of these websites.</p><h3>Children's Privacy</h3><p>These Services do not address anyone under the age of 13. We do not knowingly collect personally identifiable information from children under 13 years of age. In the case we discover that a child under 13 has provided us with personal information, we immediately delete this from our servers.</p><h3>Changes to This Privacy Policy</h3><p>We may update our Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes. We will notify you of any changes by posting the new Privacy Policy on this page. This policy is effective as of 2025-12-20.</p><h3>Contact Us</h3><p>If you have any questions or suggestions about our Privacy Policy, do not hesitate to contact us at daastudio42@gmail.com.`,
         termsContent: `<h3>Terms & Conditions</h3><p>Last updated: 2025-12-20</p><p>By downloading or using the app, these terms will automatically apply to you – you should make sure therefore that you read them carefully before using the app. Budget Buddy Shop app maker and makers are not responsible for any liability and damages. All responsibility belongs to the user. You're not allowed to copy, or modify the app, any part of the app, or our trademarks in any way. You're not allowed to attempt to extract the source code of the app, and you also shouldn't try to translate the app into other languages, or make derivative versions. The app itself, and all the trade marks, copyright, database rights and other intellectual property rights related to it, still belong to [Developer/Company name].</p><p>The Budget Buddy Shop app stores and processes personal data that you have provided to us, in order to provide our Service. It's your responsibility to keep your phone and access to the app secure. We therefore recommend that you do not jailbreak or root your phone, which is the process of removing software restrictions and limitations imposed by the official operating system of your device.</p><p>The app does use third party services that declare their own Terms and Conditions.</p><p>You should be aware that there are certain things that [Developer/Company name] will not take responsibility for. Certain functions of the app will require the app to have an active internet connection. The connection can be Wi-Fi, or provided by your mobile network provider, but [Developer/Company name] cannot take responsibility for the app not working at full functionality if you don't have access to Wi-Fi, and you don't have any of your data allowance left.</p><p>With respect to [Developer/Company name]'s responsibility for your use of the app, when you're using the app, it's important to bear in mind that although we endeavour to ensure that it is updated and correct at all times, we do rely on third parties to provide information to us so that we can make it available to you. [Developer/Company name] accepts no liability for any loss, direct or indirect, you experience as a result of relying wholly on this functionality of the app.</p><h3>Changes to This Terms and Conditions</h3><p>We may update our Terms and Conditions from time to time. Thus, you are advised to review this page periodically for any changes. We will notify you of any changes by posting the new Terms and Conditions on this page. These terms and conditions are effective as of 2025-12-20.</p><h3>Contact Us</h3><p>If you have any questions or suggestions about our Terms and Conditions, do not hesitate to contact us at daastudio42@gmail.com.`
     },
     tr: {
-        searchPlaceholder: "Ürün ara...",
-        heroTitle: "En İyi İndirimler",
-        heroSubtitle: "Günlük indirim kodları ile popüler ürünleri keşfet!",
-        loadingProducts: "Yükleniyor",
-        loadingDescription: "Ürünler hazırlanıyor...",
-        loadingMore: "Daha fazla ürün yükleniyor...",
-        allCategories: "Tüm Kategoriler",
-        allCategoriesModal: "Tüm Kategoriler",
-        filterFavorites: "Favoriler",
-        sortDefault: "Sırala",
-        sortPriceLow: "Fiyat ↑",
-        sortPriceHigh: "Fiyat ↓",
-        sortDiscount: "İndirim",
-        sortRating: "Puan",
-        favoritesCount: "Toplam {count} favori ürün",
-        clearAllFavorites: "Tüm Favorileri Temizle",
-        noFavoritesTitle: "Henüz favori ürününüz yok",
-        noFavoritesDescription: "Beğendiğiniz ürünlerin yanındaki kalp ikonuna tıklayarak favorilere ekleyin.",
-        endOfResultsTitle: "Tüm ürünleri görüntülediniz!",
-        endOfResultsDescription: "Listelenen tüm ürünleri görüntülediniz. Daha fazla sonuç için farklı bir kategori deneyin.",
-        noProductsFound: "Ürün bulunamadı.",
-        discountCode: "Kod:",
-        buyNow: "Satın Al",
-        confirmationTitle: "Emin misiniz?",
-        confirmationMessage: "Tüm favori ürünlerinizi silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.",
-        cancelButton: "Hayır",
-        confirmButton: "Evet",
-        addedToFavorites: "Favorilere eklendi",
-        removedFromFavorites: "Favorilerden çıkarıldı",
-        allFavoritesCleared: "Tüm favoriler temizlendi",
-        shareText: "Bu ürünü inceleyin!",
-        codeCopied: "Kod kopyalandı",
-        copyFailed: "Kopyalama başarısız!",
-        emailCopied: "E-posta kopyalandı!",
-        homePage: "Ana Sayfa (Akıllı Bağlantılar)",
-        infoTitle: "Bilgi",
-        appPurpose: "Uygulama Amacı",
-        appPurposeText: "Budget Buddy Shop, günlük indirim kodları ve fırsatlarla en iyi ürünleri keşfetmenize yardımcı olur. Her alışverişte tasarruf edin!",
-        importantNotice: "Önemli",
-        importantNoticeText: "Uygulamayı her zaman güncel tutun. Fırsatlar ve bağlantılar düzenli olarak güncellenir. En son sürümü kullandığınızdan emin olun.",
-        rateApp: "Uygulamayı Puanla",
-        contact: "İletişim",
-        privacyPolicy: "Gizlilik Politikası",
-        termsAndConditions: "Şartlar ve Koşullar",
-        settingsTitle: "Ayarlar",
-        language: "Dil",
-        darkMode: "Koyu Mod",
-        lightMode: "Açık Mod",
-        openInMedia: "Medyada Aç",
-        openInMediaDesc: "Bağlantıları harici medya/tarayıcı uygulamalarında aç",
-        otherCategory: "Diğer",
-        imageLoading: "Yükleniyor...",
+        searchPlaceholder: "Ürün ara...", heroTitle: "En İyi İndirimler", heroSubtitle: "Günlük indirim kodları ile popüler ürünleri keşfet!",
+        loadingProducts: "Yükleniyor", loadingDescription: "Ürünler hazırlanıyor...", loadingMore: "Daha fazla ürün yükleniyor...",
+        allCategories: "Tüm Kategoriler", allCategoriesModal: "Tüm Kategoriler", filterFavorites: "Favoriler",
+        sortDefault: "Sırala", sortPriceLow: "Fiyat ↑", sortPriceHigh: "Fiyat ↓", sortDiscount: "İndirim", sortRating: "Puan",
+        favoritesCount: "Toplam {count} favori ürün", clearAllFavorites: "Tüm Favorileri Temizle",
+        noFavoritesTitle: "Henüz favori ürününüz yok", noFavoritesDescription: "Beğendiğiniz ürünlerin yanındaki kalp ikonuna tıklayarak favorilere ekleyin.",
+        endOfResultsTitle: "Tüm ürünleri görüntülediniz!", endOfResultsDescription: "Listelenen tüm ürünleri görüntülediniz. Daha fazla sonuç için farklı bir kategori deneyin.",
+        noProductsFound: "Ürün bulunamadı.", discountCode: "Kod:", buyNow: "Satın Al",
+        confirmationTitle: "Emin misiniz?", confirmationMessage: "Tüm favori ürünlerinizi silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.",
+        cancelButton: "Hayır", confirmButton: "Evet",
+        addedToFavorites: "Favorilere eklendi", removedFromFavorites: "Favorilerden çıkarıldı", allFavoritesCleared: "Tüm favoriler temizlendi",
+        shareText: "Bu ürünü inceleyin!", codeCopied: "Kod kopyalandı", copyFailed: "Kopyalama başarısız!", emailCopied: "E-posta kopyalandı!",
+        homePage: "Ana Sayfa (Akıllı Bağlantılar)", infoTitle: "Bilgi",
+        appPurpose: "Uygulama Amacı", appPurposeText: "Budget Buddy Shop, günlük indirim kodları ve fırsatlarla en iyi ürünleri keşfetmenize yardımcı olur. Her alışverişte tasarruf edin!",
+        importantNotice: "Önemli", importantNoticeText: "Uygulamayı her zaman güncel tutun. Fırsatlar ve bağlantılar düzenli olarak güncellenir. En son sürümü kullandığınızdan emin olun.",
+        rateApp: "Uygulamayı Puanla", contact: "İletişim", privacyPolicy: "Gizlilik Politikası", termsAndConditions: "Şartlar ve Koşullar",
+        settingsTitle: "Ayarlar", language: "Dil", darkMode: "Koyu Mod", lightMode: "Açık Mod",
+        openInMedia: "Medyada Aç", openInMediaDesc: "Bağlantıları harici medya/tarayıcı uygulamalarında aç",
+        openInApp: "Uygulamada Aç", openInAppDesc: "Bağlantıları yerel uygulamada aç",
+        otherCategory: "Diğer", imageLoading: "Yükleniyor...",
         privacyContent: `<h3>Gizlilik Politikası</h3><p>Son güncelleme: 2025-12-20</p><p>Geliştirici, Budget Buddy Shop uygulamasını ücretsiz bir uygulama olarak geliştirdi. Bu HİZMET, Geliştirici tarafından ücretsiz olarak sağlanmaktadır ve olduğu gibi kullanılmak üzere tasarlanmıştır. Bu sayfa, Hizmetimizi kullanmaya karar veren herhangi bir kişinin Kişisel Bilgilerin toplanması, kullanılması ve ifşa edilmesi ile ilgili politikalarımız hakkında ziyaretçileri bilgilendirmek için kullanılır.</p><p>Hizmetimizi kullanmayı seçerseniz, bu politikayla ilgili olarak bilgilerin toplanmasını ve kullanılmasını kabul etmiş olursunuz. Topladığımız Kişisel Bilgiler, Hizmeti sağlamak ve geliştirmek için kullanılır. Bilgilerinizi, bu Gizlilik Politikasında açıklandığı durumlar haricinde kimseyle kullanmayacağız veya paylaşmayacağız.</p><h3>Bilgi Toplama ve Kullanım</h3><p>Hizmetimizi kullanırken daha iyi bir deneyim için, bize belirli kişisel olarak tanımlanabilir bilgiler sağlamanızı isteyebiliriz. İstediğimiz bilgiler cihazınızda tutulur ve bizim tarafımızdan hiçbir şekilde toplanmaz. Uygulama, sizi tanımlamak için kullanılabilecek bilgileri toplayabilecek üçüncü taraf hizmetlerini kullanır.</p><h3>Günlük Verileri (Log Data)</h3><p>Hizmetimizi her kullandığınızda, uygulamada bir hata olması durumunda, telefonunuzda Günlük Verileri (Log Data) adlı verileri ve bilgileri (üçüncü taraf ürünleri aracılığıyla) topladığımızı size bildirmek isteriz. Bu Günlük Verileri, cihazınızın İnternet Protokolü ("IP") adresi, cihaz adı, işletim sistemi sürümü, Hizmetimizi kullanırken uygulamanın yapılandırması, Hizmeti kullanımınızın zamanı ve tarihi ve diğer istatistikler gibi bilgileri içerebilir.</p><h3>Çerezler (Cookies)</h3><p>Çerezler, genellikle anonim benzersiz tanımlayıcılar olarak kullanılan küçük miktarlarda veri içeren dosyalardır. Ziyaret ettiğiniz web sitelerinden tarayıcınıza gönderilir ve cihazınızın dahili hafızasında saklanır. Bu Hizmet bu "çerezleri" açıkça kullanmaz. Ancak, uygulama, hizmetlerini toplamak ve iyileştirmek için "çerezleri" kullanan üçüncü taraf kodlarını ve kütüphanelerini kullanabilir.</p><h3>Hizmet Sağlayıcılar</h3><p>Hizmetimizi kolaylaştırmak, Hizmeti bizim adımıza sağlamak, Hizmetle ilgili hizmetleri gerçekleştirmek veya Hizmetimizin nasıl kullanıldığını analiz etmemize yardımcı olmak için üçüncü taraf şirketleri ve bireyleri istihdam edebiliriz.</p><h3>Güvenlik</h3><p>Budget Buddy Shop uygulama yapımcıları herhangi bir sorumluluk ve zarardan sorumlu değildir. Tüm sorumluluk kullanıcıya aittir. Kişisel Bilgilerinizi bize sağlama konusundaki güveninize değer veriyoruz, bu nedenle onu korumak için ticari olarak kabul edilebilir yöntemler kullanmaya çalışıyoruz. Ancak internet üzerinden iletim veya elektronik depolama yönteminin %100 güvenli ve güvenilir olmadığını ve mutlak güvenliğini garanti edemeyeceğimizi unutmayın.</p><h3>Diğer Sitelere Bağlantılar</h3><p>Bu Hizmet, diğer sitelere bağlantılar içerebilir. Üçüncü taraf bir bağlantıya tıklarsanız, o siteye yönlendirileceksiniz. Bu harici sitelerin bizim tarafımızdan işletilmediğini unutmayın. Bu nedenle, bu web sitelerinin Gizlilik Politikasını incelemenizi şiddetle tavsiye ederiz.</p><h3>Çocukların Gizliliği</h3><p>Bu Hizmetler, 13 yaşın altındaki hiç kimseye hitap etmez. 13 yaşın altındaki çocuklardan bilerek kişisel olarak tanımlanabilir bilgi toplamayız. 13 yaşın altındaki bir çocuğun bize kişisel bilgi sağladığını keşfetmemiz durumunda, bunu derhal sunucularımızdan sileriz.</p><h3>Bu Gizlilik Politikasında Değişiklikler</h3><p>Gizlilik Politikamızı zaman zaman güncelleyebiliriz. Bu nedenle, bu sayfayı herhangi bir değişiklik için periyodik olarak incelemeniz tavsiye edilir. Yeni Gizlilik Politikasını bu sayfada yayınlayarak herhangi bir değişikliği size bildireceğiz. Bu politika 2025-12-20 tarihinden itibaren geçerlidir.</p><h3>Bize Ulaşın</h3><p>Gizlilik Politikamız hakkında herhangi bir sorunuz veya öneriniz varsa, lütfen daastudio42@gmail.com adresinden bizimle iletişime geçmekten çekinmeyin.`,
-        termsContent: `<h3>Şartlar ve Koşullar</h3><p>Son güncelleme: 2025-12-20</p><p>Uygulamayı indirerek veya kullanarak, bu şartlar otomatik olarak size uygulanacaktır – bu nedenle uygulamayı kullanmadan önce dikkatlice okuduğunuzdan emin olmalısınız. Budget Buddy Shop uygulaması geliştiricisi ve yapımcıları herhangi bir sorumluluk ve zarardan sorumlu değildir. Tüm sorumluluk kullanıcıya aittir.</p><p>Uygulamayı, uygulamanın herhangi bir bölümünü veya ticari markalarımızı hiçbir şekilde kopyalamanıza veya değiştirmenize izin verilmez. Uygulamanın kaynak kodunu çıkarmaya çalışmanıza izin verilmez ve ayrıca uygulamayı diğer dillere çevirmeye veya türev sürümler oluşturmaya çalışmamalısınız. Uygulamanın kendisi ve buna ilişkin tüm ticari markalar, telif hakları, veri tabanı hakları ve diğer fikri mülkiyet hakları Geliştiriciye aittir.</p><p>Budget Buddy Shop uygulaması, Hizmetimizi sağlamak amacıyla bize sağladığınız kişisel verileri saklar ve işler. Telefonunuzu ve uygulamaya erişiminizi güvende tutmak sizin sorumluluğunuzdadır. Bu nedenle, cihazınızın resmi işletim sistemi tarafından getirilen yazılım kısıtlamalarını ve sınırlamalarını kaldırma işlemi olan telefonunuzu jailbreak veya root yapmamanızı öneririz.</p><p>Uygulama, kendi Şartlar ve Koşullarını beyan eden üçüncü taraf hizmetlerini kullanır.</p><p>Geliştiricinin sorumluluk almayacağı belirli şeyler olduğunu bilmelisiniz. Uygulamanın belirli işlevleri, uygulamanın aktif bir internet bağlantısına sahip olmasını gerektirecektir. Bağlantı Wi-Fi olabilir veya mobil ağ sağlayıcınız tarafından sağlanabilir, ancak Wi-Fi erişiminiz yoksa ve veri kotanız kalmadıysa, uygulamanın tam işlevsellikte çalışmamasından Geliştirici sorumlu tutulamaz.</p><p>Uygulamayı kullanırken, cihazınızın şarjlı kalmasını sağlamanız gerekir - pili biterse ve Hizmetten yararlanmak için açamazsanız, Geliştirici sorumluluk kabul edemez.</p><h3>Bu Şartlar ve Koşullarda Değişiklikler</h3><p>Şartlar ve Koşullarımızı zaman zaman güncelleyebiliriz. Bu nedenle, bu sayfayı herhangi bir değişiklik için periyodik olarak incelemeniz tavsiye edilir. Yeni Şartlar ve Koşulları bu sayfada yayınlayarak herhangi bir değişikliği size bildireceğiz. Bu şartlar ve koşullar 2025-12-20 tarihinden itibaren geçerlidir.</p><h3>Bize Ulaşın</h3><p>Şartlar ve Koşullarımız hakkında herhangi bir sorunuz veya öneriniz varsa, lütfen daastudio42@gmail.com adresinden bizimle iletişime geçmekten çekinmeyin.`
+        termsContent: `<h3>Şartlar ve Koşullar</h3><p>Son güncelleme: 2025-12-20</p><p>Uygulamayı indirerek veya kullanarak, bu şartlar otomatik olarak size uygulanacaktır – bu nedenle uygulamayı kullanmadan önce dikkatlice okuduğunuzdan emin olmalısınız. Budget Buddy Shop uygulaması geliştiricisi ve yapımcıları herhangi bir sorumluluk ve zarardan sorumlu değildir. Tüm sorumluluk kullanıcıya aittir.</p><p>Uygulamayı, uygulamanın herhangi bir bölümünü veya ticari markalarımızı hiçbir şekilde kopyalamanıza veya değiştirmenize izin verilmez. Uygulamanın kaynak kodunu çıkarmaya çalışmanıza izin verilmez ve ayrıca uygulamayı diğer dillere çevirmeye veya türev sürümler oluşturmaya çalışmamalısınız. Uygulamanın kendisi ve buna ilişkin tüm ticari markalar, telif hakları, veri tabanı hakları ve diğer fikri mülkiyet hakları Geliştiriciye aittir.</p><p>Budget Buddy Shop uygulaması, Hizmetimizi sağlamak amacıyla bize sağladığınız kişisel verileri saklar ve işler. Telefonunuzu ve uygulamaya erişiminizi güvende tutmak sizin sorumluluğunuzdadır. Bu nedenle, cihazınızın resmi işletim sistemi tarafından getirilen yazılım kısıtlamalarını ve sınırlamalarını kaldırma işlemi olan telefonunuzu jailbreak veya root yapmamanızı öneririz. Bu, telefonunuzu kötü amaçlı yazılımlara/virüslere/kötü amaçlı programlara karşı savunmasız hale getirebilir, telefonunuzun güvenlik özelliklerini tehlikeye atabilir ve uygulamanın düzgün veya hiç çalışmamasına neden olabilir.</p><p>Uygulama, kendi Şartlar ve Koşullarını beyan eden üçüncü taraf hizmetlerini kullanır.</p><p>Geliştiricinin sorumluluk almayacağı belirli şeyler olduğunu bilmelisiniz. Uygulamanın belirli işlevleri, uygulamanın aktif bir internet bağlantısına sahip olmasını gerektirecektir. Bağlantı Wi-Fi olabilir veya mobil ağ sağlayıcınız tarafından sağlanabilir, ancak Wi-Fi erişiminiz yoksa ve veri kotanız kalmadıysa, uygulamanın tam işlevsellikte çalışmamasından Geliştirici sorumlu tutulamaz.</p><p>Uygulamayı kullanırken, cihazınızın şarjlı kalmasını sağlamanız gerekir - pili biterse ve Hizmetten yararlanmak için açamazsanız, Geliştirici sorumluluk kabul edemez.</p><h3>Bu Şartlar ve Koşullarda Değişiklikler</h3><p>Şartlar ve Koşullarımızı zaman zaman güncelleyebiliriz. Bu nedenle, bu sayfayı herhangi bir değişiklik için periyodik olarak incelemeniz tavsiye edilir. Yeni Şartlar ve Koşulları bu sayfada yayınlayarak herhangi bir değişikliği size bildireceğiz. Bu şartlar ve koşullar 2025-12-20 tarihinden itibaren geçerlidir.</p><h3>Bize Ulaşın</h3><p>Şartlar ve Koşullarımız hakkında herhangi bir sorunuz veya öneriniz varsa, lütfen daastudio42@gmail.com adresinden bizimle iletişime geçmekten çekinmeyin.`
     },
     es: {
-        searchPlaceholder: "Buscar productos...",
-        heroTitle: "Mejores Descuentos",
-        heroSubtitle: "¡Descubre los productos más populares con códigos de descuento diarios!",
-        loadingProducts: "Cargando",
-        loadingDescription: "Productos preparándose...",
-        loadingMore: "Cargando más productos...",
-        allCategories: "Todas las Categorías",
-        allCategoriesModal: "Todas las Categorías",
-        filterFavorites: "Favoritos",
-        sortDefault: "Ordenar",
-        sortPriceLow: "Precio ↑",
-        sortPriceHigh: "Precio ↓",
-        sortDiscount: "Descuento",
-        sortRating: "Puntuación",
-        favoritesCount: "Total {count} productos favoritos",
-        clearAllFavorites: "Borrar Todos los Favoritos",
-        noFavoritesTitle: "Aún no tienes productos favoritos",
-        noFavoritesDescription: "Haz clic en el icono de corazón junto a los productos que te gusten para añadirlos a favoritos.",
-        endOfResultsTitle: "¡Has visto todos los productos!",
-        endOfResultsDescription: "Has visto todos los productos listados. Prueba una categoría diferente para más resultados.",
-        noProductsFound: "No se encontraron productos.",
-        discountCode: "Código:",
-        buyNow: "Comprar",
-        confirmationTitle: "¿Estás seguro?",
-        confirmationMessage: "¿Estás seguro de que quieres borrar todos tus productos favoritos? Esta acción no se puede deshacer.",
-        cancelButton: "No",
-        confirmButton: "Sí",
-        addedToFavorites: "Añadido a favoritos",
-        removedFromFavorites: "Eliminado de favoritos",
-        allFavoritesCleared: "Todos los favoritos borrados",
-        shareText: "¡Mira este producto!",
-        codeCopied: "Código copiado",
-        copyFailed: "¡Copia fallida!",
-        emailCopied: "¡Email copiado!",
-        homePage: "Página Principal (Enlaces Inteligentes)",
-        infoTitle: "Información",
-        appPurpose: "Propósito de la App",
-        appPurposeText: "Budget Buddy Shop te ayuda a descubrir los mejores productos con códigos de descuento diarios. ¡Ahorra en cada compra!",
-        importantNotice: "Importante",
-        importantNoticeText: "Mantén siempre la app actualizada. Las ofertas y enlaces se actualizan regularmente. Asegúrate de usar la última versión.",
-        rateApp: "Calificar App",
-        contact: "Contacto",
-        privacyPolicy: "Política de Privacidad",
-        termsAndConditions: "Términos y Condiciones",
-        settingsTitle: "Configuración",
-        language: "Idioma",
-        darkMode: "Modo Oscuro",
-        lightMode: "Modo Claro",
-        openInMedia: "Abrir en Media",
-        openInMediaDesc: "Abrir enlaces en apps externas de medios/navegador",
-        otherCategory: "Otros",
-        imageLoading: "Cargando...",
+        searchPlaceholder: "Buscar productos...", heroTitle: "Mejores Descuentos", heroSubtitle: "¡Descubre los productos más populares con códigos de descuento diarios!",
+        loadingProducts: "Cargando", loadingDescription: "Productos preparándose...", loadingMore: "Cargando más productos...",
+        allCategories: "Todas las Categorías", allCategoriesModal: "Todas las Categorías", filterFavorites: "Favoritos",
+        sortDefault: "Ordenar", sortPriceLow: "Precio ↑", sortPriceHigh: "Precio ↓", sortDiscount: "Descuento", sortRating: "Puntuación",
+        favoritesCount: "Total {count} productos favoritos", clearAllFavorites: "Borrar Todos los Favoritos",
+        noFavoritesTitle: "Aún no tienes productos favoritos", noFavoritesDescription: "Haz clic en el icono de corazón junto a los productos que te gusten para añadirlos a favoritos.",
+        endOfResultsTitle: "¡Has visto todos los productos!", endOfResultsDescription: "Has visto todos los productos listados. Prueba una categoría diferente para más resultados.",
+        noProductsFound: "No se encontraron productos.", discountCode: "Código:", buyNow: "Comprar",
+        confirmationTitle: "¿Estás seguro?", confirmationMessage: "¿Estás seguro de que quieres borrar todos tus productos favoritos? Esta acción no se puede deshacer.",
+        cancelButton: "No", confirmButton: "Sí",
+        addedToFavorites: "Añadido a favoritos", removedFromFavorites: "Eliminado de favoritos", allFavoritesCleared: "Todos los favoritos borrados",
+        shareText: "¡Mira este producto!", codeCopied: "Código copiado", copyFailed: "¡Copia fallida!", emailCopied: "¡Email copiado!",
+        homePage: "Página Principal (Enlaces Inteligentes)", infoTitle: "Información",
+        appPurpose: "Propósito de la App", appPurposeText: "Budget Buddy Shop te ayuda a descubrir los mejores productos con códigos de descuento diarios. ¡Ahorra en cada compra!",
+        importantNotice: "Importante", importantNoticeText: "Mantén siempre la app actualizada. Las ofertas y enlaces se actualizan regularmente. Asegúrate de usar la última versión.",
+        rateApp: "Calificar App", contact: "Contacto", privacyPolicy: "Política de Privacidad", termsAndConditions: "Términos y Condiciones",
+        settingsTitle: "Configuración", language: "Idioma", darkMode: "Modo Oscuro", lightMode: "Modo Claro",
+        openInMedia: "Abrir en Media", openInMediaDesc: "Abrir enlaces en apps externas de medios/navegador",
+        openInApp: "Abrir en App", openInAppDesc: "Abrir enlaces en la app nativa",
+        otherCategory: "Otros", imageLoading: "Cargando...",
         privacyContent: `<h3>Política de Privacidad</h3><p>Última actualización: 2025-12-20</p><p>[Nombre del Desarrollador/Empresa] creó la aplicación Budget Buddy Shop como una aplicación gratuita. Este SERVICIO es proporcionado por [Nombre del Desarrollador/Empresa] sin costo y está destinado a ser utilizado tal cual. Esta página se utiliza para informar a los visitantes sobre nuestras políticas con la recopilación, uso y divulgación de Información Personal si alguien decide utilizar nuestro Servicio.</p><p>Si elige utilizar nuestro Servicio, entonces acepta la recopilación y el uso de información en relación con esta política. La Información Personal que recopilamos se utiliza para proporcionar y mejorar el Servicio. No utilizaremos ni compartiremos su información con nadie excepto como se describe en esta Política de Privacidad.</p><h3>Recopilación y Uso de Información</h3><p>Para una mejor experiencia, mientras utiliza nuestro Servicio, podemos requerir que nos proporcione cierta información de identificación personal. La información que solicitamos se conservará en su dispositivo y no será recopilada por nosotros de ninguna manera. La aplicación utiliza servicios de terceros que pueden recopilar información utilizada para identificarlo.</p><h3>Datos de Registro</h3><p>Queremos informarle que cada vez que utiliza nuestro Servicio, en caso de un error en la aplicación, recopilamos datos e información (a través de productos de terceros) en su teléfono llamados Datos de Registro. Estos Datos de Registro pueden incluir información como la dirección de Protocolo de Internet ("IP") de su dispositivo, nombre del dispositivo, versión del sistema operativo, la configuración de la aplicación al utilizar nuestro Servicio, la hora y fecha de su uso del Servicio, y otras estadísticas.</p><h3>Cookies</h3><p>Las cookies son archivos con una pequeña cantidad de datos que se utilizan comúnmente como identificadores únicos anónimos. Estos se envían a su navegador desde los sitios web que visita y se almacenan en la memoria interna de su dispositivo. Este Servicio no utiliza estas "cookies" explícitamente. Sin embargo, la aplicación puede utilizar código y bibliotecas de terceros que utilizan "cookies" para recopilar información y mejorar sus servicios.</p><h3>Proveedores de Servicios</h3><p>Podemos emplear empresas e individuos de terceros debido a las siguientes razones: Para facilitar nuestro Servicio; Para proporcionar el Servicio en nuestro nombre; Para realizar servicios relacionados con el Servicio; o Para ayudarnos a analizar cómo se utiliza nuestro Servicio.</p><h3>Seguridad</h3><p>Los creadores de la aplicación Budget Buddy Shop no son responsables de ninguna responsabilidad y daños. Toda la responsabilidad pertenece al usuario. Valoramos su confianza al proporcionarnos su Información Personal, por lo que nos esforzamos por utilizar medios comercialmente aceptables para protegerla. Pero recuerde que ningún método de transmisión por Internet, o método de almacenamiento electrónico es 100% seguro y confiable, y no podemos garantizar su seguridad absoluta.</p><h3>Enlaces a Otros Sitios</h3><p>Este Servicio puede contener enlaces a otros sitios. Si hace clic en un enlace de terceros, será dirigido a ese sitio. Tenga en cuenta que estos sitios externos no son operados por nosotros. Por lo tanto, le recomendamos encarecidamente que revise la Política de Privacidad de estos sitios web.</p><h3>Privacidad de los Niños</h3><p>Estos Servicios no se dirigen a nadie menor de 13 años. No recopilamos a sabiendas información de identificación personal de niños menores de 13 años. En el caso de que descubramos que un niño menor de 13 años nos ha proporcionado información personal, la eliminamos inmediatamente de nuestros servidores.</p><h3>Cambios en Esta Política de Privacidad</h3><p>Podemos actualizar nuestra Política de Privacidad de vez en cuando. Por lo tanto, se le aconseja revisar esta página periódicamente para cualquier cambio. Le notificaremos de cualquier cambio publicando la nueva Política de Privacidad en esta página. Esta política es efectiva a partir de 2025-12-20.</p><h3>Contáctenos</h3><p>Si tiene alguna pregunta o sugerencia sobre nuestra Política de Privacidad, no dude en contactarnos en daastudio42@gmail.com.`,
         termsContent: `<h3>Términos y Condiciones</h3><p>Última actualización: 2025-12-20</p><p>Al descargar o utilizar la aplicación, estos términos se aplicarán automáticamente a usted – debe asegurarse por lo tanto de leerlos cuidadosamente antes de usar la aplicación. Los creadores de la aplicación Budget Buddy Shop no son responsables de ninguna responsabilidad y daños. Toda la responsabilidad pertenece al usuario. No se le permite copiar, o modificar la aplicación, ninguna parte de la aplicación, o nuestras marcas registradas de ninguna manera.</p><p>La aplicación Budget Buddy Shop almacena y procesa datos personales que nos ha proporcionado, para proporcionar nuestro Servicio. Es su responsabilidad mantener su teléfono y el acceso a la aplicación seguros. Por lo tanto, le recomendamos que no haga jailbreak o root a su teléfono, que es el proceso de eliminar las restricciones y limitaciones de software impuestas por el sistema operativo oficial de su dispositivo.</p><p>La aplicación utiliza servicios de terceros que declaran sus propios Términos y Condiciones.</p><p>Debe tener en cuenta que hay ciertas cosas de las que [Nombre del Desarrollador/Empresa] no se hará responsable. Ciertas funciones de la aplicación requerirán que la aplicación tenga una conexión activa a Internet. La conexión puede ser Wi-Fi, o proporcionada por su proveedor de red móvil, pero [Nombre del Desarrollador/Empresa] no puede hacerse responsable de que la aplicación no funcione a plena funcionalidad si no tiene acceso a Wi-Fi, y no le queda ninguna asignación de datos.</p><h3>Cambios en Estos Términos y Condiciones</h3><p>Podemos actualizar nuestros Términos y Condiciones de vez en cuando. Por lo tanto, se le aconseja revisar esta página periódicamente para cualquier cambio. Le notificaremos de cualquier cambio publicando los nuevos Términos y Condiciones en esta página. Estos términos y condiciones son efectivos a partir de 2025-12-20.</p><h3>Contáctenos</h3><p>Si tiene alguna pregunta o sugerencia sobre nuestros Términos y Condiciones, no dude en contactarnos en daastudio42@gmail.com.`
     },
     fr: {
-        searchPlaceholder: "Rechercher des produits...",
-        heroTitle: "Meilleures Promotions",
-        heroSubtitle: "Découvrez les produits les plus populaires avec des codes de réduction quotidiens!",
-        loadingProducts: "Chargement",
-        loadingDescription: "Produits en préparation...",
-        loadingMore: "Chargement de plus de produits...",
-        allCategories: "Toutes les Catégories",
-        allCategoriesModal: "Toutes les Catégories",
-        filterFavorites: "Favoris",
-        sortDefault: "Trier",
-        sortPriceLow: "Prix ↑",
-        sortPriceHigh: "Prix ↓",
-        sortDiscount: "Réduction",
-        sortRating: "Note",
-        favoritesCount: "Total {count} produits favoris",
-        clearAllFavorites: "Effacer Tous les Favoris",
-        noFavoritesTitle: "Vous n'avez pas encore de produits favoris",
-        noFavoritesDescription: "Cliquez sur l'icône de cœur à côté des produits que vous aimez pour les ajouter aux favoris.",
-        endOfResultsTitle: "Vous avez vu tous les produits!",
-        endOfResultsDescription: "Vous avez vu tous les produits listés. Essayez une catégorie différente pour plus de résultats.",
-        noProductsFound: "Aucun produit trouvé.",
-        discountCode: "Code:",
-        buyNow: "Acheter",
-        confirmationTitle: "Êtes-vous sûr?",
-        confirmationMessage: "Êtes-vous sûr de vouloir effacer tous vos produits favoris? Cette action ne peut pas être annulée.",
-        cancelButton: "Non",
-        confirmButton: "Oui",
-        addedToFavorites: "Ajouté aux favoris",
-        removedFromFavorites: "Retiré des favoris",
-        allFavoritesCleared: "Tous les favoris effacés",
-        shareText: "Découvrez ce produit!",
-        codeCopied: "Code copié",
-        copyFailed: "Échec de la copie!",
-        emailCopied: "Email copié!",
-        homePage: "Page d'Accueil (Liens Intelligents)",
-        infoTitle: "Information",
-        appPurpose: "But de l'App",
-        appPurposeText: "Budget Buddy Shop vous aide à découvrir les meilleurs produits avec des codes de réduction quotidiens. Économisez à chaque achat!",
-        importantNotice: "Important",
-        importantNoticeText: "Gardez toujours l'application à jour. Les offres et les liens sont mis à jour régulièrement. Assurez-vous d'utiliser la dernière version.",
-        rateApp: "Noter l'App",
-        contact: "Contact",
-        privacyPolicy: "Politique de Confidentialité",
-        termsAndConditions: "Conditions Générales",
-        settingsTitle: "Paramètres",
-        language: "Langue",
-        darkMode: "Mode Sombre",
-        lightMode: "Mode Clair",
-        openInMedia: "Ouvrir dans Média",
-        openInMediaDesc: "Ouvrir les liens dans des apps externes de médias/navigateur",
-        otherCategory: "Autres",
-        imageLoading: "Chargement...",
+        searchPlaceholder: "Rechercher des produits...", heroTitle: "Meilleures Promotions", heroSubtitle: "Découvrez les produits les plus populaires avec des codes de réduction quotidiens!",
+        loadingProducts: "Chargement", loadingDescription: "Produits en préparation...", loadingMore: "Chargement de plus de produits...",
+        allCategories: "Toutes les Catégories", allCategoriesModal: "Toutes les Catégories", filterFavorites: "Favoris",
+        sortDefault: "Trier", sortPriceLow: "Prix ↑", sortPriceHigh: "Prix ↓", sortDiscount: "Réduction", sortRating: "Note",
+        favoritesCount: "Total {count} produits favoris", clearAllFavorites: "Effacer Tous les Favoris",
+        noFavoritesTitle: "Vous n'avez pas encore de produits favoris", noFavoritesDescription: "Cliquez sur l'icône de cœur à côté des produits que vous aimez pour les ajouter aux favoris.",
+        endOfResultsTitle: "Vous avez vu tous les produits!", endOfResultsDescription: "Vous avez vu tous les produits listés. Essayez une catégorie différente pour plus de résultats.",
+        noProductsFound: "Aucun produit trouvé.", discountCode: "Code:", buyNow: "Acheter",
+        confirmationTitle: "Êtes-vous sûr?", confirmationMessage: "Êtes-vous sûr de vouloir effacer tous vos produits favoris? Cette action ne peut pas être annulée.",
+        cancelButton: "Non", confirmButton: "Oui",
+        addedToFavorites: "Ajouté aux favoris", removedFromFavorites: "Retiré des favoris", allFavoritesCleared: "Tous les favoris effacés",
+        shareText: "Découvrez ce produit!", codeCopied: "Code copié", copyFailed: "Échec de la copie!", emailCopied: "Email copié!",
+        homePage: "Page d'Accueil (Liens Intelligents)", infoTitle: "Information",
+        appPurpose: "But de l'App", appPurposeText: "Budget Buddy Shop vous aide à découvrir les meilleurs produits avec des codes de réduction quotidiens. Économisez à chaque achat!",
+        importantNotice: "Important", importantNoticeText: "Gardez toujours l'application à jour. Les offres et les liens sont mis à jour régulièrement. Assurez-vous d'utiliser la dernière version.",
+        rateApp: "Noter l'App", contact: "Contact", privacyPolicy: "Politique de Confidentialité", termsAndConditions: "Conditions Générales",
+        settingsTitle: "Paramètres", language: "Langue", darkMode: "Mode Sombre", lightMode: "Mode Clair",
+        openInMedia: "Ouvrir dans Média", openInMediaDesc: "Ouvrir les liens dans des apps externes de médias/navigateur",
+        openInApp: "Ouvrir dans l'App", openInAppDesc: "Ouvrir les liens dans l'app native",
+        otherCategory: "Autres", imageLoading: "Chargement...",
         privacyContent: `<h3>Politique de Confidentialité</h3><p>Dernière mise à jour: 2025-12-20</p><p>[Nom du Développeur/Entreprise] a créé l'application Budget Buddy Shop en tant qu'application gratuite. Ce SERVICE est fourni par [Nom du Développeur/Entreprise] sans frais et est destiné à être utilisé tel quel. Cette page est utilisée pour informer les visiteurs de nos politiques concernant la collecte, l'utilisation et la divulgation des Informations Personnelles si quelqu'un décide d'utiliser notre Service.</p><p>Si vous choisissez d'utiliser notre Service, vous acceptez alors la collecte et l'utilisation des informations en relation avec cette politique. Les Informations Personnelles que nous collectons sont utilisées pour fournir et améliorer le Service. Nous n'utiliserons ni ne partagerons vos informations avec qui que ce soit sauf comme décrit dans cette Politique de Confidentialité.</p><h3>Collecte et Utilisation des Informations</h3><p>Pour une meilleure expérience, lors de l'utilisation de notre Service, nous pouvons vous demander de nous fournir certaines informations personnellement identifiables. Les informations que nous demandons seront conservées sur votre appareil et ne sont en aucun cas collectées par nous. L'application utilise des services tiers qui peuvent collecter des informations utilisées pour vous identifier.</p><h3>Données de Journal</h3><p>Nous voulons vous informer que chaque fois que vous utilisez notre Service, en cas d'erreur dans l'application, nous collectons des données et des informations (via des produits tiers) sur votre téléphone appelées Données de Journal. Ces Données de Journal peuvent inclure des informations telles que l'adresse de Protocole Internet ("IP") de votre appareil, le nom de l'appareil, la version du système d'exploitation, la configuration de l'application lors de l'utilisation de notre Service, l'heure et la date de votre utilisation du Service, et d'autres statistiques.</p><h3>Cookies</h3><p>Les cookies sont des fichiers avec une petite quantité de données qui sont couramment utilisés comme identifiants uniques anonymes. Ceux-ci sont envoyés à votre navigateur à partir des sites web que vous visitez et sont stockés sur la mémoire interne de votre appareil. Ce Service n'utilise pas explicitement ces "cookies". Cependant, l'application peut utiliser du code tiers et des bibliothèques qui utilisent des "cookies" pour collecter des informations et améliorer leurs services.</p><h3>Prestataires de Services</h3><p>Nous pouvons employer des entreprises et des individus tiers pour les raisons suivantes: Pour faciliter notre Service; Pour fournir le Service en notre nom; Pour effectuer des services liés au Service; ou Pour nous aider à analyser comment notre Service est utilisé.</p><h3>Sécurité</h3><p>Les créateurs de l'application Budget Buddy Shop ne sont responsables d'aucune responsabilité et dommages. Toute la responsabilité appartient à l'utilisateur. Nous apprécions votre confiance en nous fournissant vos Informations Personnelles, nous nous efforçons donc d'utiliser des moyens commercialement acceptables de les protéger. Mais rappelez-vous qu'aucune méthode de transmission sur Internet, ou méthode de stockage électronique n'est 100% sûre et fiable, et nous ne pouvons garantir sa sécurité absolue.</p><h3>Liens vers d'Autres Sites</h3><p>Ce Service peut contenir des liens vers d'autres sites. Si vous cliquez sur un lien tiers, vous serez dirigé vers ce site. Notez que ces sites externes ne sont pas opérés par nous. Par conséquent, nous vous conseillons fortement de consulter la Politique de Confidentialité de ces sites web.</p><h3>Confidentialité des Enfants</h3><p>Ces Services ne s'adressent à personne de moins de 13 ans. Nous ne collectons pas sciemment d'informations personnellement identifiables auprès d'enfants de moins de 13 ans. Dans le cas où nous découvrons qu'un enfant de moins de 13 ans nous a fourni des informations personnelles, nous les supprimons immédiatement de nos serveurs.</p><h3>Modifications de Cette Politique de Confidentialité</h3><p>Nous pouvons mettre à jour notre Politique de Confidentialité de temps en temps. Nous vous conseillons donc de consulter périodiquement cette page pour tout changement. Nous vous notifierons de tout changement en publiant la nouvelle Politique de Confidentialité sur cette page. Cette politique est effective à partir de 2025-12-20.</p><h3>Contactez-Nous</h3><p>Si vous avez des questions ou suggestions concernant notre Politique de Confidentialité, n'hésitez pas à nous contacter à daastudio42@gmail.com.`,
         termsContent: `<h3>Conditions Générales</h3><p>Dernière mise à jour: 2025-12-20</p><p>En téléchargeant ou en utilisant l'application, ces conditions s'appliqueront automatiquement à vous – vous devez donc vous assurer de les lire attentivement avant d'utiliser l'application. Les créateurs de l'application Budget Buddy Shop ne sont responsables d'aucune responsabilité et dommages. Toute la responsabilité appartient à l'utilisateur. Vous n'êtes pas autorisé à copier, ou modifier l'application, toute partie de l'application, ou nos marques de quelque manière que ce soit.</p><p>L'application Budget Buddy Shop stocke et traite les données personnelles que vous nous avez fournies, afin de fournir notre Service. Il est de votre responsabilité de garder votre téléphone et l'accès à l'application sécurisés. Nous vous recommandons donc de ne pas jailbreaker ou rooter votre téléphone, qui est le processus de suppression des restrictions et limitations logicielles imposées par le système d'exploitation officiel de votre appareil.</p><p>L'application utilise des services tiers qui déclarent leurs propres Conditions Générales.</p><h3>Modifications de Ces Conditions Générales</h3><p>Nous pouvons mettre à jour nos Conditions Générales de temps en temps. Nous vous conseillons donc de consulter périodiquement cette page pour tout changement. Nous vous notifierons de tout changement en publiant les nouvelles Conditions Générales sur cette page. Ces conditions générales sont effectives à partir de 2025-12-20.</p><h3>Contactez-Nous</h3><p>Si vous avez des questions ou suggestions concernant nos Conditions Générales, n'hésitez pas à nous contacter à daastudio42@gmail.com.`
     },
     de: {
-        searchPlaceholder: "Produkte suchen...",
-        heroTitle: "Beste Rabatte",
-        heroSubtitle: "Entdecken Sie die beliebtesten Produkte mit täglichen Rabattcodes!",
-        loadingProducts: "Lädt",
-        loadingDescription: "Produkte werden vorbereitet...",
-        loadingMore: "Lade mehr Produkte...",
-        allCategories: "Alle Kategorien",
-        allCategoriesModal: "Alle Kategorien",
-        filterFavorites: "Favoriten",
-        sortDefault: "Sortieren",
-        sortPriceLow: "Preis ↑",
-        sortPriceHigh: "Preis ↓",
-        sortDiscount: "Rabatt",
-        sortRating: "Bewertung",
-        favoritesCount: "Insgesamt {count} Favoritenprodukte",
-        clearAllFavorites: "Alle Favoriten löschen",
-        noFavoritesTitle: "Sie haben noch keine Favoritenprodukte",
-        noFavoritesDescription: "Klicken Sie auf das Herzsymbol neben Produkten, die Sie mögen, um sie zu Favoriten hinzuzufügen.",
-        endOfResultsTitle: "Sie haben alle Produkte gesehen!",
-        endOfResultsDescription: "Sie haben alle aufgelisteten Produkte gesehen. Versuchen Sie eine andere Kategorie für mehr Ergebnisse.",
-        noProductsFound: "Keine Produkte gefunden.",
-        discountCode: "Code:",
-        buyNow: "Jetzt kaufen",
-        confirmationTitle: "Sind Sie sicher?",
-        confirmationMessage: "Sind Sie sicher, dass Sie alle Ihre Favoritenprodukte löschen möchten? Diese Aktion kann nicht rückgängig gemacht werden.",
-        cancelButton: "Nein",
-        confirmButton: "Ja",
-        addedToFavorites: "Zu Favoriten hinzugefügt",
-        removedFromFavorites: "Aus Favoriten entfernt",
-        allFavoritesCleared: "Alle Favoriten gelöscht",
-        shareText: "Schauen Sie sich dieses Produkt an!",
-        codeCopied: "Code kopiert",
-        copyFailed: "Kopieren fehlgeschlagen!",
-        emailCopied: "E-Mail kopiert!",
-        homePage: "Startseite (Intelligente Links)",
-        infoTitle: "Information",
-        appPurpose: "App-Zweck",
-        appPurposeText: "Budget Buddy Shop hilft Ihnen, die besten Produkte mit täglichen Rabattcodes zu entdecken. Sparen Sie bei jedem Einkauf!",
-        importantNotice: "Wichtig",
-        importantNoticeText: "Halten Sie die App immer aktuell. Angebote und Links werden regelmäßig aktualisiert. Stellen Sie sicher, dass Sie die neueste Version verwenden.",
-        rateApp: "App bewerten",
-        contact: "Kontakt",
-        privacyPolicy: "Datenschutz",
-        termsAndConditions: "AGB",
-        settingsTitle: "Einstellungen",
-        language: "Sprache",
-        darkMode: "Dunkelmodus",
-        lightMode: "Hellmodus",
-        openInMedia: "In Medien öffnen",
-        openInMediaDesc: "Links in externen Medien-/Browser-Apps öffnen",
-        otherCategory: "Andere",
-        imageLoading: "Lädt...",
+        searchPlaceholder: "Produkte suchen...", heroTitle: "Beste Rabatte", heroSubtitle: "Entdecken Sie die beliebtesten Produkte mit täglichen Rabattcodes!",
+        loadingProducts: "Lädt", loadingDescription: "Produkte werden vorbereitet...", loadingMore: "Lade mehr Produkte...",
+        allCategories: "Alle Kategorien", allCategoriesModal: "Alle Kategorien", filterFavorites: "Favoriten",
+        sortDefault: "Sortieren", sortPriceLow: "Preis ↑", sortPriceHigh: "Preis ↓", sortDiscount: "Rabatt", sortRating: "Bewertung",
+        favoritesCount: "Insgesamt {count} Favoritenprodukte", clearAllFavorites: "Alle Favoriten löschen",
+        noFavoritesTitle: "Sie haben noch keine Favoritenprodukte", noFavoritesDescription: "Klicken Sie auf das Herzsymbol neben Produkten, die Sie mögen, um sie zu Favoriten hinzuzufügen.",
+        endOfResultsTitle: "Sie haben alle Produkte gesehen!", endOfResultsDescription: "Sie haben alle aufgelisteten Produkte gesehen. Versuchen Sie eine andere Kategorie für mehr Ergebnisse.",
+        noProductsFound: "Keine Produkte gefunden.", discountCode: "Code:", buyNow: "Jetzt kaufen",
+        confirmationTitle: "Sind Sie sicher?", confirmationMessage: "Sind Sie sicher, dass Sie alle Ihre Favoritenprodukte löschen möchten? Diese Aktion kann nicht rückgängig gemacht werden.",
+        cancelButton: "Nein", confirmButton: "Ja",
+        addedToFavorites: "Zu Favoriten hinzugefügt", removedFromFavorites: "Aus Favoriten entfernt", allFavoritesCleared: "Alle Favoriten gelöscht",
+        shareText: "Schauen Sie sich dieses Produkt an!", codeCopied: "Code kopiert", copyFailed: "Kopieren fehlgeschlagen!", emailCopied: "E-Mail kopiert!",
+        homePage: "Startseite (Intelligente Links)", infoTitle: "Information",
+        appPurpose: "App-Zweck", appPurposeText: "Budget Buddy Shop hilft Ihnen, die besten Produkte mit täglichen Rabattcodes zu entdecken. Sparen Sie bei jedem Einkauf!",
+        importantNotice: "Wichtig", importantNoticeText: "Halten Sie die App immer aktuell. Angebote und Links werden regelmäßig aktualisiert. Stellen Sie sicher, dass Sie die neueste Version verwenden.",
+        rateApp: "App bewerten", contact: "Kontakt", privacyPolicy: "Datenschutz", termsAndConditions: "AGB",
+        settingsTitle: "Einstellungen", language: "Sprache", darkMode: "Dunkelmodus", lightMode: "Hellmodus",
+        openInMedia: "In Medien öffnen", openInMediaDesc: "Links in externen Medien-/Browser-Apps öffnen",
+        openInApp: "In App öffnen", openInAppDesc: "Links in der nativen App öffnen",
+        otherCategory: "Andere", imageLoading: "Lädt...",
         privacyContent: `<h3>Datenschutzrichtlinie</h3><p>Letzte Aktualisierung: 2025-12-20</p><p>[Entwickler-/Firmenname] hat die Budget Buddy Shop App als kostenlose App entwickelt. Dieser SERVICE wird von [Entwickler-/Firmenname] kostenlos zur Verfügung gestellt und ist zur Verwendung wie vorgesehen. Diese Seite wird verwendet, um Besucher über unsere Richtlinien bezüglich der Erfassung, Verwendung und Offenlegung personenbezogener Daten zu informieren, falls jemand beschließt, unseren Service zu nutzen.</p><p>Wenn Sie sich entscheiden, unseren Service zu nutzen, stimmen Sie der Erfassung und Nutzung von Informationen in Bezug auf diese Richtlinie zu. Die personenbezogenen Daten, die wir erfassen, werden zur Bereitstellung und Verbesserung des Services verwendet. Wir werden Ihre Informationen außer wie in dieser Datenschutzrichtlinie beschrieben mit niemandem nutzen oder teilen.</p><h3>Erfassung und Nutzung von Informationen</h3><p>Für ein besseres Erlebnis bei der Nutzung unseres Services können wir Sie bitten, uns bestimmte personenbezogene Daten zur Verfügung zu stellen. Die von uns angeforderten Informationen werden auf Ihrem Gerät gespeichert und in keiner Weise von uns erfasst. Die App nutzt Dienste von Drittanbietern, die Informationen erfassen können, die zu Ihrer Identifizierung verwendet werden.</p><h3>Logdaten</h3><p>Wir möchten Sie darüber informieren, dass wir bei jedem Nutzung unseres Services im Falle eines Fehlers in der App Daten und Informationen (durch Drittanbieterprodukte) auf Ihrem Telefon sammeln, die als Logdaten bezeichnet werden. Diese Logdaten können Informationen wie die Internet-Protokoll-Adresse ("IP") Ihres Geräts, den Gerätenamen, die Version des Betriebssystems, die Konfiguration der App bei der Nutzung unseres Services, die Uhrzeit und das Datum Ihrer Nutzung des Services und andere Statistiken enthalten.</p><h3>Cookies</h3><p>Cookies sind Dateien mit einer kleinen Menge an Daten, die häufig als anonyme eindeutige Kennungen verwendet werden. Diese werden von den von Ihnen besuchten Websites an Ihren Browser gesendet und im internen Speicher Ihres Geräts gespeichert. Dieser Service verwendet diese "Cookies" nicht explizit. Die App kann jedoch Code von Drittanbietern und Bibliotheken verwenden, die "Cookies" verwenden, um Informationen zu sammeln und ihre Dienste zu verbessern.</p><h3>Dienstleister</h3><p>Wir können Drittunternehmen und Einzelpersonen aus folgenden Gründen beschäftigen: Zur Erleichterung unseres Services; Zur Bereitstellung des Services in unserem Namen; Zur Durchführung servicebezogener Dienstleistungen; oder Zur Unterstützung bei der Analyse, wie unser Service genutzt wird.</p><h3>Sicherheit</h3><p>Die Macher der Budget Buddy Shop App sind nicht verantwortlich für jegliche Haftung und Schäden. Alle Verantwortung liegt beim Benutzer. Wir schätzen Ihr Vertrauen, uns Ihre personenbezogenen Daten zur Verfügung zu stellen, daher bemühen wir uns, kommerziell akzeptable Mittel zu deren Schutz zu verwenden. Denken Sie jedoch daran, dass keine Übertragungsmethode über das Internet oder Methode der elektronischen Speicherung 100% sicher und zuverlässig ist, und wir können ihre absolute Sicherheit nicht garantieren.</p><h3>Links zu anderen Websites</h3><p>Dieser Service kann Links zu anderen Websites enthalten. Wenn Sie auf einen Link eines Drittanbieters klicken, werden Sie zu dieser Website weitergeleitet. Beachten Sie, dass diese externen Websites nicht von uns betrieben werden. Daher empfehlen wir Ihnen dringend, die Datenschutzrichtlinien dieser Websites zu überprüfen.</p><h3>Datenschutz von Kindern</h3><p>Diese Dienste richten sich nicht an Personen unter 13 Jahren. Wir sammeln wissentlich keine personenbezogenen Daten von Kindern unter 13 Jahren. Falls wir entdecken, dass ein Kind unter 13 Jahren uns personenbezogene Daten zur Verfügung gestellt hat, löschen wir diese umgehend von unseren Servern.</p><h3>Änderungen dieser Datenschutzrichtlinie</h3><p>Wir können unsere Datenschutzrichtlinie von Zeit zu Zeit aktualisieren. Daher wird Ihnen empfohlen, diese Seite regelmäßig auf Änderungen zu überprüfen. Wir werden Sie über Änderungen informieren, indem wir die neue Datenschutzrichtlinie auf dieser Seite veröffentlichen. Diese Richtlinie ist ab 2025-12-20 wirksam.</p><h3>Kontaktieren Sie uns</h3><p>Wenn Sie Fragen oder Anregungen zu unserer Datenschutzrichtlinie haben, zögern Sie nicht, uns unter daastudio42@gmail.com zu kontaktieren.`,
         termsContent: `<h3>Allgemeine Geschäftsbedingungen</h3><p>Letzte Aktualisierung: 2025-12-20</p><p>Durch das Herunterladen oder Nutzen der App gelten diese Bedingungen automatisch für Sie – Sie sollten daher sicherstellen, dass Sie sie sorgfältig lesen, bevor Sie die App verwenden. Die Macher der Budget Buddy Shop App sind nicht verantwortlich für jegliche Haftung und Schäden. Alle Verantwortung liegt beim Benutzer. Sie dürfen die App, keinen Teil der App oder unsere Marken in keiner Weise kopieren oder verändern.</p><p>Die Budget Buddy Shop App speichert und verarbeitet personenbezogene Daten, die Sie uns zur Verfügung gestellt haben, um unseren Service bereitzustellen. Es liegt in Ihrer Verantwortung, Ihr Telefon und den Zugriff auf die App sicher zu halten. Wir empfehlen Ihnen daher, Ihr Telefon nicht zu jailbreaken oder zu rooten, was der Prozess ist, Softwarebeschränkungen und -einschränkungen zu entfernen, die vom offiziellen Betriebssystem Ihres Geräts auferlegt wurden.</p><p>Die App nutzt Dienste von Drittanbietern, die ihre eigenen Allgemeinen Geschäftsbedingungen erklären.</p><h3>Änderungen dieser Allgemeinen Geschäftsbedingungen</h3><p>Wir können unsere Allgemeinen Geschäftsbedingungen von Zeit zu Zeit aktualisieren. Daher wird Ihnen empfohlen, diese Seite regelmäßig auf Änderungen zu überprüfen. Wir werden Sie über Änderungen informieren, indem wir die neuen Allgemeinen Geschäftsbedingungen auf dieser Seite veröffentlichen. Diese Bedingungen sind ab 2025-12-20 wirksam.</p><h3>Kontaktieren Sie uns</h3><p>Wenn Sie Fragen oder Anregungen zu unseren Allgemeinen Geschäftsbedingungen haben, zögern Sie nicht, uns unter daastudio42@gmail.com zu kontaktieren.`
     },
     ru: {
-        searchPlaceholder: "Поиск товаров...",
-        heroTitle: "Лучшие скидки",
-        heroSubtitle: "Откройте для себя самые популярные товары с ежедневными кодами скидок!",
-        loadingProducts: "Загрузка",
-        loadingDescription: "Товары подготавливаются...",
-        loadingMore: "Загрузка больше товаров...",
-        allCategories: "Все категории",
-        allCategoriesModal: "Все категории",
-        filterFavorites: "Избранное",
-        sortDefault: "Сортировать",
-        sortPriceLow: "Цена ↑",
-        sortPriceHigh: "Цена ↓",
-        sortDiscount: "Скидка",
-        sortRating: "Рейтинг",
-        favoritesCount: "Всего {count} избранных товаров",
-        clearAllFavorites: "Очистить все избранное",
-        noFavoritesTitle: "У вас еще нет избранных товаров",
-        noFavoritesDescription: "Нажмите на значок сердца рядом с товарами, которые вам нравятся, чтобы добавить их в избранное.",
-        endOfResultsTitle: "Вы просмотрели все товары!",
-        endOfResultsDescription: "Вы просмотрели все перечисленные товары. Попробуйте другую категорию для получения дополнительных результатов.",
-        noProductsFound: "Товары не найдены.",
-        discountCode: "Код:",
-        buyNow: "Купить",
-        confirmationTitle: "Вы уверены?",
-        confirmationMessage: "Вы уверены, что хотите очистить все ваши избранные товары? Это действие нельзя отменить.",
-        cancelButton: "Нет",
-        confirmButton: "Да",
-        addedToFavorites: "Добавлено в избранное",
-        removedFromFavorites: "Удалено из избранного",
-        allFavoritesCleared: "Все избранные очищены",
-        shareText: "Посмотрите этот товар!",
-        codeCopied: "Код скопирован",
-        copyFailed: "Копирование не удалось!",
-        emailCopied: "Email скопирован!",
-        homePage: "Главная (Умные ссылки)",
-        infoTitle: "Информация",
-        appPurpose: "Цель приложения",
-        appPurposeText: "Budget Buddy Shop помогает вам открывать лучшие товары с ежедневными кодами скидок. Экономьте на каждой покупке!",
-        importantNotice: "Важно",
-        importantNoticeText: "Всегда держите приложение обновленным. Предложения и ссылки обновляются регулярно. Убедитесь, что вы используете последнюю версию.",
-        rateApp: "Оценить приложение",
-        contact: "Контакты",
-        privacyPolicy: "Политика конфиденциальности",
-        termsAndConditions: "Условия использования",
-        settingsTitle: "Настройки",
-        language: "Язык",
-        darkMode: "Темный режим",
-        lightMode: "Светлый режим",
-        openInMedia: "Открыть в медиа",
-        openInMediaDesc: "Открывать ссылки во внешних медиа/браузерных приложениях",
-        otherCategory: "Другие",
-        imageLoading: "Загрузка...",
+        searchPlaceholder: "Поиск товаров...", heroTitle: "Лучшие скидки", heroSubtitle: "Откройте для себя самые популярные товары с ежедневными кодами скидок!",
+        loadingProducts: "Загрузка", loadingDescription: "Товары подготавливаются...", loadingMore: "Загрузка больше товаров...",
+        allCategories: "Все категории", allCategoriesModal: "Все категории", filterFavorites: "Избранное",
+        sortDefault: "Сортировать", sortPriceLow: "Цена ↑", sortPriceHigh: "Цена ↓", sortDiscount: "Скидка", sortRating: "Рейтинг",
+        favoritesCount: "Всего {count} избранных товаров", clearAllFavorites: "Очистить все избранное",
+        noFavoritesTitle: "У вас еще нет избранных товаров", noFavoritesDescription: "Нажмите на значок сердца рядом с товарами, которые вам нравятся, чтобы добавить их в избранное.",
+        endOfResultsTitle: "Вы просмотрели все товары!", endOfResultsDescription: "Вы просмотрели все перечисленные товары. Попробуйте другую категорию для получения дополнительных результатов.",
+        noProductsFound: "Товары не найдены.", discountCode: "Код:", buyNow: "Купить",
+        confirmationTitle: "Вы уверены?", confirmationMessage: "Вы уверены, что хотите очистить все ваши избранные товары? Это действие нельзя отменить.",
+        cancelButton: "Нет", confirmButton: "Да",
+        addedToFavorites: "Добавлено в избранное", removedFromFavorites: "Удалено из избранного", allFavoritesCleared: "Все избранные очищены",
+        shareText: "Посмотрите этот товар!", codeCopied: "Код скопирован", copyFailed: "Копирование не удалось!", emailCopied: "Email скопирован!",
+        homePage: "Главная (Умные ссылки)", infoTitle: "Информация",
+        appPurpose: "Цель приложения", appPurposeText: "Budget Buddy Shop помогает вам открывать лучшие товары с ежедневными кодами скидок. Экономьте на каждой покупке!",
+        importantNotice: "Важно", importantNoticeText: "Всегда держите приложение обновленным. Предложения и ссылки обновляются регулярно. Убедитесь, что вы используете последнюю версию.",
+        rateApp: "Оценить приложение", contact: "Контакты", privacyPolicy: "Политика конфиденциальности", termsAndConditions: "Условия использования",
+        settingsTitle: "Настройки", language: "Язык", darkMode: "Темный режим", lightMode: "Светлый режим",
+        openInMedia: "Открыть в медиа", openInMediaDesc: "Открывать ссылки во внешних медиа/браузерных приложениях",
+        openInApp: "Открыть в приложении", openInAppDesc: "Открывать ссылки в нативном приложении",
+        otherCategory: "Другие", imageLoading: "Загрузка...",
         privacyContent: `<h3>Политика конфиденциальности</h3><p>Последнее обновление: 2025-12-20</p><p>[Имя разработчика/компании] создал приложение Budget Buddy Shop как бесплатное приложение. Этот СЕРВИС предоставляется [Имя разработчика/компании] бесплатно и предназначен для использования как есть. Эта страница используется для информирования посетителей о наших политиках в отношении сбора, использования и раскрытия Личной информации, если кто-то решил использовать наш Сервис.</p><p>Если вы решите использовать наш Сервис, вы соглашаетесь со сбором и использованием информации в соответствии с этой политикой. Личная информация, которую мы собираем, используется для предоставления и улучшения Сервиса. Мы не будем использовать или делиться вашей информацией с кем-либо, кроме как описано в этой Политике конфиденциальности.</p><h3>Сбор и использование информации</h3><p>Для лучшего опыта при использовании нашего Сервиса мы можем потребовать от вас предоставить нам определенную личную информацию. Запрашиваемая нами информация будет храниться на вашем устройстве и никоим образом не собирается нами. Приложение использует сторонние сервисы, которые могут собирать информацию, используемую для вашей идентификации.</p><h3>Данные журнала</h3><p>Мы хотим сообщить вам, что каждый раз, когда вы используете наш Сервис, в случае ошибки в приложении мы собираем данные и информацию (через сторонние продукты) на вашем телефоне, называемые Данными журнала. Эти Данные журнала могут включать информацию, такую как адрес Протокола Интернета ("IP") вашего устройства, имя устройства, версию операционной системы, конфигурацию приложения при использовании нашего Сервиса, время и дату использования вами Сервиса и другую статистику.</p><h3>Куки</h3><p>Куки — это файлы с небольшим объемом данных, которые обычно используются как анонимные уникальные идентификаторы. Они отправляются в ваш браузер с веб-сайтов, которые вы посещаете, и хранятся во внутренней памяти вашего устройства. Этот Сервис явно не использует эти "куки". Однако приложение может использовать сторонний код и библиотеки, которые используют "куки" для сбора информации и улучшения своих услуг.</p><h3>Поставщики услуг</h3><p>Мы можем привлекать сторонние компании и частных лиц по следующим причинам: Для облегчения нашего Сервиса; Для предоставления Сервиса от нашего имени; Для выполнения услуг, связанных с Сервисом; или Для помощи нам в анализе того, как используется наш Сервис.</p><h3>Безопасность</h3><p>Создатели приложения Budget Buddy Shop не несут ответственности за любые обязательства и ущербы. Вся ответственность лежит на пользователе. Мы ценим ваше доверие в предоставлении нам вашей Личной информации, поэтому мы стремимся использовать коммерчески приемлемые средства ее защиты. Но помните, что ни один метод передачи через Интернет или метод электронного хранения не является на 100% безопасным и надежным, и мы не можем гарантировать его абсолютную безопасность.</p><h3>Ссылки на другие сайты</h3><p>Этот Сервис может содержать ссылки на другие сайты. Если вы нажмете на стороннюю ссылку, вы будете перенаправлены на этот сайт. Обратите внимание, что эти внешние сайты не управляются нами. Поэтому мы настоятельно рекомендуем вам ознакомиться с Политикой конфиденциальности этих веб-сайтов.</p><h3>Конфиденциальность детей</h3><p>Эти Сервисы не обращаются ни к кому моложе 13 лет. Мы сознательно не собираем личную информацию от детей младше 13 лет. Если мы обнаружим, что ребенок младше 13 лет предоставил нам личную информацию, мы немедленно удалим ее с наших серверов.</p><h3>Изменения в этой Политике конфиденциальности</h3><p>Мы можем время от времени обновлять нашу Политику конфиденциальности. Таким образом, вам рекомендуется периодически просматривать эту страницу на предмет любых изменений. Мы уведомим вас о любых изменениях, разместив новую Политику конфиденциальности на этой странице. Эта политика действует с 2025-12-20.</p><h3>Свяжитесь с нами</h3><p>Если у вас есть вопросы или предложения по нашей Политике конфиденциальности, не стесняйтесь связаться с нами по адресу daastudio42@gmail.com.`,
         termsContent: `<h3>Условия использования</h3><p>Последнее обновление: 2025-12-20</p><p>Загружая или используя приложение, эти условия автоматически применяются к вам – поэтому вы должны убедиться, что внимательно прочитали их перед использованием приложения. Создатели приложения Budget Buddy Shop не несут ответственности за любые обязательства и ущербы. Вся ответственность лежит на пользователе. Вам не разрешается копировать или изменять приложение, любую часть приложения или наши товарные знаки каким-либо образом.</p><p>Приложение Budget Buddy Shop хранит и обрабатывает личные данные, которые вы нам предоставили, для предоставления нашего Сервиса. Вы несете ответственность за сохранность вашего телефона и доступа к приложению. Поэтому мы рекомендуем вам не делать джейлбрейк или рут вашего телефона, что является процессом удаления программных ограничений и ограничений, наложенных официальной операционной системой вашего устройства.</p><p>Приложение использует сторонние сервисы, которые объявляют свои собственные Условия использования.</p><h3>Изменения в этих Условиях использования</h3><p>Мы можем время от времени обновлять наши Условия использования. Таким образом, вам рекомендуется периодически просматривать эту страницу на предмет любых изменений. Мы уведомим вас о любых изменениях, разместив новые Условия использования на этой странице. Эти условия действуют с 2025-12-20.</p><h3>Свяжитесь с нами</h3><p>Если у вас есть вопросы или предложения по нашим Условиям использования, не стесняйтесь связаться с нами по адресу daastudio42@gmail.com.`
     },
     ar: {
-        searchPlaceholder: "البحث عن المنتجات...",
-        heroTitle: "أفضل الخصومات",
-        heroSubtitle: "اكتشف المنتجات الأكثر شعبية مع أكواد الخصم اليومية!",
-        loadingProducts: "جار التحميل",
-        loadingDescription: "يتم تحضير المنتجات...",
-        loadingMore: "جاري تحميل المزيد من المنتجات...",
-        allCategories: "جميع الفئات",
-        allCategoriesModal: "جميع الفئات",
-        filterFavorites: "المفضلة",
-        sortDefault: "ترتيب",
-        sortPriceLow: "السعر ↑",
-        sortPriceHigh: "السعر ↓",
-        sortDiscount: "خصم",
-        sortRating: "تقييم",
-        favoritesCount: "إجمالي {count} منتجات مفضلة",
-        clearAllFavorites: "مسح جميع المفضلة",
-        noFavoritesTitle: "ليس لديك أي منتجات مفضلة بعد",
-        noFavoritesDescription: "انقر على أيقونة القلب بجانب المنتجات التي تعجبك لإضافتها إلى المفضلة.",
-        endOfResultsTitle: "لقد شاهدت جميع المنتجات!",
-        endOfResultsDescription: "لقد شاهدت جميع المنتجات المدرجة. جرب فئة مختلفة لمزيد من النتائج.",
-        noProductsFound: "لم يتم العثور على منتجات.",
-        discountCode: "كود:",
-        buyNow: "اشتر الآن",
-        confirmationTitle: "هل أنت متأكد؟",
-        confirmationMessage: "هل أنت متأكد أنك تريد مسح جميع منتجاتك المفضلة؟ لا يمكن التراجع عن هذا الإجراء.",
-        cancelButton: "لا",
-        confirmButton: "نعم",
-        addedToFavorites: "تمت الإضافة إلى المفضلة",
-        removedFromFavorites: "تمت الإزالة من المفضلة",
-        allFavoritesCleared: "تم مسح جميع المفضلة",
-        shareText: "تحقق من هذا المنتج!",
-        codeCopied: "تم نسخ الكود",
-        copyFailed: "فشل النسخ!",
-        emailCopied: "تم نسخ البريد!",
-        homePage: "الصفحة الرئيسية (الروابط الذكية)",
-        infoTitle: "معلومات",
-        appPurpose: "هدف التطبيق",
-        appPurposeText: "يساعدك Budget Buddy Shop على اكتشاف أفضل المنتجات مع أكواد الخصم اليومية. وفر المال في كل عملية شراء!",
-        importantNotice: "مهم",
-        importantNoticeText: "حافظ دائمًا على تحديث التطبيق. يتم تحديث العروض والروابط بانتظام. تأكد من استخدام أحدث إصدار.",
-        rateApp: "تقييم التطبيق",
-        contact: "اتصل بنا",
-        privacyPolicy: "سياسة الخصوصية",
-        termsAndConditions: "الشروط والأحكام",
-        settingsTitle: "الإعدادات",
-        language: "اللغة",
-        darkMode: "الوضع الداكن",
-        lightMode: "الوضع الفاتح",
-        openInMedia: "فتح في الوسائط",
-        openInMediaDesc: "فتح الروابط في تطبيقات الوسائط/المتصفح الخارجية",
-        otherCategory: "أخرى",
-        imageLoading: "جاري التحميل...",
+        searchPlaceholder: "البحث عن المنتجات...", heroTitle: "أفضل الخصومات", heroSubtitle: "اكتشف المنتجات الأكثر شعبية مع أكواد الخصم اليومية!",
+        loadingProducts: "جار التحميل", loadingDescription: "يتم تحضير المنتجات...", loadingMore: "جاري تحميل المزيد من المنتجات...",
+        allCategories: "جميع الفئات", allCategoriesModal: "جميع الفئات", filterFavorites: "المفضلة",
+        sortDefault: "ترتيب", sortPriceLow: "السعر ↑", sortPriceHigh: "السعر ↓", sortDiscount: "خصم", sortRating: "تقييم",
+        favoritesCount: "إجمالي {count} منتجات مفضلة", clearAllFavorites: "مسح جميع المفضلة",
+        noFavoritesTitle: "ليس لديك أي منتجات مفضلة بعد", noFavoritesDescription: "انقر على أيقونة القلب بجانب المنتجات التي تعجبك لإضافتها إلى المفضلة.",
+        endOfResultsTitle: "لقد شاهدت جميع المنتجات!", endOfResultsDescription: "لقد شاهدت جميع المنتجات المدرجة. جرب فئة مختلفة لمزيد من النتائج.",
+        noProductsFound: "لم يتم العثور على منتجات.", discountCode: "كود:", buyNow: "اشتر الآن",
+        confirmationTitle: "هل أنت متأكد؟", confirmationMessage: "هل أنت متأكد أنك تريد مسح جميع منتجاتك المفضلة؟ لا يمكن التراجع عن هذا الإجراء.",
+        cancelButton: "لا", confirmButton: "نعم",
+        addedToFavorites: "تمت الإضافة إلى المفضلة", removedFromFavorites: "تمت الإزالة من المفضلة", allFavoritesCleared: "تم مسح جميع المفضلة",
+        shareText: "تحقق من هذا المنتج!", codeCopied: "تم نسخ الكود", copyFailed: "فشل النسخ!", emailCopied: "تم نسخ البريد!",
+        homePage: "الصفحة الرئيسية (الروابط الذكية)", infoTitle: "معلومات",
+        appPurpose: "هدف التطبيق", appPurposeText: "يساعدك Budget Buddy Shop على اكتشاف أفضل المنتجات مع أكواد الخصم اليومية. وفر المال في كل عملية شراء!",
+        importantNotice: "مهم", importantNoticeText: "حافظ دائمًا على تحديث التطبيق. يتم تحديث العروض والروابط بانتظام. تأكد من استخدام أحدث إصدار.",
+        rateApp: "تقييم التطبيق", contact: "اتصل بنا", privacyPolicy: "سياسة الخصوصية", termsAndConditions: "الشروط والأحكام",
+        settingsTitle: "الإعدادات", language: "اللغة", darkMode: "الوضع الداكن", lightMode: "الوضع الفاتح",
+        openInMedia: "فتح في الوسائط", openInMediaDesc: "فتح الروابط في تطبيقات الوسائط/المتصفح الخارجية",
+        openInApp: "فتح في التطبيق", openInAppDesc: "فتح الروابط في التطبيق الأصلي",
+        otherCategory: "أخرى", imageLoading: "جاري التحميل...",
         privacyContent: `<h3>سياسة الخصوصية</h3><p>آخر تحديث: 2025-12-20</p><p>قام [اسم المطور/الشركة] ببناء تطبيق Budget Buddy Shop كتطبيق مجاني. يتم توفير هذه الخدمة بواسطة [اسم المطور/الشركة] بدون تكلفة وهي مخصصة للاستخدام كما هي. تُستخدم هذه الصفحة لإعلام الزوار بشأن سياساتنا فيما يتعلق بجمع واستخدام والإفصاح عن المعلومات الشخصية إذا قرر أي شخص استخدام خدمتنا.</p><p>إذا اخترت استخدام خدمتنا، فإنك توافق على جمع واستخدام المعلومات فيما يتعلق بهذه السياسة. تُستخدم المعلومات الشخصية التي نجمعها لتوفير الخدمة وتحسينها. لن نستخدم أو نشارك معلوماتك مع أي شخص إلا كما هو موضح في سياسة الخصوصية هذه.</p><h3>جمع المعلومات واستخدامها</h3><p>لتجربة أفضل، أثناء استخدام خدمتنا، قد نطلب منك تزويدنا بمعلومات تعريف شخصية معينة. سيتم الاحتفاظ بالمعلومات التي نطلبها على جهازك ولا يتم جمعها بأي طريقة من قبلنا. يستخدم التطبيق خدمات الطرف الثالث التي قد تجمع المعلومات المستخدمة لتحديد هويتك.</p><h3>بيانات السجل</h3><p>نريد إعلامك بأنه في كل مرة تستخدم فيها خدمتنا، في حالة وجود خطأ في التطبيق، نقوم بجمع البيانات والمعلومات (من خلال منتجات الطرف الثالث) على هاتفك تسمى بيانات السجل. قد تتضمن بيانات السجل هذه معلومات مثل عنوان بروتوكول الإنترنت ("IP") لجهازك، واسم الجهاز، وإصدار نظام التشغيل، وتكوين التطبيق عند استخدام خدمتنا، ووقت وتاريخ استخدامك للخدمة، وإحصائيات أخرى.</p><h3>ملفات تعريف الارتباط</h3><p>ملفات تعريف الارتباط هي ملفات تحتوي على كمية صغيرة من البيانات التي تُستخدم عادةً كمعرفات فريدة مجهولة. يتم إرسالها إلى متصفحك من المواقع التي تزورها ويتم تخزينها على الذاكرة الداخلية لجهازك. لا تستخدم هذه الخدمة ملفات تعريف الارتباط هذه صراحة. ومع ذلك، قد يستخدم التطبيق أكواد ومكتبات الطرف الثالث التي تستخدم "ملفات تعريف الارتباط" لجمع المعلومات وتحسين خدماتها.</p><h3>مقدمو الخدمات</h3><p>قد نوظف شركات وأفراد من الطرف الثالث للأسباب التالية: لتسهيل خدمتنا؛ أو لتقديم الخدمة نيابة عنا؛ أو لأداء خدمات متعلقة بالخدمة؛ أو لمساعدتنا في تحليل كيفية استخدام خدمتنا.</p><h3>الأمان</h3><p>صانعو تطبيق Budget Buddy Shop غير مسؤولين عن أي مسؤولية وأضرار. كل المسؤولية تقع على عاتق المستخدم. نحن نقدر ثقتك في تزويدنا بمعلوماتك الشخصية، وبالتالي نسعى لاستخدام وسائل مقبولة تجاريًا لحمايتها. ولكن تذكر أنه لا توجد طريقة نقل عبر الإنترنت، أو طريقة تخزين إلكتروني آمنة وموثوقة بنسبة 100٪، ولا يمكننا ضمان أمانها المطلق.</p><h3>الروابط إلى مواقع أخرى</h3><p>قد تحتوي هذه الخدمة على روابط لمواقع أخرى. إذا نقرت على رابط طرف ثالث، سيتم توجيهك إلى ذلك الموقع. لاحظ أن هذه المواقع الخارجية لا تشغلها نحن. لذلك، ننصحك بشدة بمراجعة سياسة الخصوصية لهذه المواقع.</p><h3>خصوصية الأطفال</h3><p>لا تخاطب هذه الخدمات أي شخص يقل عمره عن 13 عامًا. نحن لا نجمع عن علم معلومات تعريف شخصية من الأطفال دون سن 13 عامًا. في حالة اكتشفنا أن طفلًا دون سن 13 قد زودنا بمعلومات شخصية، فإننا نحذفها فورًا من خوادمنا.</p><h3>التغييرات على سياسة الخصوصية هذه</h3><p>قد نقوم بتحديث سياسة الخصوصية الخاصة بنا من وقت لآخر. وبالتالي، يُنصح بمراجعة هذه الصفحة بشكل دوري لأي تغييرات. سنخطرك بأي تغييرات من خلال نشر سياسة الخصوصية الجديدة على هذه الصفحة. هذه السياسة سارية اعتبارًا من 2025-12-20.</p><h3>اتصل بنا</h3><p>إذا كان لديك أي أسئلة أو اقتراحات حول سياسة الخصوصية الخاصة بنا، فلا تتردد في الاتصال بنا على daastudio42@gmail.com.`,
         termsContent: `<h3>الشروط والأحكام</h3><p>آخر تحديث: 2025-12-20</p><p>من خلال تنزيل التطبيق أو استخدامه، ستطبق هذه الشروط عليك تلقائيًا - لذلك يجب عليك التأكد من قراءتها بعناية قبل استخدام التطبيق. صانعو تطبيق Budget Buddy Shop غير مسؤولين عن أي مسؤولية وأضرار. كل المسؤولية تقع على عاتق المستخدم. لا يُسمح لك بنسخ التطبيق أو أي جزء منه أو علاماتنا التجارية بأي طريقة.</p><p>يخزن تطبيق Budget Buddy Shop ويعالج البيانات الشخصية التي قدمتها لنا، من أجل تقديم خدمتنا. من مسؤوليتك الحفاظ على أمان هاتفك والوصول إلى التطبيق. لذلك نوصيك بعدم عمل جيلبريك أو روت لهاتفك، وهي عملية إزالة قيود البرمجيات والقيود التي يفرضها نظام التشغيل الرسمي لجهازك.</p><p>يستخدم التطبيق خدمات الطرف الثالث التي تعلن عن شروطها وأحكامها الخاصة.</p><h3>التغييرات على هذه الشروط والأحكام</h3><p>قد نقوم بتحديث شروطنا وأحكامنا من وقت لآخر. وبالتالي، يُنصح بمراجعة هذه الصفحة بشكل دوري لأي تغييرات. سنخطرك بأي تغييرات من خلال نشر الشروط والأحكام الجديدة على هذه الصفحة. هذه الشروط والأحكام سارية اعتبارًا من 2025-12-20.</p><h3>اتصل بنا</h3><p>إذا كان لديك أي أسئلة أو اقتراحات حول شروطنا وأحكامنا، فلا تتردد في الاتصال بنا على daastudio42@gmail.com.`
     },
     zh: {
-        searchPlaceholder: "搜索产品...",
-        heroTitle: "最佳折扣",
-        heroSubtitle: "通过每日折扣码发现最受欢迎的产品!",
-        loadingProducts: "加载中",
-        loadingDescription: "产品准备中...",
-        loadingMore: "加载更多产品...",
-        allCategories: "所有类别",
-        allCategoriesModal: "所有类别",
-        filterFavorites: "收藏夹",
-        sortDefault: "排序",
-        sortPriceLow: "价格 ↑",
-        sortPriceHigh: "价格 ↓",
-        sortDiscount: "折扣",
-        sortRating: "评分",
-        favoritesCount: "共 {count} 个收藏产品",
-        clearAllFavorites: "清除所有收藏",
-        noFavoritesTitle: "您还没有收藏产品",
-        noFavoritesDescription: "点击您喜欢的产品旁的心形图标将其添加到收藏夹。",
-        endOfResultsTitle: "您已查看所有产品!",
-        endOfResultsDescription: "您已查看所有列出的产品。尝试不同的类别以获得更多结果。",
-        noProductsFound: "未找到产品。",
-        discountCode: "代码:",
-        buyNow: "立即购买",
-        confirmationTitle: "您确定吗?",
-        confirmationMessage: "您确定要清除所有收藏产品吗?此操作无法撤消。",
-        cancelButton: "否",
-        confirmButton: "是",
-        addedToFavorites: "已添加到收藏夹",
-        removedFromFavorites: "已从收藏夹移除",
-        allFavoritesCleared: "所有收藏已清除",
-        shareText: "查看此产品!",
-        codeCopied: "代码已复制",
-        copyFailed: "复制失败!",
-        emailCopied: "邮件已复制!",
-        homePage: "主页(智能链接)",
-        infoTitle: "信息",
-        appPurpose: "应用目的",
-        appPurposeText: "Budget Buddy Shop 帮助您通过每日折扣码发现最佳产品。每次购物都省钱!",
-        importantNotice: "重要",
-        importantNoticeText: "始终保持应用更新。优惠和链接会定期更新。确保您使用的是最新版本。",
-        rateApp: "评价应用",
-        contact: "联系我们",
-        privacyPolicy: "隐私政策",
-        termsAndConditions: "条款和条件",
-        settingsTitle: "设置",
-        language: "语言",
-        darkMode: "深色模式",
-        lightMode: "浅色模式",
-        openInMedia: "在媒体中打开",
-        openInMediaDesc: "在外部媒体/浏览器应用中打开链接",
-        otherCategory: "其他",
-        imageLoading: "加载中...",
+        searchPlaceholder: "搜索产品...", heroTitle: "最佳折扣", heroSubtitle: "通过每日折扣码发现最受欢迎的产品!",
+        loadingProducts: "加载中", loadingDescription: "产品准备中...", loadingMore: "加载更多产品...",
+        allCategories: "所有类别", allCategoriesModal: "所有类别", filterFavorites: "收藏夹",
+        sortDefault: "排序", sortPriceLow: "价格 ↑", sortPriceHigh: "价格 ↓", sortDiscount: "折扣", sortRating: "评分",
+        favoritesCount: "共 {count} 个收藏产品", clearAllFavorites: "清除所有收藏",
+        noFavoritesTitle: "您还没有收藏产品", noFavoritesDescription: "点击您喜欢的产品旁的心形图标将其添加到收藏夹。",
+        endOfResultsTitle: "您已查看所有产品!", endOfResultsDescription: "您已查看所有列出的产品。尝试不同的类别以获得更多结果。",
+        noProductsFound: "未找到产品。", discountCode: "代码:", buyNow: "立即购买",
+        confirmationTitle: "您确定吗?", confirmationMessage: "您确定要清除所有收藏产品吗?此操作无法撤消。",
+        cancelButton: "否", confirmButton: "是",
+        addedToFavorites: "已添加到收藏夹", removedFromFavorites: "已从收藏夹移除", allFavoritesCleared: "所有收藏已清除",
+        shareText: "查看此产品!", codeCopied: "代码已复制", copyFailed: "复制失败!", emailCopied: "邮件已复制!",
+        homePage: "主页(智能链接)", infoTitle: "信息",
+        appPurpose: "应用目的", appPurposeText: "Budget Buddy Shop 帮助您通过每日折扣码发现最佳产品。每次购物都省钱!",
+        importantNotice: "重要", importantNoticeText: "始终保持应用更新。优惠和链接会定期更新。确保您使用的是最新版本。",
+        rateApp: "评价应用", contact: "联系我们", privacyPolicy: "隐私政策", termsAndConditions: "条款和条件",
+        settingsTitle: "设置", language: "语言", darkMode: "深色模式", lightMode: "浅色模式",
+        openInMedia: "在媒体中打开", openInMediaDesc: "在外部媒体/浏览器应用中打开链接",
+        openInApp: "在应用中打开", openInAppDesc: "在原生应用中打开链接",
+        otherCategory: "其他", imageLoading: "加载中...",
         privacyContent: `<h3>隐私政策</h3><p>最后更新:2025-12-20</p><p>[开发者/公司名称]将 Budget Buddy Shop 应用构建为免费应用。此服务由 [开发者/公司名称] 免费提供,旨在按原样使用。本页用于告知访客我们关于收集、使用和披露个人信息的政策,如果有人决定使用我们的服务。</p><p>如果您选择使用我们的服务,则您同意根据本政策收集和使用信息。我们收集的个人信息用于提供和改进服务。除本隐私政策中所述外,我们不会使用或与任何人分享您的信息。</p><h3>信息收集和使用</h3><p>为了获得更好的体验,在使用我们的服务时,我们可能会要求您向我们提供某些个人身份信息。我们请求的信息将保留在您的设备上,我们不会以任何方式收集。该应用确实使用可能收集用于识别您的信息的第三方服务。</p><h3>日志数据</h3><p>我们想通知您,每当您使用我们的服务时,在应用出现错误的情况下,我们会收集您手机上的数据和信息(通过第三方产品),称为日志数据。此日志数据可能包括诸如您设备的互联网协议("IP")地址、设备名称、操作系统版本、使用我们服务时的应用配置、您使用服务的时间和日期以及其他统计信息等信息。</p><h3>Cookie</h3><p>Cookie 是包含少量数据的文件,通常用作匿名唯一标识符。这些文件从您访问的网站发送到您的浏览器,并存储在设备的内部存储器中。本服务不明确使用这些"cookie"。但是,该应用可能使用使用"cookie"收集信息和改进其服务的第三方代码和库。</p><h3>服务提供商</h3><p>我们可能因以下原因雇佣第三方公司和个人:促进我们的服务;代表我们提供服务;执行与服务相关的服务;或协助我们分析服务的使用方式。</p><h3>安全</h3><p>Budget Buddy Shop 应用的制作者不对任何责任和损害负责。所有责任由用户承担。我们重视您向我们提供个人信息的信任,因此我们努力使用商业上可接受的手段来保护它。但请记住,通过互联网传输的方法或电子存储方法都不是 100% 安全和可靠的,我们不能保证其绝对安全。</p><h3>链接到其他网站</h3><p>此服务可能包含指向其他网站的链接。如果您点击第三方链接,您将被引导到该网站。请注意,这些外部网站不是由我们运营的。因此,我们强烈建议您查看这些网站的隐私政策。</p><h3>儿童隐私</h3><p>这些服务不针对 13 岁以下的任何人。我们不会故意收集 13 岁以下儿童的个人身份信息。如果我们发现 13 岁以下的儿童向我们提供了个人信息,我们会立即从服务器中删除。</p><h3>本隐私政策的更改</h3><p>我们可能会不时更新我们的隐私政策。因此,建议您定期查看此页面以了解任何更改。我们将通过在此页面上发布新的隐私政策来通知您任何更改。本政策自 2025-12-20 起生效。</p><h3>联系我们</h3><p>如果您对我们的隐私政策有任何疑问或建议,请随时通过 daastudio42@gmail.com 与我们联系。`,
         termsContent: `<h3>条款和条件</h3><p>最后更新:2025-12-20</p><p>下载或使用该应用即表示您自动接受这些条款 - 因此,在使用该应用之前,您应确保仔细阅读它们。Budget Buddy Shop 应用的制作者不对任何责任和损害负责。所有责任由用户承担。您不得以任何方式复制、修改该应用、应用的任何部分或我们的商标。</p><p>Budget Buddy Shop 应用存储和处理您向我们提供的个人数据,以提供我们的服务。您有责任确保手机和应用访问的安全。因此,我们建议您不要对手机进行越狱或 root,这是删除设备官方操作系统施加的软件限制和约束的过程。</p><p>该应用确实使用声明其自己的条款和条件的第三方服务。</p><h3>本条款和条件的更改</h3><p>我们可能会不时更新我们的条款和条件。因此,建议您定期查看此页面以了解任何更改。我们将通过在此页面上发布新的条款和条件来通知您任何更改。这些条款和条件自 2025-12-20 起生效。</p><h3>联系我们</h3><p>如果您对我们的条款和条件有任何疑问或建议,请随时通过 daastudio42@gmail.com 与我们联系。`
     },
     ja: {
-        searchPlaceholder: "製品を検索...",
-        heroTitle: "ベストディスカウント",
-        heroSubtitle: "毎日の割引コードで最も人気のある製品を発見しよう!",
-        loadingProducts: "読み込み中",
-        loadingDescription: "商品を準備中...",
-        loadingMore: "さらに商品を読み込み中...",
-        allCategories: "すべてのカテゴリー",
-        allCategoriesModal: "すべてのカテゴリー",
-        filterFavorites: "お気に入り",
-        sortDefault: "並び替え",
-        sortPriceLow: "価格 ↑",
-        sortPriceHigh: "価格 ↓",
-        sortDiscount: "割引",
-        sortRating: "評価",
-        favoritesCount: "合計 {count} 個のお気に入り製品",
-        clearAllFavorites: "すべてのお気に入りをクリア",
-        noFavoritesTitle: "お気に入り製品はまだありません",
-        noFavoritesDescription: "お気に入りの製品横のハートアイコンをクリックしてお気に入りに追加します。",
-        endOfResultsTitle: "すべての製品を表示しました!",
-        endOfResultsDescription: "リストされたすべての製品を表示しました。より多くの結果を得るために別のカテゴリーを試してください。",
-        noProductsFound: "製品が見つかりません。",
-        discountCode: "コード:",
-        buyNow: "購入する",
-        confirmationTitle: "よろしいですか?",
-        confirmationMessage: "すべてのお気に入り製品をクリアしてもよろしいですか?この操作は元に戻せません。",
-        cancelButton: "いいえ",
-        confirmButton: "はい",
-        addedToFavorites: "お気に入りに追加",
-        removedFromFavorites: "お気に入りから削除",
-        allFavoritesCleared: "すべてのお気に入りをクリア",
-        shareText: "この製品をチェック!",
-        codeCopied: "コードをコピーしました",
-        copyFailed: "コピー失敗!",
-        emailCopied: "メールをコピー!",
-        homePage: "ホームページ(スマートリンク)",
-        infoTitle: "情報",
-        appPurpose: "アプリの目的",
-        appPurposeText: "Budget Buddy Shop は、毎日の割引コードで最高の製品を発見するのに役立ちます。すべての購入で節約しましょう!",
-        importantNotice: "重要",
-        importantNoticeText: "アプリを常に最新の状態に保ってください。特典とリンクは定期的に更新されます。最新バージョンを使用していることを確認してください。",
-        rateApp: "アプリを評価",
-        contact: "お問い合わせ",
-        privacyPolicy: "プライバシーポリシー",
-        termsAndConditions: "利用規約",
-        settingsTitle: "設定",
-        language: "言語",
-        darkMode: "ダークモード",
-        lightMode: "ライトモード",
-        openInMedia: "メディアで開く",
-        openInMediaDesc: "外部メディア/ブラウザアプリでリンクを開く",
-        otherCategory: "その他",
-        imageLoading: "読み込み中...",
+        searchPlaceholder: "製品を検索...", heroTitle: "ベストディスカウント", heroSubtitle: "毎日の割引コードで最も人気のある製品を発見しよう!",
+        loadingProducts: "読み込み中", loadingDescription: "商品を準備中...", loadingMore: "さらに商品を読み込み中...",
+        allCategories: "すべてのカテゴリー", allCategoriesModal: "すべてのカテゴリー", filterFavorites: "お気に入り",
+        sortDefault: "並び替え", sortPriceLow: "価格 ↑", sortPriceHigh: "価格 ↓", sortDiscount: "割引", sortRating: "評価",
+        favoritesCount: "合計 {count} 個のお気に入り製品", clearAllFavorites: "すべてのお気に入りをクリア",
+        noFavoritesTitle: "お気に入り製品はまだありません", noFavoritesDescription: "お気に入りの製品横のハートアイコンをクリックしてお気に入りに追加します。",
+        endOfResultsTitle: "すべての製品を表示しました!", endOfResultsDescription: "リストされたすべての製品を表示しました。より多くの結果を得るために別のカテゴリーを試してください。",
+        noProductsFound: "製品が見つかりません。", discountCode: "コード:", buyNow: "購入する",
+        confirmationTitle: "よろしいですか?", confirmationMessage: "すべてのお気に入り製品をクリアしてもよろしいですか?この操作は元に戻せません。",
+        cancelButton: "いいえ", confirmButton: "はい",
+        addedToFavorites: "お気に入りに追加", removedFromFavorites: "お気に入りから削除", allFavoritesCleared: "すべてのお気に入りをクリア",
+        shareText: "この製品をチェック!", codeCopied: "コードをコピーしました", copyFailed: "コピー失敗!", emailCopied: "メールをコピー!",
+        homePage: "ホームページ(スマートリンク)", infoTitle: "情報",
+        appPurpose: "アプリの目的", appPurposeText: "Budget Buddy Shop は、毎日の割引コードで最高の製品を発見するのに役立ちます。すべての購入で節約しましょう!",
+        importantNotice: "重要", importantNoticeText: "アプリを常に最新の状態に保ってください。特典とリンクは定期的に更新されます。最新バージョンを使用していることを確認してください。",
+        rateApp: "アプリを評価", contact: "お問い合わせ", privacyPolicy: "プライバシーポリシー", termsAndConditions: "利用規約",
+        settingsTitle: "設定", language: "言語", darkMode: "ダークモード", lightMode: "ライトモード",
+        openInMedia: "メディアで開く", openInMediaDesc: "外部メディア/ブラウザアプリでリンクを開く",
+        openInApp: "アプリで開く", openInAppDesc: "ネイティブアプリでリンクを開く",
+        otherCategory: "その他", imageLoading: "読み込み中...",
         privacyContent: `<h3>プライバシーポリシー</h3><p>最終更新:2025-12-20</p><p>[開発者/会社名]は、Budget Buddy Shop アプリを無料アプリとして構築しました。このサービスは、[開発者/会社名] によって無償で提供され、そのまま使用することを意図しています。このページは、誰かが私たちのサービスを使用することを決定した場合に、個人情報の収集、使用、開示に関する私たちのポリシーについて訪問者に通知するために使用されます。</p><p>私たちのサービスを使用することを選択した場合、このポリシーに関連して情報の収集と使用に同意したことになります。私たちが収集する個人情報は、サービスの提供と改善のために使用されます。このプライバシーポリシーに記載されている場合を除き、あなたの情報を誰とも使用または共有することはありません。</p><h3>情報の収集と使用</h3><p>より良い体験のために、私たちのサービスを使用している間、私たちはあなたに特定の個人を識別できる情報を提供するように求める場合があります。私たちが要求する情報は、あなたのデバイスに保持され、いかなる方法でも私たちによって収集されることはありません。アプリは、あなたを識別するために使用される情報を収集する可能性のあるサードパーティサービスを使用しています。</p><h3>ログデータ</h3><p>私たちは、あなたが私たちのサービスを使用するたびに、アプリのエラーが発生した場合に、あなたの電話でログデータと呼ばれるデータと情報(サードパーティ製品を通じて)を収集することをお知らせしたいと思います。このログデータには、デバイスのインターネットプロトコル("IP")アドレス、デバイス名、オペレーティングシステムのバージョン、私たちのサービスを利用する際アプリの構成、サービスの使用時間と日付、その他の統計情報などの情報が含まれる場合があります。</p><h3>Cookie</h3><p>Cookie は、一般的に匿名の一意の識別子として使用される少量のデータを含むファイルです。これらは、あなたが訪問するウェブサイトからあなたのブラウザに送信され、デバイスの内部メモリに保存されます。このサービスは、これらの"Cookie"を明示的には使用しません。ただし、アプリは、情報を収集し、サービスを改善するために"Cookie"を使用するサードパーティのコードとライブラリを使用する場合があります。</p><h3>サービスプロバイダー</h3><p>私たちは、以下の理由でサードパーティの企業と個人を雇用する場合があります:私たちのサービスを容易にするため;私たちの代わりにサービスを提供するため;サービス関連のサービスを実行するため;または私たちのサービスの使用方法を分析するのを支援するため。</p><h3>セキュリティ</h3><p>Budget Buddy Shop アプリの制作者は、いかなる責任や損害についても責任を負いません。すべての責任はユーザーにあります。私たちは、あなたが個人情報を提供する際の信頼を重視しており、したがって、それを保護するために商業的に受け入れられる手段を使用するよう努めています。しかし、インターネットを介した送信方法や電子的保存方法は 100% 安全で信頼できるものではなく、その絶対的な安全性を保証できないことを忘れないでください。</p><h3>他のサイトへのリンク</h3><p>このサービスには他のサイトへのリンクが含まれている場合があります。サードパーティのリンクをクリックすると、そのサイトに移動します。これらの外部サイトは私たちによって運営されていないことに注意してください。したがって、これらのウェブサイトのプライバシーポリシーを確認することを強くお勧めします。</p><h3>子供のプライバシー</h3><p>これらのサービスは、13 歳未満の誰にも対応していません。私たちは、13 歳未満の子供から個人を識別できる情報を意図的に収集することはありません。13 歳未満の子供が個人情報を提供したことが判明した場合、直ちにサーバーから削除します。</p><h3>このプライバシーポリシーの変更</h3><p>私たちは、随時プライバシーポリシーを更新する場合があります。したがって、変更がないかこのページを定期的に確認することをお勧めします。新しいプライバシーポリシーをこのページに投稿することで、変更をお知らせします。このポリシーは 2025-12-20 から有効です。</p><h3>お問い合わせ</h3><p>プライバシーポリシーについて質問や提案がある場合は、daastudio42@gmail.com までお気軽にお問い合わせください。`,
         termsContent: `<h3>利用規約</h3><p>最終更新:2025-12-20</p><p>アプリをダウンロードまたは使用することにより、これらの条件が自動的にあなたに適用されます - したがって、アプリを使用する前にそれらを注意深く読むようにしてください。Budget Buddy Shop アプリの制作者は、いかなる責任や損害についても責任を負いません。すべての責任はユーザーにあります。アプリ、アプリのいかなる部分、または私たちの商標をいかなる方法でもコピーまたは変更することは許可されていません。</p><p>Budget Buddy Shop アプリは、私たちのサービスを提供するために、あなたが私たちに提供した個人データを保存および処理します。あなたの電話とアプリへのアクセスを安全に保つことはあなたの責任です。したがって、デバイスの公式オペレーティングシステムによって課されたソフトウェアの制限と制約を削除するプロセスである、電話のジェイルブレイクまたはルート化を行わないことをお勧めします。</p><p>アプリは、独自の利用規約を宣言するサードパーティサービスを使用しています。</p><h3>この利用規約の変更</h3><p>私たちは、随時利用規約を更新する場合があります。したがって、変更がないかこのページを定期的に確認することをお勧めします。新しい利用規約をこのページに投稿することで、変更をお知らせします。これらの利用規約は 2025-12-20 から有効です。</p><h3>お問い合わせ</h3><p>利用規約について質問や提案がある場合は、daastudio42@gmail.com までお気軽にお問い合わせください。`
     }
@@ -952,9 +655,9 @@ let currentCategory = 'all';
 let currentSort = 'default';
 let isLoading = false;
 let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
-let currentLanguage = localStorage.getItem('language') || 'en';
+let currentLanguage = localStorage.getItem('language') || 'en'; // Default is English
 let currentTheme = localStorage.getItem('theme') || 'dark';
-let openInMedia = localStorage.getItem('openInMedia') !== 'false';
+let openInMedia = localStorage.getItem('openInMedia') !== 'false'; // Default is TRUE (Open in Media)
 
 const EXCEL_FILE_URL = './data55.xls';
 const APP_PACKAGE = 'com.DaaStudio.BudgetBuddyShop';
@@ -1015,6 +718,12 @@ function predictCategory(productTitle) {
     return t('otherCategory') || 'Other';
 }
 
+function hasValidImage(p) {
+    if (!p.image) return false;
+    const imgStr = String(p.image).trim().toLowerCase();
+    return imgStr !== '' && imgStr !== 'null' && imgStr !== 'undefined' && (imgStr.startsWith('http://') || imgStr.startsWith('https://') || imgStr.startsWith('data:'));
+}
+
 /* ================================================================
    JAVASCRIPT BRIDGE (Kodular)
 ================================================================ */
@@ -1024,6 +733,23 @@ function sendToApp(value) {
             window.AppInventor.setWebViewString(value);
         }
     } catch(e) { console.log('Bridge error:', e); }
+}
+
+/* ================================================================
+   MODAL FUNCTIONS (Unified & Bulletproof)
+================================================================ */
+function openModal(modalId) {
+    const modal = document.getElementById(modalId);
+    if (!modal) { console.error('Modal not found:', modalId); return; }
+    modal.classList.add('show');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal(modalId) {
+    const modal = document.getElementById(modalId);
+    if (!modal) return;
+    modal.classList.remove('show');
+    document.body.style.overflow = '';
 }
 
 /* ================================================================
@@ -1062,6 +788,7 @@ function updatePageLanguage() {
         }
     });
     updateThemeLabel();
+    updateOpenModeLabel();
     updateFavoritesCount();
     document.getElementById('privacy-content').innerHTML = t('privacyContent');
     document.getElementById('terms-content').innerHTML = t('termsContent');
@@ -1092,39 +819,29 @@ function updateThemeLabel() {
     }
 }
 
-/* ================================================================
-   DRAWER & MODAL FUNCTIONS
-================================================================ */
-function openDrawer(id) {
-    const drawer = document.getElementById(id);
-    const overlay = document.getElementById(id + '-overlay');
-    if (!drawer || !overlay) { console.error('Drawer not found:', id); return; }
-    drawer.classList.add('show');
-    overlay.classList.add('show');
-    document.body.style.overflow = 'hidden';
+function updateOpenModeLabel() {
+    const label = document.getElementById('open-mode-label');
+    const desc = document.getElementById('open-mode-desc');
+    if (!label || !desc) return;
+    if (openInMedia) {
+        label.setAttribute('data-translate', 'openInMedia');
+        label.textContent = t('openInMedia');
+        desc.setAttribute('data-translate', 'openInMediaDesc');
+        desc.textContent = t('openInMediaDesc');
+    } else {
+        label.setAttribute('data-translate', 'openInApp');
+        label.textContent = t('openInApp');
+        desc.setAttribute('data-translate', 'openInAppDesc');
+        desc.textContent = t('openInAppDesc');
+    }
 }
 
-function closeDrawer(id) {
-    const drawer = document.getElementById(id);
-    const overlay = document.getElementById(id + '-overlay');
-    if (!drawer || !overlay) return;
-    drawer.classList.remove('show');
-    overlay.classList.remove('show');
-    document.body.style.overflow = '';
-}
-
-function openModal(id) {
-    const modal = document.getElementById(id);
-    if (!modal) { console.error('Modal not found:', id); return; }
-    modal.classList.add('show');
-    document.body.style.overflow = 'hidden';
-}
-
-function closeModal(id) {
-    const modal = document.getElementById(id);
-    if (!modal) return;
-    modal.classList.remove('show');
-    document.body.style.overflow = '';
+function toggleOpenInMedia(checkbox) {
+    openInMedia = checkbox.checked;
+    localStorage.setItem('openInMedia', openInMedia);
+    updateOpenModeLabel();
+    if (openInMedia) sendToApp("webview_acik");
+    else sendToApp("webview_kapali");
 }
 
 /* ================================================================
@@ -1170,7 +887,7 @@ function updateAllCategoriesButton() {
 }
 
 /* ================================================================
-   EXCEL LOADING & IMAGE PRIORITY
+   EXCEL LOADING & IMAGE PRIORITY (FIXED)
 ================================================================ */
 async function loadExcelFile() {
     try {
@@ -1198,12 +915,12 @@ async function loadExcelFile() {
             }));
             allProducts.forEach(p => { if (!p.category) p.category = predictCategory(p.title); });
             
-            // IMAGE PRIORITY: Products with images first, then without
-            const withImages = shuffleArray(allProducts.filter(p => p.image && p.image.trim() !== ''));
-            const withoutImages = shuffleArray(allProducts.filter(p => !p.image || p.image.trim() === ''));
+            // IMAGE PRIORITY: Products with VALID images first, then without
+            const withImages = shuffleArray(allProducts.filter(hasValidImage));
+            const withoutImages = shuffleArray(allProducts.filter(p => !hasValidImage(p)));
             allProducts = [...withImages, ...withoutImages];
             
-            console.log("Loaded", allProducts.length, "products (Images first)");
+            console.log(`Loaded ${allProducts.length} products (${withImages.length} with valid images, ${withoutImages.length} without)`);
         } else throw new Error('Empty file');
         processProducts();
     } catch (error) {
@@ -1309,7 +1026,7 @@ function handleScroll() {
 }
 
 /* ================================================================
-   RENDER PRODUCTS
+   RENDER PRODUCTS (INFINITE SPINNER FOR MISSING IMAGES)
 ================================================================ */
 function renderProducts(products) {
     const grid = document.getElementById('products');
@@ -1323,7 +1040,7 @@ function renderProducts(products) {
     products.forEach(product => {
         const isFavorite = favorites.includes(product.id);
         const imgId = 'img-' + product.id.replace(/[^a-zA-Z0-9]/g, '');
-        const hasImage = product.image && product.image.trim() !== '';
+        const hasImage = hasValidImage(product);
         const card = document.createElement('div');
         card.className = 'product-card';
         card.innerHTML = `
@@ -1366,7 +1083,7 @@ function handleImageError(imgId) {
     const img = document.getElementById(imgId);
     const loader = document.getElementById('loader-' + imgId);
     if (img) img.classList.add('hidden');
-    if (loader) loader.classList.remove('hidden'); // Spinner stays forever
+    if (loader) loader.classList.remove('hidden'); // Spinner stays forever as requested
 }
 
 function toggleTitle(element) { element.classList.toggle('expanded'); }
@@ -1377,14 +1094,20 @@ function toggleTitle(element) { element.classList.toggle('expanded'); }
 function handleProductClick(url) {
     if (!url || url === '#') return;
     if (!openInMedia) {
+        // Open in App mode (intent)
         const idMatch = url.match(/\/(\d+)\.html/) || url.match(/item\/(\d+)/);
         const productId = idMatch ? idMatch[1] : null;
         if (productId) {
             const intentUrl = `intent://product/${productId}#Intent;scheme=aliexpress;package=com.alibaba.aliexpressmobile;S.browser_fallback=${encodeURIComponent(url)};end`;
             window.location.href = intentUrl;
             setTimeout(() => { window.open(url, '_blank'); }, 1500);
-        } else window.open(url, '_blank');
-    } else window.open(url, '_blank');
+        } else {
+            window.open(url, '_blank');
+        }
+    } else {
+        // Open in Media (default) - external browser
+        window.open(url, '_blank');
+    }
 }
 
 function toggleFavorite(productId, buttonElement) {
@@ -1501,42 +1224,39 @@ function rateApp() { window.open(PLAY_STORE_URL, '_blank'); }
 document.addEventListener('DOMContentLoaded', () => {
     console.log("Page loaded - DOM ready");
 
+    // Apply saved theme
     setTheme(currentTheme);
+    document.getElementById('theme-toggle').checked = (currentTheme === 'light');
+
+    // Apply saved language (Default: English)
     document.getElementById('language-select').value = currentLanguage;
     updatePageLanguage();
+
+    // Apply Open in Media state (Default: TRUE/checked)
     document.getElementById('open-in-media-toggle').checked = openInMedia;
+    updateOpenModeLabel();
     if (openInMedia) sendToApp("webview_acik");
     else sendToApp("webview_kapali");
+
     if (currentLanguage === 'ar') document.documentElement.setAttribute('dir', 'rtl');
 
     // Search
     document.getElementById('search-btn').addEventListener('click', performSearch);
     document.getElementById('search-input').addEventListener('keypress', (e) => { if (e.key === 'Enter') performSearch(); });
 
-    // Info Drawer
-    document.getElementById('info-btn').addEventListener('click', () => openDrawer('info-drawer'));
-    document.getElementById('info-close').addEventListener('click', () => closeDrawer('info-drawer'));
-    document.getElementById('info-overlay').addEventListener('click', () => closeDrawer('info-drawer'));
-
-    // Settings Drawer
-    document.getElementById('settings-btn').addEventListener('click', () => openDrawer('settings-drawer'));
-    document.getElementById('settings-close').addEventListener('click', () => closeDrawer('settings-drawer'));
-    document.getElementById('settings-overlay').addEventListener('click', () => closeDrawer('settings-drawer'));
+    // Info & Settings buttons are handled via inline onclick in HTML for maximum reliability
 
     // Info Items
     document.getElementById('rate-app-btn').addEventListener('click', rateApp);
     document.getElementById('copy-email-btn').addEventListener('click', copyEmail);
 
-    // Privacy & Terms Modals
-    document.getElementById('privacy-btn').addEventListener('click', () => { closeDrawer('info-drawer'); setTimeout(() => openModal('privacy-modal'), 200); });
-    document.getElementById('terms-btn').addEventListener('click', () => { closeDrawer('info-drawer'); setTimeout(() => openModal('terms-modal'), 200); });
+    // Privacy & Terms Modals close handlers
     document.getElementById('privacy-close').addEventListener('click', () => closeModal('privacy-modal'));
     document.getElementById('terms-close').addEventListener('click', () => closeModal('terms-modal'));
     document.getElementById('privacy-modal').addEventListener('click', (e) => { if (e.target.id === 'privacy-modal') closeModal('privacy-modal'); });
     document.getElementById('terms-modal').addEventListener('click', (e) => { if (e.target.id === 'terms-modal') closeModal('terms-modal'); });
 
     // Categories Modal
-    document.getElementById('all-categories-btn').addEventListener('click', () => { renderCategoriesModal(); openModal('categories-modal'); });
     document.getElementById('modal-close').addEventListener('click', () => closeModal('categories-modal'));
     document.getElementById('categories-modal').addEventListener('click', (e) => { if (e.target.id === 'categories-modal') closeModal('categories-modal'); });
 
@@ -1554,28 +1274,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Clear Favorites
     document.getElementById('clear-all-favorites').addEventListener('click', () => openModal('confirmation-modal'));
-    document.getElementById('confirmation-close').addEventListener('click', () => closeModal('confirmation-modal'));
-    document.getElementById('cancel-clear').addEventListener('click', () => closeModal('confirmation-modal'));
-    document.getElementById('confirm-clear').addEventListener('click', clearAllFavorites);
-    document.getElementById('confirmation-modal').addEventListener('click', (e) => { if (e.target.id === 'confirmation-modal') closeModal('confirmation-modal'); });
-
-    // Language & Theme
-    document.getElementById('language-select').addEventListener('change', (e) => changeLanguage(e.target.value));
-    document.getElementById('theme-toggle').addEventListener('change', toggleTheme);
-
-    // Open in Media Toggle
-    document.getElementById('open-in-media-toggle').addEventListener('change', (e) => {
-        openInMedia = e.target.checked;
-        localStorage.setItem('openInMedia', openInMedia);
-        if (openInMedia) sendToApp("webview_acik");
-        else sendToApp("webview_kapali");
-    });
 
     // ESC Key
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-            ['categories-modal', 'confirmation-modal', 'privacy-modal', 'terms-modal'].forEach(id => { const m = document.getElementById(id); if (m && m.classList.contains('show')) closeModal(id); });
-            ['info-drawer', 'settings-drawer'].forEach(id => { const d = document.getElementById(id); if (d && d.classList.contains('show')) closeDrawer(id); });
+            ['categories-modal', 'confirmation-modal', 'privacy-modal', 'terms-modal', 'info-modal', 'settings-modal'].forEach(id => {
+                const m = document.getElementById(id);
+                if (m && m.classList.contains('show')) closeModal(id);
+            });
         }
     });
 
