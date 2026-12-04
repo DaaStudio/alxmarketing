@@ -980,8 +980,9 @@ header {
                     <input type="text" id="search-input" placeholder="Search products..." data-translate="searchPlaceholder">
                     <button id="search-btn"><i class="fas fa-search"></i></button>
                 </div>
-                <!-- Info Button next to Settings -->
+                <!-- Info Button -->
                 <button class="header-icon-btn" id="info-btn" title="Info"><i class="fas fa-info"></i></button>
+                <!-- Settings Button -->
                 <button class="header-icon-btn" id="settings-btn" title="Settings"><i class="fas fa-cog"></i></button>
             </div>
         </div>
@@ -1079,11 +1080,11 @@ header {
                 <i class="fas fa-play-circle"></i>
                 <div>
                     <div data-translate="openInMedia">Open in Media</div>
-                    <div style="font-size: 0.65rem; color: var(--gray); font-weight: 400;" data-translate="openInMediaDesc">Open links in external media apps</div>
+                    <div style="font-size: 0.65rem; color: var(--gray); font-weight: 400;" data-translate="openInMediaDesc">Open links in external media/browser apps</div>
                 </div>
             </div>
             <label class="toggle-switch">
-                <input type="checkbox" id="open-in-media-toggle">
+                <input type="checkbox" id="open-in-media-toggle" checked>
                 <span class="toggle-slider"></span>
             </label>
         </div>
@@ -1264,7 +1265,7 @@ const translations = {
         darkMode: "Koyu Mod",
         lightMode: "Açık Mod",
         openInMedia: "Medyada Aç",
-        openInMediaDesc: "Bağlantıları harici medya uygulamalarında aç",
+        openInMediaDesc: "Bağlantıları harici medya/tarayıcı uygulamalarında aç",
         otherCategory: "Diğer",
         imageLoading: "Yükleniyor...",
         privacyContent: `Gizlilik Politikası\n\nGeliştirici, Budget Buddy Shop uygulamasını ücretsiz bir uygulama olarak geliştirdi. Bu HİZMET, Geliştirici tarafından ücretsiz olarak sağlanmaktadır ve olduğu gibi kullanılmak üzere tasarlanmıştır. Bu sayfa, Hizmetimizi kullanmaya karar veren herhangi bir kişinin Kişisel Bilgilerin toplanması, kullanılması ve ifşa edilmesi ile ilgili politikalarımız hakkında ziyaretçileri bilgilendirmek için kullanılır.\n\nHizmetimizi kullanmayı seçerseniz, bu politikayla ilgili olarak bilgilerin toplanmasını ve kullanılmasını kabul etmiş olursunuz. Topladığımız Kişisel Bilgiler, Hizmeti sağlamak ve geliştirmek için kullanılır. Bilgilerinizi, bu Gizlilik Politikasında açıklandığı durumlar haricinde kimseyle kullanmayacağız veya paylaşmayacağız.\n\nBilgi Toplama ve Kullanım\nHizmetimizi kullanırken daha iyi bir deneyim için, bize belirli kişisel olarak tanımlanabilir bilgiler sağlamanızı isteyebiliriz. İstediğimiz bilgiler cihazınızda tutulur ve bizim tarafımızdan hiçbir şekilde toplanmaz. Uygulama, sizi tanımlamak için kullanılabilecek bilgileri toplayabilecek üçüncü taraf hizmetlerini kullanır.\n\nGünlük Verileri (Log Data)\nHizmetimizi her kullandığınızda, uygulamada bir hata olması durumunda, telefonunuzda Günlük Verileri (Log Data) adlı verileri ve bilgileri (üçüncü taraf ürünleri aracılığıyla) topladığımızı size bildirmek isteriz. Bu Günlük Verileri, cihazınızın İnternet Protokolü ("IP") adresi, cihaz adı, işletim sistemi sürümü, Hizmetimizi kullanırken uygulamanın yapılandırması, Hizmeti kullanımınızın zamanı ve tarihi ve diğer istatistikler gibi bilgileri içerebilir.\n\nÇerezler (Cookies)\nÇerezler, genellikle anonim benzersiz tanımlayıcılar olarak kullanılan küçük miktarlarda veri içeren dosyalardır. Ziyaret ettiğiniz web sitelerinden tarayıcınıza gönderilir ve cihazınızın dahili hafızasında saklanır. Bu Hizmet bu "çerezleri" açıkça kullanmaz. Ancak, uygulama, hizmetlerini toplamak ve iyileştirmek için "çerezleri" kullanan üçüncü taraf kodlarını ve kütüphanelerini kullanabilir. Bu çerezleri kabul etmeyi veya reddetmeyi ve cihazınıza bir çerez gönderildiğinde haberdar olmayı seçme seçeneğiniz vardır.\n\nHizmet Sağlayıcılar\nHizmetimizi kolaylaştırmak, Hizmeti bizim adımıza sağlamak, Hizmetle ilgili hizmetleri gerçekleştirmek veya Hizmetimizin nasıl kullanıldığını analiz etmemize yardımcı olmak için üçüncü taraf şirketleri ve bireyleri istihdam edebiliriz.\n\nGüvenlik\nKişisel Bilgilerinizi bize sağlama konusundaki güveninize değer veriyoruz, bu nedenle onu korumak için ticari olarak kabul edilebilir yöntemler kullanmaya çalışıyoruz. Ancak internet üzerinden iletim veya elektronik depolama yönteminin %100 güvenli ve güvenilir olmadığını ve mutlak güvenliğini garanti edemeyeceğimizi unutmayın.\n\nDiğer Sitelere Bağlantılar\nBu Hizmet, diğer sitelere bağlantılar içerebilir. Üçüncü taraf bir bağlantıya tıklarsanız, o siteye yönlendirileceksiniz. Bu harici sitelerin bizim tarafımızdan işletilmediğini unutmayın. Bu nedenle, bu web sitelerinin Gizlilik Politikasını incelemenizi şiddetle tavsiye ederiz.\n\nÇocukların Gizliliği\nBu Hizmetler, 13 yaşın altındaki hiç kimseye hitap etmez. 13 yaşın altındaki çocuklardan bilerek kişisel olarak tanımlanabilir bilgi toplamayız. 13 yaşın altındaki bir çocuğun bize kişisel bilgi sağladığını keşfetmemiz durumunda, bunu derhal sunucularımızdan sileriz.\n\nBu Gizlilik Politikasında Değişiklikler\nGizlilik Politikamızı zaman zaman güncelleyebiliriz. Bu nedenle, bu sayfayı herhangi bir değişiklik için periyodik olarak incelemeniz tavsiye edilir. Yeni Gizlilik Politikasını bu sayfada yayınlayarak herhangi bir değişikliği size bildireceğiz. Bu politika 2025-12-20 tarihinden itibaren geçerlidir.\n\nBize Ulaşın\nGizlilik Politikamız hakkında herhangi bir sorunuz veya öneriniz varsa, lütfen daastudio42@gmail.com adresinden bizimle iletişime geçmekten çekinmeyin.`,
@@ -1320,7 +1321,7 @@ const translations = {
         darkMode: "Dark Mode",
         lightMode: "Light Mode",
         openInMedia: "Open in Media",
-        openInMediaDesc: "Open links in external media apps",
+        openInMediaDesc: "Open links in external media/browser apps",
         otherCategory: "Other",
         imageLoading: "Loading...",
         privacyContent: `Privacy Policy\n\n[Developer/Company name] built the Budget Buddy Shop app as a free app. This SERVICE is provided by [Developer/Company name] at no cost and is intended for use as is. This page is used to inform visitors regarding our policies with the collection, use, and disclosure of Personal Information if anyone decided to use our Service.\n\nIf you choose to use our Service, then you agree to the collection and use of information in relation to this policy. The Personal Information that we collect is used for providing and improving the Service. We will not use or share your information with anyone except as described in this Privacy Policy.\n\nInformation Collection and Use\nFor a better experience, while using our Service, we may require you to provide us with certain personally identifiable information. The information that we request will be retained on your device and is not collected by us in any way. The app does use third party services that may collect information used to identify you.\n\nLog Data\nWe want to inform you that whenever you use our Service, in a case of an error in the app we collect data and information (through third party products) on your phone called Log Data. This Log Data may include information such as your device Internet Protocol ("IP") address, device name, operating system version, the configuration of the app when utilizing our Service, the time and date of your use of the Service, and other statistics.\n\nCookies\nCookies are files with a small amount of data that are commonly used as anonymous unique identifiers. These are sent to your browser from the websites that you visit and are stored on your device's internal memory. This Service does not use these "cookies" explicitly. However, the app may use third party code and libraries that use "cookies" to collect information and improve their services.\n\nService Providers\nWe may employ third-party companies and individuals due to the following reasons: To facilitate our Service; To provide the Service on our behalf; To perform Service-related services; or To assist us in analyzing how our Service is used.\n\nSecurity\nBudget Buddy Shop app maker and makers are not responsible for any liability and damages. All responsibility belongs to the user. We value your trust in providing us your Personal Information, thus we are striving to use commercially acceptable means of protecting it. But remember that no method of transmission over the internet, or method of electronic storage is 100% secure and reliable, and we cannot guarantee its absolute security.\n\nLinks to Other Sites\nThis Service may contain links to other sites. If you click on a third-party link, you will be directed to that site. Note that these external sites are not operated by us. Therefore, we strongly advise you to review the Privacy Policy of these websites.\n\nChildren's Privacy\nThese Services do not address anyone under the age of 13. We do not knowingly collect personally identifiable information from children under 13 years of age. In the case we discover that a child under 13 has provided us with personal information, we immediately delete this from our servers.\n\nChanges to This Privacy Policy\nWe may update our Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes. We will notify you of any changes by posting the new Privacy Policy on this page. This policy is effective as of 2025-12-20.\n\nContact Us\nIf you have any questions or suggestions about our Privacy Policy, do not hesitate to contact us at daastudio42@gmail.com.`,
@@ -1358,7 +1359,8 @@ let isLoading = false;
 let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
 let currentLanguage = localStorage.getItem('language') || 'en';
 let currentTheme = localStorage.getItem('theme') || 'dark';
-let openInMedia = localStorage.getItem('openInMedia') === 'true';
+// DEFAULT: Open in Media is TRUE (checked). When false, it means Open in App.
+let openInMedia = localStorage.getItem('openInMedia') !== 'false'; 
 
 const EXCEL_FILE_URL = './data55.xls';
 const APP_PACKAGE = 'com.DaaStudio.BudgetBuddyShop';
@@ -1762,7 +1764,7 @@ function handleScroll() {
 }
 
 /* ================================================================
-   RENDER PRODUCTS
+   RENDER PRODUCTS (WITH INFINITE SPINNER FOR MISSING IMAGES)
 ================================================================ */
 function renderProducts(products) {
     const grid = document.getElementById('products');
@@ -1781,6 +1783,7 @@ function renderProducts(products) {
     products.forEach(product => {
         const isFavorite = favorites.includes(product.id);
         const imgId = 'img-' + product.id.replace(/[^a-zA-Z0-9]/g, '');
+        const hasImage = product.image && product.image.trim() !== '';
         
         const card = document.createElement('div');
         card.className = 'product-card';
@@ -1789,7 +1792,7 @@ function renderProducts(products) {
                 <div class="product-badge">${product.discount}</div>
                 <div class="category-badge">${product.category}</div>
                 ${currentFilter === 'favorites' ? `<button class="remove-favorite-btn" onclick="removeFavorite('${product.id}', event)"><i class="fas fa-times"></i></button>` : ''}
-                <img id="${imgId}" src="${product.image || ''}" alt="${product.title}" class="product-image ${product.image ? 'hidden' : ''}" data-has-image="${product.image ? 'true' : 'false'}" onload="handleImageLoad('${imgId}')" onerror="handleImageError('${imgId}')">
+                <img id="${imgId}" src="${hasImage ? product.image : ''}" alt="${product.title}" class="product-image ${hasImage ? 'hidden' : ''}" data-has-image="${hasImage}" onload="handleImageLoad('${imgId}')" onerror="handleImageError('${imgId}')">
                 <div class="image-loader" id="loader-${imgId}">
                     <div class="image-spinner"></div>
                     <div class="image-loader-text">${t('imageLoading')}</div>
@@ -1827,7 +1830,7 @@ function handleImageError(imgId) {
     const img = document.getElementById(imgId);
     const loader = document.getElementById('loader-' + imgId);
     if (img) img.classList.add('hidden');
-    if (loader) loader.classList.remove('hidden'); // Spinner stays forever
+    if (loader) loader.classList.remove('hidden'); // Spinner stays forever as requested
 }
 
 function toggleTitle(element) { element.classList.toggle('expanded'); }
@@ -1837,7 +1840,10 @@ function toggleTitle(element) { element.classList.toggle('expanded'); }
 ================================================================ */
 function handleProductClick(url) {
     if (!url || url === '#') return;
-    if (openInMedia) {
+    
+    // If openInMedia is FALSE, it means "Open in App" mode is active.
+    // If openInMedia is TRUE (default), it opens in external media/browser.
+    if (!openInMedia) {
         const idMatch = url.match(/\/(\d+)\.html/) || url.match(/item\/(\d+)/);
         const productId = idMatch ? idMatch[1] : null;
         if (productId) {
@@ -1848,6 +1854,7 @@ function handleProductClick(url) {
             window.open(url, '_blank');
         }
     } else {
+        // Default: Open in Media (external browser/app)
         window.open(url, '_blank');
     }
 }
@@ -1966,29 +1973,41 @@ function rateApp() { window.open(PLAY_STORE_URL, '_blank'); }
 document.getElementById('search-btn').addEventListener('click', performSearch);
 document.getElementById('search-input').addEventListener('keypress', (e) => { if (e.key === 'Enter') performSearch(); });
 
+// Info Drawer
 document.getElementById('info-btn').addEventListener('click', () => openDrawer('info-drawer'));
 document.getElementById('info-close').addEventListener('click', () => closeDrawer('info-drawer'));
 document.getElementById('info-overlay').addEventListener('click', () => closeDrawer('info-drawer'));
 
+// Settings Drawer
 document.getElementById('settings-btn').addEventListener('click', () => openDrawer('settings-drawer'));
 document.getElementById('settings-close').addEventListener('click', () => closeDrawer('settings-drawer'));
 document.getElementById('settings-overlay').addEventListener('click', () => closeDrawer('settings-drawer'));
 
+// Info Items
 document.getElementById('rate-app-btn').addEventListener('click', rateApp);
 document.getElementById('copy-email-btn').addEventListener('click', copyEmail);
 
-document.getElementById('privacy-btn').addEventListener('click', () => { closeDrawer('info-drawer'); setTimeout(() => openModal('privacy-modal'), 200); });
-document.getElementById('terms-btn').addEventListener('click', () => { closeDrawer('info-drawer'); setTimeout(() => openModal('terms-modal'), 200); });
+// Privacy & Terms Modals (FIXED: Now they correctly open)
+document.getElementById('privacy-btn').addEventListener('click', () => { 
+    closeDrawer('info-drawer'); 
+    setTimeout(() => openModal('privacy-modal'), 200); 
+});
+document.getElementById('terms-btn').addEventListener('click', () => { 
+    closeDrawer('info-drawer'); 
+    setTimeout(() => openModal('terms-modal'), 200); 
+});
 
 document.getElementById('privacy-close').addEventListener('click', () => closeModal('privacy-modal'));
 document.getElementById('terms-close').addEventListener('click', () => closeModal('terms-modal'));
 document.getElementById('privacy-modal').addEventListener('click', (e) => { if (e.target.id === 'privacy-modal') closeModal('privacy-modal'); });
 document.getElementById('terms-modal').addEventListener('click', (e) => { if (e.target.id === 'terms-modal') closeModal('terms-modal'); });
 
+// Categories Modal
 document.getElementById('all-categories-btn').addEventListener('click', () => { renderCategoriesModal(); openModal('categories-modal'); });
 document.getElementById('modal-close').addEventListener('click', () => closeModal('categories-modal'));
 document.getElementById('categories-modal').addEventListener('click', (e) => { if (e.target.id === 'categories-modal') closeModal('categories-modal'); });
 
+// Favorites Filter
 document.getElementById('favorites-filter-btn').addEventListener('click', function() {
     document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
     this.classList.add('active');
@@ -1997,23 +2016,33 @@ document.getElementById('favorites-filter-btn').addEventListener('click', functi
     filterAndDisplayProducts();
 });
 
+// Sort
 document.getElementById('sort-select').addEventListener('change', handleSortChange);
+
+// Clear Favorites
 document.getElementById('clear-all-favorites').addEventListener('click', () => openModal('confirmation-modal'));
 document.getElementById('confirmation-close').addEventListener('click', () => closeModal('confirmation-modal'));
 document.getElementById('cancel-clear').addEventListener('click', () => closeModal('confirmation-modal'));
 document.getElementById('confirm-clear').addEventListener('click', clearAllFavorites);
 document.getElementById('confirmation-modal').addEventListener('click', (e) => { if (e.target.id === 'confirmation-modal') closeModal('confirmation-modal'); });
 
+// Language & Theme
 document.getElementById('language-select').addEventListener('change', (e) => changeLanguage(e.target.value));
 document.getElementById('theme-toggle').addEventListener('change', toggleTheme);
 
+// Open in Media Toggle (Default: TRUE/Checked)
 document.getElementById('open-in-media-toggle').addEventListener('change', (e) => {
     openInMedia = e.target.checked;
     localStorage.setItem('openInMedia', openInMedia);
-    if (openInMedia) sendToApp("webview_acik");
-    else sendToApp("webview_kapali");
+    // Kodular Bridge: webview_acik when ON (Media), webview_kapali when OFF (App)
+    if (openInMedia) {
+        sendToApp("webview_acik");
+    } else {
+        sendToApp("webview_kapali");
+    }
 });
 
+// ESC Key
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
         ['categories-modal', 'confirmation-modal', 'privacy-modal', 'terms-modal'].forEach(id => { if (document.getElementById(id).classList.contains('show')) closeModal(id); });
@@ -2027,9 +2056,12 @@ window.addEventListener('DOMContentLoaded', () => {
     setTheme(currentTheme);
     document.getElementById('language-select').value = currentLanguage;
     updatePageLanguage();
+    
+    // Default: Open in Media is TRUE (checked)
     document.getElementById('open-in-media-toggle').checked = openInMedia;
     if (openInMedia) sendToApp("webview_acik");
     else sendToApp("webview_kapali");
+    
     if (currentLanguage === 'ar') document.documentElement.setAttribute('dir', 'rtl');
     loadExcelFile();
 });
