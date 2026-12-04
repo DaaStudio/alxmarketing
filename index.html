@@ -209,8 +209,8 @@ header { background: var(--header-bg); color: white; padding: 8px 0; box-shadow:
                     <input type="text" id="search-input" placeholder="Search products..." data-translate="searchPlaceholder">
                     <button id="search-btn"><i class="fas fa-search"></i></button>
                 </div>
-                <button class="header-icon-btn" id="info-btn" title="Info" onclick="openModal('info-modal')"><i class="fas fa-info"></i></button>
-                <button class="header-icon-btn" id="settings-btn" title="Settings" onclick="openModal('settings-modal')"><i class="fas fa-cog"></i></button>
+                <button class="header-icon-btn" id="info-btn" title="Info"><i class="fas fa-info"></i></button>
+                <button class="header-icon-btn" id="settings-btn" title="Settings"><i class="fas fa-cog"></i></button>
             </div>
         </div>
     </div>
@@ -236,7 +236,7 @@ header { background: var(--header-bg); color: white; padding: 8px 0; box-shadow:
     </div>
     <div id="main-content" style="display: none;">
         <div class="categories" id="categories">
-            <button class="category-btn active" data-category="all" id="all-categories-btn" onclick="openModal('categories-modal')">
+            <button class="category-btn active" data-category="all" id="all-categories-btn">
                 <i class="fas fa-th-large"></i> <span data-translate="allCategories">All Categories</span> (<span id="all-categories-count">0</span>)
             </button>
             <button class="category-btn" data-filter="favorites" id="favorites-filter-btn">
@@ -252,7 +252,7 @@ header { background: var(--header-bg); color: white; padding: 8px 0; box-shadow:
         </div>
         <div class="favorites-management" id="favorites-management">
             <div id="favorites-count" data-translate="favoritesCount">Total 0 favorite products</div>
-            <button class="clear-favorites-btn" id="clear-all-favorites" data-translate="clearAllFavorites" onclick="openModal('confirmation-modal')">Clear All Favorites</button>
+            <button class="clear-favorites-btn" id="clear-all-favorites" data-translate="clearAllFavorites">Clear All Favorites</button>
         </div>
         <div id="products" class="products-grid"></div>
         <div class="loading" id="loading-indicator">
@@ -1309,6 +1309,12 @@ document.addEventListener('DOMContentLoaded', function() {
     const searchInput = document.getElementById('search-input');
     if (searchBtn) searchBtn.addEventListener('click', performSearch);
     if (searchInput) searchInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') performSearch(); });
+
+    // Info & Settings buttons
+    const infoBtn = document.getElementById('info-btn');
+    const settingsBtn = document.getElementById('settings-btn');
+    if (infoBtn) infoBtn.addEventListener('click', () => openModal('info-modal'));
+    if (settingsBtn) settingsBtn.addEventListener('click', () => openModal('settings-modal'));
 
     // Info Items
     const rateAppBtn = document.getElementById('rate-app-btn');
