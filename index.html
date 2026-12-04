@@ -209,8 +209,8 @@ header { background: var(--header-bg); color: white; padding: 8px 0; box-shadow:
                     <input type="text" id="search-input" placeholder="Search products..." data-translate="searchPlaceholder">
                     <button id="search-btn"><i class="fas fa-search"></i></button>
                 </div>
-                <button class="header-icon-btn" id="info-btn" title="Info" onclick="openModal('info-modal')"><i class="fas fa-info"></i></button>
-                <button class="header-icon-btn" id="settings-btn" title="Settings" onclick="openModal('settings-modal')"><i class="fas fa-cog"></i></button>
+                <button class="header-icon-btn" id="info-btn" title="Info"><i class="fas fa-info"></i></button>
+                <button class="header-icon-btn" id="settings-btn" title="Settings"><i class="fas fa-cog"></i></button>
             </div>
         </div>
     </div>
@@ -288,22 +288,22 @@ header { background: var(--header-bg); color: white; padding: 8px 0; box-shadow:
                 <div class="important-notice-title"><i class="fas fa-exclamation-triangle"></i> <span data-translate="importantNotice">Important</span></div>
                 <p class="important-notice-text" data-translate="importantNoticeText">Always keep the app updated. Deals and links are updated regularly. Make sure you're using the latest version.</p>
             </div>
-            <div class="info-item" onclick="rateApp()">
+            <div class="info-item" onclick="window.open('https://play.google.com/store/apps/details?id=com.DaaStudio.BudgetBuddyShop', '_blank')">
                 <div class="info-item-left"><i class="fas fa-star"></i> <span data-translate="rateApp">Rate App</span></div>
                 <div class="info-item-right"><i class="fas fa-chevron-right"></i></div>
             </div>
-            <div style="margin-bottom: 8px;">
-                <div style="font-size: 0.75rem; color: var(--gray); margin-bottom: 4px; padding: 0 4px;" data-translate="contact">Contact</div>
+            <div style="margin-bottom: 12px;">
+                <div style="font-size: 0.75rem; color: var(--gray); margin-bottom: 4px;" data-translate="contact">Contact</div>
                 <div class="email-row">
                     <a href="mailto:daastudio42@gmail.com" class="email-text">daastudio42@gmail.com</a>
-                    <button class="copy-email-btn" onclick="copyEmail(event)" title="Copy email"><i class="fas fa-copy"></i></button>
+                    <button class="copy-email-btn" onclick="copyEmail(event)"><i class="fas fa-copy"></i></button>
                 </div>
             </div>
-            <div class="info-item" onclick="openModal('privacy-modal'); closeModal('info-modal');">
+            <div class="info-item" onclick="closeModal('info-modal'); setTimeout(()=>openModal('privacy-modal'), 200);">
                 <div class="info-item-left"><i class="fas fa-shield-alt"></i> <span data-translate="privacyPolicy">Privacy Policy</span></div>
                 <div class="info-item-right"><i class="fas fa-chevron-right"></i></div>
             </div>
-            <div class="info-item" onclick="openModal('terms-modal'); closeModal('info-modal');">
+            <div class="info-item" onclick="closeModal('info-modal'); setTimeout(()=>openModal('terms-modal'), 200);">
                 <div class="info-item-left"><i class="fas fa-file-contract"></i> <span data-translate="termsAndConditions">Terms & Conditions</span></div>
                 <div class="info-item-right"><i class="fas fa-chevron-right"></i></div>
             </div>
@@ -369,7 +369,7 @@ header { background: var(--header-bg); color: white; padding: 8px 0; box-shadow:
     <div class="modal-content">
         <div class="modal-header">
             <h3 class="modal-title"><i class="fas fa-th-large"></i> <span data-translate="allCategoriesModal">All Categories</span></h3>
-            <button class="modal-close" onclick="closeModal('categories-modal')"><i class="fas fa-times"></i></button>
+            <button class="modal-close" id="modal-close"><i class="fas fa-times"></i></button>
         </div>
         <div class="modal-body">
             <ul class="categories-modal-list" id="categories-modal-list"></ul>
@@ -699,7 +699,9 @@ function shuffleArray(array) {
 
 function showToast(message) {
     const toast = document.getElementById('toast');
-    document.getElementById('toast-message').textContent = message;
+    const toastMessage = document.getElementById('toast-message');
+    if (!toast || !toastMessage) return;
+    toastMessage.textContent = message;
     toast.classList.add('show');
     setTimeout(() => toast.classList.remove('show'), 3000);
 }
@@ -758,7 +760,8 @@ function closeModal(modalId) {
 function changeLanguage(lang) {
     currentLanguage = lang;
     localStorage.setItem('language', lang);
-    document.getElementById('language-select').value = lang;
+    const langSelect = document.getElementById('language-select');
+    if (langSelect) langSelect.value = lang;
     document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
     updatePageLanguage();
     if (allProducts.length > 0) {
@@ -769,7 +772,8 @@ function changeLanguage(lang) {
             updateAllCategoriesButton();
             renderCategoriesModal();
             if (currentDisplayedCount > 0) {
-                document.getElementById('products').innerHTML = '';
+                const productsGrid = document.getElementById('products');
+                if (productsGrid) productsGrid.innerHTML = '';
                 currentDisplayedCount = 0;
                 loadMoreProducts();
             }
@@ -790,8 +794,10 @@ function updatePageLanguage() {
     updateThemeLabel();
     updateOpenModeLabel();
     updateFavoritesCount();
-    document.getElementById('privacy-content').innerHTML = t('privacyContent');
-    document.getElementById('terms-content').innerHTML = t('termsContent');
+    const privacyContent = document.getElementById('privacy-content');
+    const termsContent = document.getElementById('terms-content');
+    if (privacyContent) privacyContent.innerHTML = t('privacyContent');
+    if (termsContent) termsContent.innerHTML = t('termsContent');
 }
 
 function setTheme(theme) {
@@ -808,6 +814,7 @@ function toggleTheme() { setTheme(currentTheme === 'dark' ? 'light' : 'dark'); }
 function updateThemeLabel() {
     const themeIcon = document.getElementById('theme-icon');
     const themeLabel = document.getElementById('theme-label');
+    if (!themeIcon || !themeLabel) return;
     if (currentTheme === 'dark') {
         themeIcon.className = 'fas fa-moon';
         themeLabel.setAttribute('data-translate', 'darkMode');
@@ -856,6 +863,7 @@ function renderCategoriesModal() {
     });
     const allCategoryList = ['all', 'Automotive & Motorcycle', 'Beauty & Health', 'Phones & Telecommunications', 'Home Improvement & Lighting', 'Jewelry, Watches & Accessories', 'Womens Clothing', 'Electronics', 'Mens Clothing', 'Home & Garden', 'Toys & Games', 'Luggage, Bags & Shoes', 'Furniture', 'Computer, Office & Education', 'Hair Extensions & Wigs', 'Sports & Entertainment', 'Baby & Maternity', 'Plus Sized Clothing', 'Pet Supplies', (t('otherCategory') || 'Other')];
     const list = document.getElementById('categories-modal-list');
+    if (!list) return;
     list.innerHTML = allCategoryList.map(category => {
         let count, displayName;
         if (category === 'all') { count = allProducts.length; displayName = t('allCategories'); }
@@ -874,15 +882,18 @@ function selectCategoryFromModal(category) {
     updateAllCategoriesButton();
     closeModal('categories-modal');
     currentFilter = 'all';
-    document.getElementById('favorites-management').classList.remove('show');
+    const favMgmt = document.getElementById('favorites-management');
+    if (favMgmt) favMgmt.classList.remove('show');
     document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
-    document.getElementById('all-categories-btn').classList.add('active');
+    const allBtn = document.getElementById('all-categories-btn');
+    if (allBtn) allBtn.classList.add('active');
     filterAndDisplayProducts();
 }
 
 function updateAllCategoriesButton() {
     const count = currentCategory === 'all' ? allProducts.length : allProducts.filter(p => p.category === currentCategory).length;
     const btn = document.getElementById('all-categories-btn');
+    if (!btn) return;
     btn.innerHTML = `<i class="fas fa-th-large"></i> <span data-translate="allCategories">${currentCategory === 'all' ? t('allCategories') : currentCategory}</span> (<span id="all-categories-count">${count}</span>)`;
 }
 
@@ -925,20 +936,27 @@ async function loadExcelFile() {
         processProducts();
     } catch (error) {
         console.error("Load error:", error);
-        document.getElementById('status-info').style.display = 'none';
-        document.getElementById('home-page-btn-container').style.display = 'block';
+        const statusInfo = document.getElementById('status-info');
+        const homeBtn = document.getElementById('home-page-btn-container');
+        if (statusInfo) statusInfo.style.display = 'none';
+        if (homeBtn) homeBtn.style.display = 'block';
     }
 }
 
 function processProducts() {
     if (allProducts.length === 0) {
-        document.getElementById('status-info').style.display = 'none';
-        document.getElementById('home-page-btn-container').style.display = 'block';
+        const statusInfo = document.getElementById('status-info');
+        const homeBtn = document.getElementById('home-page-btn-container');
+        if (statusInfo) statusInfo.style.display = 'none';
+        if (homeBtn) homeBtn.style.display = 'block';
         return;
     }
-    document.getElementById('status-info').style.display = 'none';
-    document.getElementById('home-page-btn-container').style.display = 'none';
-    document.getElementById('main-content').style.display = 'block';
+    const statusInfo = document.getElementById('status-info');
+    const homeBtn = document.getElementById('home-page-btn-container');
+    const mainContent = document.getElementById('main-content');
+    if (statusInfo) statusInfo.style.display = 'none';
+    if (homeBtn) homeBtn.style.display = 'none';
+    if (mainContent) mainContent.style.display = 'block';
     updateAllCategoriesButton();
     filterAndDisplayProducts();
 }
@@ -948,20 +966,24 @@ function processProducts() {
 ================================================================ */
 function filterAndDisplayProducts() {
     filteredProducts = [...allProducts];
+    const favMgmt = document.getElementById('favorites-management');
     if (currentFilter === 'favorites') {
         filteredProducts = filteredProducts.filter(p => favorites.includes(p.id));
-        document.getElementById('favorites-management').classList.add('show');
+        if (favMgmt) favMgmt.classList.add('show');
         if (favorites.length === 0) {
-            document.getElementById('products').innerHTML = '';
-            document.getElementById('no-favorites').style.display = 'block';
-            document.getElementById('products').style.display = 'none';
-            document.getElementById('end-of-results').style.display = 'none';
-            document.getElementById('loading-indicator').style.display = 'none';
+            const productsGrid = document.getElementById('products');
+            const noFavorites = document.getElementById('no-favorites');
+            const endOfResults = document.getElementById('end-of-results');
+            const loadingInd = document.getElementById('loading-indicator');
+            if (productsGrid) { productsGrid.innerHTML = ''; productsGrid.style.display = 'none'; }
+            if (noFavorites) noFavorites.style.display = 'block';
+            if (endOfResults) endOfResults.style.display = 'none';
+            if (loadingInd) loadingInd.style.display = 'none';
             return;
         }
     } else {
         if (currentCategory !== 'all') filteredProducts = filteredProducts.filter(p => p.category === currentCategory);
-        document.getElementById('favorites-management').classList.remove('show');
+        if (favMgmt) favMgmt.classList.remove('show');
     }
     filteredProducts = applySorting(filteredProducts);
     currentDisplayedCount = 0;
@@ -982,7 +1004,7 @@ function applySorting(products) {
 
 function extractPrice(priceStr) { if (!priceStr) return 0; const match = String(priceStr).match(/[\d.,]+/); return match ? parseFloat(match[0].replace(',', '')) : 0; }
 function extractDiscount(discountStr) { if (!discountStr) return 0; const match = String(discountStr).match(/\d+/); return match ? parseInt(match[0]) : 0; }
-function handleSortChange() { currentSort = document.getElementById('sort-select').value; currentDisplayedCount = 0; filterAndDisplayProducts(); }
+function handleSortChange() { const sortSel = document.getElementById('sort-select'); if (sortSel) currentSort = sortSel.value; currentDisplayedCount = 0; filterAndDisplayProducts(); }
 
 /* ================================================================
    LOAD MORE / INFINITE SCROLL
@@ -992,27 +1014,40 @@ function loadMoreProducts() {
     const startIndex = currentDisplayedCount;
     const endIndex = Math.min(currentDisplayedCount + productsPerPage, filteredProducts.length);
     if (startIndex >= filteredProducts.length) {
-        document.getElementById('end-of-results').style.display = 'block';
-        document.getElementById('loading-indicator').style.display = 'none';
+        const endOfResults = document.getElementById('end-of-results');
+        const loadingInd = document.getElementById('loading-indicator');
+        if (endOfResults) endOfResults.style.display = 'block';
+        if (loadingInd) loadingInd.style.display = 'none';
         return;
     }
     isLoading = true;
-    document.getElementById('loading-indicator').style.display = 'block';
-    document.getElementById('end-of-results').style.display = 'none';
+    const loadingInd = document.getElementById('loading-indicator');
+    const endOfResults = document.getElementById('end-of-results');
+    if (loadingInd) loadingInd.style.display = 'block';
+    if (endOfResults) endOfResults.style.display = 'none';
     setTimeout(() => {
         const productsToShow = filteredProducts.slice(startIndex, endIndex);
-        if (currentDisplayedCount === 0) document.getElementById('products').innerHTML = '';
+        if (currentDisplayedCount === 0) {
+            const productsGrid = document.getElementById('products');
+            if (productsGrid) productsGrid.innerHTML = '';
+        }
         renderProducts(productsToShow);
         currentDisplayedCount = endIndex;
         isLoading = false;
-        document.getElementById('loading-indicator').style.display = 'none';
-        if (currentDisplayedCount >= filteredProducts.length) document.getElementById('end-of-results').style.display = 'block';
+        const loadingInd2 = document.getElementById('loading-indicator');
+        if (loadingInd2) loadingInd2.style.display = 'none';
+        if (currentDisplayedCount >= filteredProducts.length) {
+            const endOfResults2 = document.getElementById('end-of-results');
+            if (endOfResults2) endOfResults2.style.display = 'block';
+        }
+        const noFavorites = document.getElementById('no-favorites');
+        const productsGrid = document.getElementById('products');
         if (currentFilter === 'favorites' && filteredProducts.length === 0) {
-            document.getElementById('no-favorites').style.display = 'block';
-            document.getElementById('products').style.display = 'none';
+            if (noFavorites) noFavorites.style.display = 'block';
+            if (productsGrid) productsGrid.style.display = 'none';
         } else {
-            document.getElementById('no-favorites').style.display = 'none';
-            document.getElementById('products').style.display = 'grid';
+            if (noFavorites) noFavorites.style.display = 'none';
+            if (productsGrid) productsGrid.style.display = 'grid';
         }
     }, 300);
 }
@@ -1030,12 +1065,18 @@ function handleScroll() {
 ================================================================ */
 function renderProducts(products) {
     const grid = document.getElementById('products');
+    if (!grid) return;
     if (products.length === 0 && currentDisplayedCount === 0) {
-        if (currentFilter === 'favorites') { document.getElementById('no-favorites').style.display = 'block'; grid.style.display = 'none'; }
-        else grid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-color);">${t('noProductsFound')}</p>`;
+        if (currentFilter === 'favorites') {
+            const noFavorites = document.getElementById('no-favorites');
+            if (noFavorites) { noFavorites.style.display = 'block'; grid.style.display = 'none'; }
+        } else {
+            grid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-color);">${t('noProductsFound')}</p>`;
+        }
         return;
     }
-    document.getElementById('no-favorites').style.display = 'none';
+    const noFavorites = document.getElementById('no-favorites');
+    if (noFavorites) noFavorites.style.display = 'none';
     grid.style.display = 'grid';
     products.forEach(product => {
         const isFavorite = favorites.includes(product.id);
@@ -1043,47 +1084,58 @@ function renderProducts(products) {
         const hasImage = hasValidImage(product);
         const card = document.createElement('div');
         card.className = 'product-card';
+        const safeLink = (product.link || '#').replace(/'/g, "\\'");
+        const safeCode = (product.code || '').replace(/'/g, "\\'");
+        const safeTitle = (product.title || '').replace(/</g, "&lt;").replace(/>/g, "&gt;");
         card.innerHTML = `
-            <div class="product-image-container" onclick="handleProductClick('${product.link}')">
+            <div class="product-image-container" onclick="handleProductClick('${safeLink}')">
                 <div class="product-badge">${product.discount}</div>
                 <div class="category-badge">${product.category}</div>
                 ${currentFilter === 'favorites' ? `<button class="remove-favorite-btn" onclick="removeFavorite('${product.id}', event)"><i class="fas fa-times"></i></button>` : ''}
-                <img id="${imgId}" src="${hasImage ? product.image : ''}" alt="${product.title}" class="product-image ${hasImage ? 'hidden' : ''}" data-has-image="${hasImage}" onload="handleImageLoad('${imgId}')" onerror="handleImageError('${imgId}')">
-                <div class="image-loader" id="loader-${imgId}">
+                <img id="${imgId}" src="${hasImage ? product.image : ''}" alt="${safeTitle}" class="product-image ${hasImage ? '' : 'hidden'}" data-has-image="${hasImage}" onload="handleImageLoad('${imgId}')" onerror="handleImageError('${imgId}')">
+                <div class="image-loader" id="loader-${imgId}" style="${hasImage ? 'display:none;' : 'display:flex;'}">
                     <div class="image-spinner"></div>
                     <div class="image-loader-text">${t('imageLoading')}</div>
                 </div>
             </div>
             <div class="product-info">
-                <h3 class="product-title" onclick="toggleTitle(this)">${product.title}</h3>
+                <h3 class="product-title" onclick="toggleTitle(this)">${safeTitle}</h3>
                 <div class="product-price">
                     <span class="current-price">${product.discountPrice}</span>
                     <span class="original-price">${product.originalPrice}</span>
                     <span class="discount">${product.discount}</span>
                 </div>
-                ${product.code ? `<div class="product-code"><span class="code-label">${t('discountCode')}</span><span class="code-value" onclick="copyCode('${product.code}', event)">${product.code}</span></div>` : ''}
+                ${product.code ? `<div class="product-code"><span class="code-label">${t('discountCode')}</span><span class="code-value" onclick="copyCode('${safeCode}', event)">${product.code}</span></div>` : ''}
                 <div class="product-actions">
-                    <a href="#" onclick="handleProductClick('${product.link}'); return false;" class="buy-btn"><i class="fas fa-shopping-cart"></i> ${t('buyNow')}</a>
+                    <a href="#" onclick="handleProductClick('${safeLink}'); return false;" class="buy-btn"><i class="fas fa-shopping-cart"></i> ${t('buyNow')}</a>
                     <button class="wishlist-btn ${isFavorite ? 'active' : ''}" onclick="toggleFavorite('${product.id}', this)"><i class="${isFavorite ? 'fas' : 'far'} fa-heart"></i></button>
-                    <button class="share-btn" onclick="shareProduct('${product.title.replace(/'/g, "\\'")}', '${product.link}', '${product.code}', event)"><i class="fas fa-share-alt"></i></button>
+                    <button class="share-btn" data-product-id="${product.id}"><i class="fas fa-share-alt"></i></button>
                 </div>
             </div>
         `;
         grid.appendChild(card);
+        // Attach share handler
+        const shareBtn = card.querySelector('.share-btn');
+        if (shareBtn) {
+            shareBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                shareProduct(product, e);
+            });
+        }
     });
 }
 
 function handleImageLoad(imgId) {
     const img = document.getElementById(imgId);
     const loader = document.getElementById('loader-' + imgId);
-    if (img && loader && img.getAttribute('data-has-image') === 'true') { img.classList.remove('hidden'); loader.classList.add('hidden'); }
+    if (img && loader && img.getAttribute('data-has-image') === 'true') { img.classList.remove('hidden'); loader.style.display = 'none'; }
 }
 
 function handleImageError(imgId) {
     const img = document.getElementById(imgId);
     const loader = document.getElementById('loader-' + imgId);
     if (img) img.classList.add('hidden');
-    if (loader) loader.classList.remove('hidden'); // Spinner stays forever as requested
+    if (loader) loader.style.display = 'flex'; // Spinner stays forever as requested
 }
 
 function toggleTitle(element) { element.classList.toggle('expanded'); }
@@ -1127,9 +1179,10 @@ function toggleFavorite(productId, buttonElement) {
         currentDisplayedCount = 0;
         filterAndDisplayProducts();
         if (favorites.length === 0) {
-            document.getElementById('products').innerHTML = '';
-            document.getElementById('no-favorites').style.display = 'block';
-            document.getElementById('products').style.display = 'none';
+            const productsGrid = document.getElementById('products');
+            const noFavorites = document.getElementById('no-favorites');
+            if (productsGrid) { productsGrid.innerHTML = ''; productsGrid.style.display = 'none'; }
+            if (noFavorites) noFavorites.style.display = 'block';
         }
     }
 }
@@ -1146,9 +1199,10 @@ function removeFavorite(productId, event) {
             currentDisplayedCount = 0;
             filterAndDisplayProducts();
             if (favorites.length === 0) {
-                document.getElementById('products').innerHTML = '';
-                document.getElementById('no-favorites').style.display = 'block';
-                document.getElementById('products').style.display = 'none';
+                const productsGrid = document.getElementById('products');
+                const noFavorites = document.getElementById('no-favorites');
+                if (productsGrid) { productsGrid.innerHTML = ''; productsGrid.style.display = 'none'; }
+                if (noFavorites) noFavorites.style.display = 'block';
             }
         }
     }
@@ -1162,10 +1216,11 @@ function clearAllFavorites() {
         updateFavoritesUI();
         closeModal('confirmation-modal');
         if (currentFilter === 'favorites') {
-            document.getElementById('products').innerHTML = '';
+            const productsGrid = document.getElementById('products');
+            const noFavorites = document.getElementById('no-favorites');
+            if (productsGrid) { productsGrid.innerHTML = ''; productsGrid.style.display = 'none'; }
+            if (noFavorites) noFavorites.style.display = 'block';
             currentDisplayedCount = 0;
-            document.getElementById('no-favorites').style.display = 'block';
-            document.getElementById('products').style.display = 'none';
         } else {
             document.querySelectorAll('.wishlist-btn').forEach(btn => { btn.classList.remove('active'); btn.innerHTML = '<i class="far fa-heart"></i>'; });
         }
@@ -1187,7 +1242,9 @@ function updateFavoritesCount() {
 }
 
 function performSearch() {
-    const term = document.getElementById('search-input').value.toLowerCase().trim();
+    const searchInput = document.getElementById('search-input');
+    if (!searchInput) return;
+    const term = searchInput.value.toLowerCase().trim();
     if (!term) { currentDisplayedCount = 0; filterAndDisplayProducts(); return; }
     filteredProducts = allProducts.filter(p => p.title.toLowerCase().includes(term) || (p.category && p.category.toLowerCase().includes(term)));
     currentDisplayedCount = 0;
@@ -1204,14 +1261,14 @@ function copyEmail(event) {
     navigator.clipboard.writeText(CONTACT_EMAIL).then(() => showToast(t('emailCopied'))).catch(() => showToast(t('copyFailed')));
 }
 
-function shareProduct(title, link, code, event) {
+function shareProduct(product, event) {
     if (event) event.stopPropagation();
     const shareText = t('shareText');
-    const discountCode = code ? `\n${t('discountCode')} ${code}` : '';
+    const discountCode = product.code ? `\n${t('discountCode')} ${product.code}` : '';
     if (navigator.share) {
-        navigator.share({ title: title, text: `${shareText}${discountCode}`, url: link }).catch(err => console.log('Share cancelled'));
+        navigator.share({ title: product.title, text: `${shareText}${discountCode}`, url: product.link }).catch(err => console.log('Share cancelled'));
     } else {
-        navigator.clipboard.writeText(`${title} - ${link}${discountCode}`);
+        navigator.clipboard.writeText(`${product.title} - ${product.link}${discountCode}`);
         showToast(t('codeCopied'));
     }
 }
@@ -1219,49 +1276,70 @@ function shareProduct(title, link, code, event) {
 function rateApp() { window.open(PLAY_STORE_URL, '_blank'); }
 
 /* ================================================================
-   EVENT LISTENERS & INIT
+   INIT - ALL EVENT LISTENERS IN DOMContentLoaded
 ================================================================ */
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', function() {
     console.log("Page loaded - DOM ready");
 
     // Apply saved theme
     setTheme(currentTheme);
-    document.getElementById('theme-toggle').checked = (currentTheme === 'light');
+    const themeToggle = document.getElementById('theme-toggle');
+    if (themeToggle) themeToggle.checked = (currentTheme === 'light');
 
     // Apply saved language (Default: English)
-    document.getElementById('language-select').value = currentLanguage;
+    const langSelect = document.getElementById('language-select');
+    if (langSelect) langSelect.value = currentLanguage;
     updatePageLanguage();
 
     // Apply Open in Media state (Default: TRUE/checked)
-    document.getElementById('open-in-media-toggle').checked = openInMedia;
-    updateOpenModeLabel();
+    const openMediaToggle = document.getElementById('open-in-media-toggle');
+    if (openMediaToggle) {
+        openMediaToggle.checked = openInMedia;
+        updateOpenModeLabel();
+    }
     if (openInMedia) sendToApp("webview_acik");
     else sendToApp("webview_kapali");
 
     if (currentLanguage === 'ar') document.documentElement.setAttribute('dir', 'rtl');
 
     // Search
-    document.getElementById('search-btn').addEventListener('click', performSearch);
-    document.getElementById('search-input').addEventListener('keypress', (e) => { if (e.key === 'Enter') performSearch(); });
+    const searchBtn = document.getElementById('search-btn');
+    const searchInput = document.getElementById('search-input');
+    if (searchBtn) searchBtn.addEventListener('click', performSearch);
+    if (searchInput) searchInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') performSearch(); });
 
-    // Info & Settings buttons are handled via inline onclick in HTML for maximum reliability
+    // Info & Settings buttons
+    const infoBtn = document.getElementById('info-btn');
+    const settingsBtn = document.getElementById('settings-btn');
+    if (infoBtn) infoBtn.addEventListener('click', () => openModal('info-modal'));
+    if (settingsBtn) settingsBtn.addEventListener('click', () => openModal('settings-modal'));
 
     // Info Items
-    document.getElementById('rate-app-btn').addEventListener('click', rateApp);
-    document.getElementById('copy-email-btn').addEventListener('click', copyEmail);
+    const rateAppBtn = document.getElementById('rate-app-btn');
+    const copyEmailBtn = document.getElementById('copy-email-btn');
+    if (rateAppBtn) rateAppBtn.addEventListener('click', rateApp);
+    if (copyEmailBtn) copyEmailBtn.addEventListener('click', copyEmail);
 
     // Privacy & Terms Modals close handlers
-    document.getElementById('privacy-close').addEventListener('click', () => closeModal('privacy-modal'));
-    document.getElementById('terms-close').addEventListener('click', () => closeModal('terms-modal'));
-    document.getElementById('privacy-modal').addEventListener('click', (e) => { if (e.target.id === 'privacy-modal') closeModal('privacy-modal'); });
-    document.getElementById('terms-modal').addEventListener('click', (e) => { if (e.target.id === 'terms-modal') closeModal('terms-modal'); });
+    const privacyClose = document.getElementById('privacy-close');
+    const termsClose = document.getElementById('terms-close');
+    if (privacyClose) privacyClose.addEventListener('click', () => closeModal('privacy-modal'));
+    if (termsClose) termsClose.addEventListener('click', () => closeModal('terms-modal'));
+    
+    const privacyModal = document.getElementById('privacy-modal');
+    const termsModal = document.getElementById('terms-modal');
+    if (privacyModal) privacyModal.addEventListener('click', (e) => { if (e.target.id === 'privacy-modal') closeModal('privacy-modal'); });
+    if (termsModal) termsModal.addEventListener('click', (e) => { if (e.target.id === 'terms-modal') closeModal('terms-modal'); });
 
     // Categories Modal
-    document.getElementById('modal-close').addEventListener('click', () => closeModal('categories-modal'));
-    document.getElementById('categories-modal').addEventListener('click', (e) => { if (e.target.id === 'categories-modal') closeModal('categories-modal'); });
+    const modalCloseBtn = document.getElementById('modal-close');
+    const categoriesModalEl = document.getElementById('categories-modal');
+    if (modalCloseBtn) modalCloseBtn.addEventListener('click', () => closeModal('categories-modal'));
+    if (categoriesModalEl) categoriesModalEl.addEventListener('click', (e) => { if (e.target.id === 'categories-modal') closeModal('categories-modal'); });
 
     // Favorites Filter
-    document.getElementById('favorites-filter-btn').addEventListener('click', function() {
+    const favoritesFilterBtn = document.getElementById('favorites-filter-btn');
+    if (favoritesFilterBtn) favoritesFilterBtn.addEventListener('click', function() {
         document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
         this.classList.add('active');
         currentFilter = 'favorites';
@@ -1270,10 +1348,34 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Sort
-    document.getElementById('sort-select').addEventListener('change', handleSortChange);
+    const sortSelect = document.getElementById('sort-select');
+    if (sortSelect) sortSelect.addEventListener('change', handleSortChange);
 
     // Clear Favorites
-    document.getElementById('clear-all-favorites').addEventListener('click', () => openModal('confirmation-modal'));
+    const clearAllFavoritesBtn = document.getElementById('clear-all-favorites');
+    if (clearAllFavoritesBtn) clearAllFavoritesBtn.addEventListener('click', () => openModal('confirmation-modal'));
+    
+    const cancelClearBtn = document.getElementById('cancel-clear');
+    if (cancelClearBtn) cancelClearBtn.addEventListener('click', () => closeModal('confirmation-modal'));
+    
+    const confirmClearBtn = document.getElementById('confirm-clear');
+    if (confirmClearBtn) confirmClearBtn.addEventListener('click', clearAllFavorites);
+    
+    const confirmationModalEl = document.getElementById('confirmation-modal');
+    if (confirmationModalEl) confirmationModalEl.addEventListener('click', (e) => { if (e.target.id === 'confirmation-modal') closeModal('confirmation-modal'); });
+
+    // Language & Theme
+    if (langSelect) langSelect.addEventListener('change', (e) => changeLanguage(e.target.value));
+    if (themeToggle) themeToggle.addEventListener('change', toggleTheme);
+
+    // Open in Media Toggle
+    if (openMediaToggle) openMediaToggle.addEventListener('change', (e) => {
+        openInMedia = e.target.checked;
+        localStorage.setItem('openInMedia', openInMedia);
+        updateOpenModeLabel();
+        if (openInMedia) sendToApp("webview_acik");
+        else sendToApp("webview_kapali");
+    });
 
     // ESC Key
     document.addEventListener('keydown', (e) => {
