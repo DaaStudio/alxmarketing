@@ -1,1 +1,3145 @@
-a
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#121212">
+<title>Budget Buddy Shop</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+    --primary: #ff3366;
+    --primary-dark: #e62e5e;
+    --secondary: #7c5cff;
+    --dark: #121212;
+    --darker: #0a0a0a;
+    --light: #1e1e1e;
+    --gray: #8a8a8a;
+    --dark-gray: #2a2a2a;
+    --success: #28a745;
+    --warning: #ffc107;
+    --danger: #dc3545;
+    --border-radius: 12px;
+    --shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    --transition: all 0.3s ease;
+    /* Dark theme (default) */
+    --bg-color: #121212;
+    --text-color: #f0f0f0;
+    --card-bg: #1e1e1e;
+    --header-bg: linear-gradient(135deg, var(--primary), var(--secondary));
+    --footer-bg: #0a0a0a;
+    --image-border: #333;
+    --input-bg: rgba(255,255,255,0.1);
+    --border-color: rgba(255,255,255,0.1);
+}
+
+[data-theme="light"] {
+    --bg-color: #f5f6fa;
+    --text-color: #1a1a2e;
+    --card-bg: #ffffff;
+    --dark-gray: #e5e5e5;
+    --gray: #666666;
+    --footer-bg: #eaeaea;
+    --image-border: #ddd;
+    --input-bg: #f0f0f0;
+    --border-color: rgba(0,0,0,0.1);
+    --shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 10px;
+}
+
+/* ============ HEADER ============ */
+header {
+    background: var(--header-bg);
+    color: white;
+    padding: 8px 0;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.logo {
+    height: 30px;
+    width: auto;
+    object-fit: contain;
+    border-radius: 4px;
+    transition: var(--transition);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+    justify-content: flex-end;
+}
+
+/* Header icon buttons (info, settings) */
+.header-icon-btn {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    transition: var(--transition);
+    flex-shrink: 0;
+    position: relative;
+}
+
+.header-icon-btn:hover, .header-icon-btn:active {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.05);
+}
+
+.header-icon-btn.active {
+    background: rgba(255,255,255,0.35);
+}
+
+/* Search bar */
+.search-bar {
+    display: flex;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    overflow: hidden;
+    flex: 1;
+    min-width: 80px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.search-bar input {
+    flex: 1;
+    border: none;
+    padding: 6px 12px;
+    outline: none;
+    font-size: 0.75rem;
+    color: white;
+    background: transparent;
+    min-width: 0;
+}
+
+.search-bar input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.search-bar button {
+    background: var(--primary);
+    border: none;
+    color: white;
+    padding: 0 12px;
+    cursor: pointer;
+    transition: var(--transition);
+    flex-shrink: 0;
+}
+
+.search-bar button:hover {
+    background: var(--primary-dark);
+}
+
+/* ============ DRAWERS (Info & Settings) ============ */
+.drawer-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.drawer-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.drawer {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 85%;
+    max-width: 360px;
+    height: 100vh;
+    background: var(--card-bg);
+    color: var(--text-color);
+    z-index: 2001;
+    transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    box-shadow: -5px 0 20px rgba(0,0,0,0.3);
+    overflow: hidden;
+}
+
+.drawer.show {
+    right: 0;
+}
+
+.drawer-header {
+    padding: 16px;
+    background: var(--header-bg);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.drawer-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.drawer-close {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.drawer-close:hover {
+    background: rgba(255,255,255,0.35);
+    transform: rotate(90deg);
+}
+
+.drawer-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+}
+
+.drawer-body::-webkit-scrollbar {
+    width: 4px;
+}
+.drawer-body::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 4px;
+}
+
+.drawer-section {
+    background: var(--bg-color);
+    border: 1px solid var(--dark-gray);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 10px;
+}
+
+.drawer-section-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.drawer-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    background: var(--bg-color);
+    border: 1px solid var(--dark-gray);
+    border-radius: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+    color: var(--text-color);
+}
+
+.drawer-item:hover, .drawer-item:active {
+    border-color: var(--primary);
+    transform: translateX(-2px);
+}
+
+.drawer-item-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.drawer-item-left i {
+    color: var(--primary);
+    width: 20px;
+    text-align: center;
+}
+
+.drawer-item-right {
+    color: var(--gray);
+    font-size: 0.75rem;
+}
+
+/* Email row with copy */
+.email-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-color);
+    border: 1px solid var(--dark-gray);
+    border-radius: 10px;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+}
+
+.email-text {
+    flex: 1;
+    font-size: 0.78rem;
+    color: var(--primary);
+    text-decoration: none;
+    word-break: break-all;
+}
+
+.copy-email-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    flex-shrink: 0;
+}
+
+.copy-email-btn:hover {
+    background: var(--primary-dark);
+}
+
+/* Important notice box */
+.important-notice {
+    background: linear-gradient(135deg, rgba(255,51,102,0.15), rgba(124,92,255,0.15));
+    border: 1px solid var(--primary);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 10px;
+}
+
+.important-notice-title {
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.important-notice-text {
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--text-color);
+}
+
+/* Settings items */
+.settings-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    background: var(--bg-color);
+    border: 1px solid var(--dark-gray);
+    border-radius: 10px;
+    margin-bottom: 8px;
+}
+
+.settings-item-label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.settings-item-label i {
+    color: var(--primary);
+    width: 20px;
+    text-align: center;
+}
+
+/* Toggle switch */
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 26px;
+    flex-shrink: 0;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: var(--dark-gray);
+    transition: 0.3s;
+    border-radius: 26px;
+}
+
+.toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.3s;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.toggle-switch input:checked + .toggle-slider {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+}
+
+.toggle-switch input:checked + .toggle-slider:before {
+    transform: translateX(24px);
+}
+
+/* Language selector in settings */
+.language-select {
+    background: var(--bg-color);
+    color: var(--text-color);
+    border: 1px solid var(--dark-gray);
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    outline: none;
+}
+
+.language-select option {
+    background: var(--card-bg);
+    color: var(--text-color);
+}
+
+/* ============ HERO ============ */
+.hero {
+    background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)),
+        url('https://images.unsplash.com/photo-1607082350899-7e185aa886ae?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    padding: 25px 12px;
+    margin-bottom: 12px;
+}
+
+.hero h1 {
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.hero p {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* ============ STATUS ============ */
+.status-info {
+    background: var(--card-bg);
+    padding: 12px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    margin-bottom: 10px;
+    text-align: center;
+    font-size: 0.8rem;
+    border: 1px solid var(--dark-gray);
+}
+
+/* ============ CATEGORIES ============ */
+.categories {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 5px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.categories::-webkit-scrollbar { height: 3px; }
+.categories::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 3px; }
+
+.category-btn {
+    background: var(--card-bg);
+    border: 1px solid var(--dark-gray);
+    padding: 6px 12px;
+    border-radius: 16px;
+    cursor: pointer;
+    font-size: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: var(--transition);
+    color: var(--text-color);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.category-btn.active {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    border-color: transparent;
+}
+
+.sort-select {
+    padding: 6px 10px;
+    border-radius: 16px;
+    border: 1px solid var(--dark-gray);
+    background: var(--card-bg);
+    color: var(--text-color);
+    font-size: 0.75rem;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* ============ FAVORITES MANAGEMENT ============ */
+.favorites-management {
+    background: var(--card-bg);
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    margin-bottom: 10px;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--dark-gray);
+}
+
+.favorites-management.show { display: flex; }
+
+.clear-favorites-btn {
+    background: var(--danger);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.8rem;
+    width: 100%;
+    max-width: 300px;
+}
+
+#favorites-count {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+/* ============ PRODUCTS GRID ============ */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    padding: 0;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.product-card {
+    background: var(--card-bg);
+    border-radius: 10px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: var(--shadow);
+    transition: transform .2s, border-color .2s;
+    border: 1px solid var(--dark-gray);
+    overflow: hidden;
+}
+
+.product-card:hover, .product-card:active {
+    border-color: var(--primary);
+}
+
+.product-image-container {
+    position: relative;
+    cursor: pointer;
+    margin-bottom: 6px;
+    width: 100%;
+    height: 130px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--dark-gray);
+}
+
+.product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+    transition: opacity 0.3s ease;
+}
+
+.product-image.hidden {
+    opacity: 0;
+}
+
+/* Image loader (spinner) */
+.image-loader {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 6px;
+    background: var(--dark-gray);
+    z-index: 1;
+    transition: opacity 0.3s ease;
+}
+
+.image-loader.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.image-spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid rgba(255,255,255,0.15);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+.image-loader-text {
+    font-size: 0.65rem;
+    color: var(--gray);
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.product-badge {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    background: var(--primary);
+    color: white;
+    padding: 3px 6px;
+    border-radius: 6px;
+    font-size: 0.6rem;
+    font-weight: 700;
+    z-index: 2;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.category-badge {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    background: var(--secondary);
+    color: white;
+    padding: 3px 6px;
+    border-radius: 6px;
+    font-size: 0.55rem;
+    font-weight: 700;
+    z-index: 2;
+    max-width: 80px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.remove-favorite-btn {
+    position: absolute;
+    top: 30px;
+    right: 6px;
+    background: rgba(30, 30, 30, 0.95);
+    border: 1px solid var(--dark-gray);
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+    z-index: 3;
+    font-size: 0.6rem;
+    color: var(--text-color);
+}
+
+.remove-favorite-btn:hover, .remove-favorite-btn:active {
+    background: var(--primary);
+    color: white;
+}
+
+.product-info {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-title {
+    font-weight: 600;
+    margin: 4px 0;
+    font-size: 0.72rem;
+    line-height: 1.25;
+    cursor: pointer;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    color: var(--text-color);
+    min-height: 32px;
+}
+
+.product-title.expanded {
+    -webkit-line-clamp: unset;
+}
+
+.product-price {
+    display: flex;
+    align-items: center;
+    margin-bottom: 5px;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.current-price {
+    font-weight: bold;
+    font-size: 0.85rem;
+    color: var(--primary);
+}
+
+.original-price {
+    font-size: 0.65rem;
+    color: var(--gray);
+    text-decoration: line-through;
+}
+
+.discount {
+    background: var(--success);
+    color: white;
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-size: 0.55rem;
+    font-weight: 700;
+}
+
+.product-code {
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    color: white;
+    padding: 5px 8px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.code-label { font-size: 0.6rem; white-space: nowrap; }
+
+.code-value {
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.2);
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.code-value:hover, .code-value:active {
+    background: rgba(255,255,255,0.35);
+}
+
+.product-actions {
+    display: flex;
+    gap: 4px;
+    margin-top: 6px;
+}
+
+.buy-btn {
+    flex: 2;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 7px 6px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.buy-btn:hover { background: var(--primary-dark); }
+
+.wishlist-btn, .share-btn {
+    flex: 1;
+    background: var(--card-bg);
+    border: 1px solid var(--dark-gray);
+    border-radius: 6px;
+    padding: 7px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    color: var(--text-color);
+}
+
+.wishlist-btn.active {
+    background: #ff4757;
+    color: white;
+    border-color: #ff4757;
+}
+
+.wishlist-btn:hover, .wishlist-btn:active,
+.share-btn:hover, .share-btn:active {
+    background: var(--secondary);
+    color: white;
+    border-color: var(--secondary);
+}
+
+/* ============ LOADING / END ============ */
+.loading {
+    text-align: center;
+    padding: 12px;
+    display: none;
+    grid-column: 1 / -1;
+}
+
+.loading-spinner {
+    border: 3px solid var(--dark-gray);
+    border-top: 3px solid var(--primary);
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 8px;
+}
+
+.loading p { font-size: 0.8rem; color: var(--text-color); }
+
+.end-of-results, .no-favorites {
+    text-align: center;
+    padding: 25px 12px;
+    color: var(--gray);
+    display: none;
+    grid-column: 1 / -1;
+}
+
+.end-of-results i, .no-favorites i {
+    font-size: 2rem;
+    margin-bottom: 8px;
+    color: var(--gray);
+}
+
+.end-of-results h3, .no-favorites h3 {
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+    color: var(--text-color);
+}
+
+.end-of-results p, .no-favorites p {
+    font-size: 0.8rem;
+    color: var(--gray);
+}
+
+/* Home page button */
+.home-page-btn-container {
+    text-align: center;
+    margin: 20px 0;
+    display: none;
+}
+
+.home-page-btn {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition);
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    box-shadow: var(--shadow);
+}
+
+.home-page-btn:hover { transform: translateY(-2px); }
+
+/* ============ TOAST ============ */
+.toast {
+    position: fixed;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--success);
+    color: white;
+    padding: 10px 16px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+    z-index: 3000;
+    opacity: 0;
+    transition: all 0.4s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    max-width: 90%;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Copy message */
+.copy-msg {
+    position: fixed;
+    bottom: 12px;
+    right: 12px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    color: white;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    display: none;
+    box-shadow: 0 0 12px rgba(124,92,255,0.4);
+    z-index: 3001;
+    font-size: 0.8rem;
+}
+
+/* ============ MODAL (for categories, confirmation, privacy, terms) ============ */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2500;
+    padding: 12px;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.modal-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    width: 100%;
+    max-width: 400px;
+    max-height: 80vh;
+    overflow: hidden;
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+    border: 1px solid var(--dark-gray);
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-overlay.show .modal-content {
+    transform: translateY(0);
+}
+
+.modal-header {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--dark-gray);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--header-bg);
+    color: white;
+    flex-shrink: 0;
+}
+
+.modal-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.modal-close {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.modal-close:hover { background: rgba(255,255,255,0.35); }
+
+.modal-body {
+    padding: 0;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.modal-body.padded {
+    padding: 14px;
+}
+
+/* Categories modal list */
+.categories-modal-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.category-modal-item {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--dark-gray);
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-color);
+}
+
+.category-modal-item:last-child { border-bottom: none; }
+
+.category-modal-item:hover, .category-modal-item:active {
+    background: var(--primary);
+    color: white;
+}
+
+.category-modal-item.active {
+    background: var(--secondary);
+    color: white;
+}
+
+.category-name {
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+}
+
+.category-count {
+    background: var(--dark-gray);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    min-width: 30px;
+    text-align: center;
+}
+
+.category-modal-item:hover .category-count,
+.category-modal-item.active .category-count {
+    background: rgba(255,255,255,0.3);
+}
+
+/* Text modal (privacy/terms) */
+.text-modal-content {
+    padding: 14px;
+    font-size: 0.8rem;
+    line-height: 1.6;
+    color: var(--text-color);
+}
+
+.text-modal-content h3 {
+    color: var(--primary);
+    margin: 14px 0 8px;
+    font-size: 0.95rem;
+}
+
+.text-modal-content h3:first-child { margin-top: 0; }
+
+.text-modal-content p {
+    margin-bottom: 10px;
+    color: var(--text-color);
+}
+
+.text-modal-content ul {
+    margin: 6px 0 10px 20px;
+}
+
+.text-modal-content li {
+    margin-bottom: 4px;
+}
+
+/* Confirmation modal */
+.confirmation-content {
+    max-width: 320px;
+}
+
+.confirmation-body {
+    padding: 16px;
+    text-align: center;
+}
+
+.confirmation-message {
+    font-size: 0.85rem;
+    margin-bottom: 16px;
+    line-height: 1.4;
+    color: var(--text-color);
+}
+
+.confirmation-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.confirm-btn, .cancel-btn {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: var(--transition);
+}
+
+.confirm-btn {
+    background: var(--primary);
+    color: white;
+}
+.confirm-btn:hover { background: var(--primary-dark); }
+
+.cancel-btn {
+    background: var(--dark-gray);
+    color: var(--text-color);
+}
+.cancel-btn:hover { opacity: 0.8; }
+
+/* ============ RESPONSIVE ============ */
+@media (min-width: 480px) {
+    .container { padding: 0 12px; }
+    .products-grid { gap: 10px; }
+    .product-image-container { height: 150px; }
+    .product-title { font-size: 0.8rem; }
+    .current-price { font-size: 0.95rem; }
+    .logo { height: 34px; }
+}
+
+@media (min-width: 768px) {
+    .container { padding: 0 15px; }
+    .products-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .product-image-container { height: 160px; }
+    .logo { height: 36px; }
+}
+
+@media (min-width: 1024px) {
+    .products-grid { grid-template-columns: repeat(4, 1fr); gap: 15px; }
+    .product-image-container { height: 170px; }
+    .logo { height: 40px; }
+}
+
+@media (min-width: 1200px) {
+    .products-grid { grid-template-columns: repeat(5, 1fr); gap: 18px; }
+    .product-image-container { height: 180px; }
+}
+
+@media (hover: none) {
+    .product-card:hover { transform: none; }
+}
+
+/* RTL support for Arabic */
+[dir="rtl"] .drawer {
+    right: auto;
+    left: -100%;
+}
+[dir="rtl"] .drawer.show {
+    right: auto;
+    left: 0;
+}
+</style>
+</head>
+<body>
+<!-- Toast -->
+<div class="toast" id="toast">
+    <i class="fas fa-check-circle"></i>
+    <span id="toast-message"></span>
+</div>
+
+<!-- Copy message -->
+<div id="copyMsg" class="copy-msg">Copied ✅</div>
+
+<!-- ============ HEADER ============ -->
+<header>
+    <div class="container">
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="https://i.hizliresim.com/kyoizyx.jpg" alt="Budget Buddy" class="logo">
+            </div>
+            <div class="header-actions">
+                <!-- Info Button (left of search) -->
+                <button class="header-icon-btn" id="info-btn" title="Info">
+                    <i class="fas fa-info"></i>
+                </button>
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="Search products..." data-translate="searchPlaceholder">
+                    <button id="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+                <!-- Settings Button -->
+                <button class="header-icon-btn" id="settings-btn" title="Settings">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- ============ INFO DRAWER ============ -->
+<div class="drawer-overlay" id="info-overlay"></div>
+<div class="drawer" id="info-drawer">
+    <div class="drawer-header">
+        <div class="drawer-title">
+            <i class="fas fa-info-circle"></i>
+            <span data-translate="infoTitle">Information</span>
+        </div>
+        <button class="drawer-close" id="info-close"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="drawer-body">
+        <!-- App Purpose -->
+        <div class="drawer-section">
+            <div class="drawer-section-title">
+                <i class="fas fa-bullseye"></i>
+                <span data-translate="appPurpose">App Purpose</span>
+            </div>
+            <p style="font-size: 0.78rem; line-height: 1.5;" data-translate="appPurposeText">
+                Budget Buddy Shop helps you discover the best AliExpress products with daily discount codes and deals. Save money on every purchase!
+            </p>
+        </div>
+
+        <!-- Important Notice -->
+        <div class="important-notice">
+            <div class="important-notice-title">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span data-translate="importantNotice">Important</span>
+            </div>
+            <p class="important-notice-text" data-translate="importantNoticeText">
+                Always keep the app updated. Deals and links are updated regularly. Make sure you're using the latest version.
+            </p>
+        </div>
+
+        <!-- Rate App -->
+        <div class="drawer-item" id="rate-app-btn">
+            <div class="drawer-item-left">
+                <i class="fas fa-star"></i>
+                <span data-translate="rateApp">Rate App</span>
+            </div>
+            <div class="drawer-item-right">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+        </div>
+
+        <!-- Contact Email -->
+        <div style="margin-bottom: 8px;">
+            <div style="font-size: 0.75rem; color: var(--gray); margin-bottom: 4px; padding: 0 4px;" data-translate="contact">Contact</div>
+            <div class="email-row">
+                <a href="mailto:daastudio42@gmail.com" class="email-text">daastudio42@gmail.com</a>
+                <button class="copy-email-btn" id="copy-email-btn" title="Copy email">
+                    <i class="fas fa-copy"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Privacy Policy -->
+        <div class="drawer-item" id="privacy-btn">
+            <div class="drawer-item-left">
+                <i class="fas fa-shield-alt"></i>
+                <span data-translate="privacyPolicy">Privacy Policy</span>
+            </div>
+            <div class="drawer-item-right">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+        </div>
+
+        <!-- Terms and Conditions -->
+        <div class="drawer-item" id="terms-btn">
+            <div class="drawer-item-left">
+                <i class="fas fa-file-contract"></i>
+                <span data-translate="termsAndConditions">Terms & Conditions</span>
+            </div>
+            <div class="drawer-item-right">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+        </div>
+
+        <div style="text-align: center; padding: 14px 8px; font-size: 0.7rem; color: var(--gray);">
+            <div>Budget Buddy Shop</div>
+            <div>v1.0.0 · © 2026 DaaStudio</div>
+        </div>
+    </div>
+</div>
+
+<!-- ============ SETTINGS DRAWER ============ -->
+<div class="drawer-overlay" id="settings-overlay"></div>
+<div class="drawer" id="settings-drawer">
+    <div class="drawer-header">
+        <div class="drawer-title">
+            <i class="fas fa-cog"></i>
+            <span data-translate="settingsTitle">Settings</span>
+        </div>
+        <button class="drawer-close" id="settings-close"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="drawer-body">
+        <!-- Language -->
+        <div class="settings-item">
+            <div class="settings-item-label">
+                <i class="fas fa-globe"></i>
+                <span data-translate="language">Language</span>
+            </div>
+            <select class="language-select" id="language-select">
+                <option value="en">🇺🇸 English</option>
+                <option value="tr">🇹🇷 Türkçe</option>
+                <option value="es">🇪🇸 Español</option>
+                <option value="fr">🇫🇷 Français</option>
+                <option value="de">🇩🇪 Deutsch</option>
+                <option value="ru">🇷🇺 Русский</option>
+                <option value="ar">🇸🇦 العربية</option>
+                <option value="zh">🇨🇳 中文</option>
+                <option value="ja">🇯🇵 日本語</option>
+            </select>
+        </div>
+
+        <!-- Theme (Dark/Light) -->
+        <div class="settings-item">
+            <div class="settings-item-label">
+                <i class="fas fa-moon" id="theme-icon"></i>
+                <span id="theme-label" data-translate="darkMode">Dark Mode</span>
+            </div>
+            <label class="toggle-switch">
+                <input type="checkbox" id="theme-toggle">
+                <span class="toggle-slider"></span>
+            </label>
+        </div>
+
+        <!-- Open in App toggle -->
+        <div class="settings-item">
+            <div class="settings-item-label">
+                <i class="fas fa-mobile-alt"></i>
+                <div>
+                    <div data-translate="openInApp">Open in App</div>
+                    <div style="font-size: 0.65rem; color: var(--gray); font-weight: 400;" data-translate="openInAppDesc">Open links in AliExpress app</div>
+                </div>
+            </div>
+            <label class="toggle-switch">
+                <input type="checkbox" id="open-in-app-toggle">
+                <span class="toggle-slider"></span>
+            </label>
+        </div>
+
+        <div class="drawer-section" style="margin-top: 12px;">
+            <div class="drawer-section-title">
+                <i class="fas fa-info-circle"></i>
+                <span data-translate="settingsInfo">Info</span>
+            </div>
+            <p style="font-size: 0.72rem; line-height: 1.5; color: var(--gray);" data-translate="openInAppInfo">
+                When enabled, product links will open in the AliExpress app if installed on your device.
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+    <div class="container">
+        <h1 data-translate="heroTitle">Best AliExpress Discounts</h1>
+        <p data-translate="heroSubtitle">Discover the most popular products with daily discount codes!</p>
+    </div>
+</section>
+
+<div class="container">
+    <!-- Status -->
+    <div class="status-info" id="status-info">
+        <h3><i class="fas fa-sync-alt fa-spin"></i> <span data-translate="loadingProducts">Loading Products</span>...</h3>
+        <p data-translate="loadingDescription">Product information is being retrieved. Please wait.</p>
+    </div>
+
+    <!-- Home Page Button (fallback) -->
+    <div class="home-page-btn-container" id="home-page-btn-container">
+        <a href="https://s.click.aliexpress.com/e/_c40uRQID" target="_blank" class="home-page-btn">
+            <i class="fas fa-home"></i>
+            <span data-translate="homePage">Home Page (Smart Links)</span>
+        </a>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content" style="display: none;">
+        <div class="categories" id="categories">
+            <button class="category-btn active" data-category="all" id="all-categories-btn">
+                <i class="fas fa-th-large"></i>
+                <span data-translate="allCategories">All Categories</span>
+                (<span id="all-categories-count">0</span>)
+            </button>
+            <button class="category-btn" data-filter="favorites" id="favorites-filter-btn">
+                <i class="fas fa-heart"></i>
+                <span data-translate="filterFavorites">Favorites</span>
+                (<span id="favorites-count-badge">0</span>)
+            </button>
+            <select class="sort-select" id="sort-select">
+                <option value="default" data-translate="sortDefault">Sort</option>
+                <option value="price-low" data-translate="sortPriceLow">Price ↑</option>
+                <option value="price-high" data-translate="sortPriceHigh">Price ↓</option>
+                <option value="discount" data-translate="sortDiscount">Discount</option>
+                <option value="rating" data-translate="sortRating">Rating</option>
+            </select>
+        </div>
+
+        <div class="favorites-management" id="favorites-management">
+            <div id="favorites-count" data-translate="favoritesCount">Total 0 favorite products</div>
+            <button class="clear-favorites-btn" id="clear-all-favorites" data-translate="clearAllFavorites">Clear All Favorites</button>
+        </div>
+
+        <div id="products" class="products-grid"></div>
+
+        <div class="loading" id="loading-indicator">
+            <div class="loading-spinner"></div>
+            <p data-translate="loadingMore">Loading more products...</p>
+        </div>
+
+        <div class="end-of-results" id="end-of-results">
+            <i class="fas fa-flag-checkered"></i>
+            <h3 data-translate="endOfResultsTitle">You've viewed all products!</h3>
+            <p data-translate="endOfResultsDescription">You've viewed all listed products. Try a different category or filter for more results.</p>
+        </div>
+
+        <div class="no-favorites" id="no-favorites">
+            <i class="far fa-heart"></i>
+            <h3 data-translate="noFavoritesTitle">You don't have any favorite products yet</h3>
+            <p data-translate="noFavoritesDescription">Click the heart icon next to products you like to add them to favorites.</p>
+        </div>
+    </div>
+</div>
+
+<!-- ============ CATEGORIES MODAL ============ -->
+<div class="modal-overlay" id="categories-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 class="modal-title"><i class="fas fa-th-large"></i> <span data-translate="allCategoriesModal">All Categories</span></h3>
+            <button class="modal-close" id="modal-close"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+            <ul class="categories-modal-list" id="categories-modal-list"></ul>
+        </div>
+    </div>
+</div>
+
+<!-- ============ CONFIRMATION MODAL ============ -->
+<div class="modal-overlay" id="confirmation-modal">
+    <div class="modal-content confirmation-content">
+        <div class="modal-header">
+            <h3 class="modal-title"><i class="fas fa-exclamation-triangle"></i> <span data-translate="confirmationTitle">Are you sure?</span></h3>
+            <button class="modal-close" id="confirmation-close"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="confirmation-body">
+            <p class="confirmation-message" data-translate="confirmationMessage">Are you sure you want to clear all your favorite products? This action cannot be undone.</p>
+            <div class="confirmation-actions">
+                <button class="cancel-btn" id="cancel-clear" data-translate="cancelButton">No</button>
+                <button class="confirm-btn" id="confirm-clear" data-translate="confirmButton">Yes</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============ PRIVACY MODAL ============ -->
+<div class="modal-overlay" id="privacy-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 class="modal-title"><i class="fas fa-shield-alt"></i> <span data-translate="privacyPolicy">Privacy Policy</span></h3>
+            <button class="modal-close" id="privacy-close"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body padded">
+            <div class="text-modal-content" id="privacy-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- ============ TERMS MODAL ============ -->
+<div class="modal-overlay" id="terms-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 class="modal-title"><i class="fas fa-file-contract"></i> <span data-translate="termsAndConditions">Terms & Conditions</span></h3>
+            <button class="modal-close" id="terms-close"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body padded">
+            <div class="text-modal-content" id="terms-content"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+/* ================================================================
+   TRANSLATIONS
+================================================================ */
+const translations = {
+    tr: {
+        searchPlaceholder: "Ürün ara...",
+        heroTitle: "En İyi İndirimler",
+        heroSubtitle: "Günlük indirim kodları ile popüler ürünleri keşfet!",
+        loadingProducts: "Yükleniyor",
+        loadingDescription: "Ürünler hazırlanıyor...",
+        loadingMore: "Daha fazla ürün yükleniyor...",
+        allCategories: "Tüm Kategoriler",
+        allCategoriesModal: "Tüm Kategoriler",
+        filterFavorites: "Favoriler",
+        sortDefault: "Sırala",
+        sortPriceLow: "Fiyat ↑",
+        sortPriceHigh: "Fiyat ↓",
+        sortDiscount: "İndirim",
+        sortRating: "Puan",
+        favoritesCount: "Toplam {count} favori ürün",
+        clearAllFavorites: "Tüm Favorileri Temizle",
+        noFavoritesTitle: "Henüz favori ürününüz yok",
+        noFavoritesDescription: "Beğendiğiniz ürünlerin yanındaki kalp ikonuna tıklayarak favorilere ekleyin.",
+        endOfResultsTitle: "Tüm ürünleri görüntülediniz!",
+        endOfResultsDescription: "Listelenen tüm ürünleri görüntülediniz. Daha fazla sonuç için farklı bir kategori deneyin.",
+        noProductsFound: "Ürün bulunamadı.",
+        discountCode: "Kod:",
+        buyNow: "Satın Al",
+        confirmationTitle: "Emin misiniz?",
+        confirmationMessage: "Tüm favori ürünlerinizi silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.",
+        cancelButton: "Hayır",
+        confirmButton: "Evet",
+        addedToFavorites: "Favorilere eklendi",
+        removedFromFavorites: "Favorilerden çıkarıldı",
+        allFavoritesCleared: "Tüm favoriler temizlendi",
+        shareText: "Bu ürünü inceleyin!",
+        codeCopied: "Kod kopyalandı",
+        copyFailed: "Kopyalama başarısız!",
+        emailCopied: "E-posta kopyalandı!",
+        homePage: "Ana Sayfa (Akıllı Bağlantılar)",
+        infoTitle: "Bilgi",
+        appPurpose: "Uygulama Amacı",
+        appPurposeText: "Budget Buddy Shop, günlük indirim kodları ve fırsatlarla en iyi AliExpress ürünlerini keşfetmenize yardımcı olur. Her alışverişte tasarruf edin!",
+        importantNotice: "Önemli",
+        importantNoticeText: "Uygulamayı her zaman güncel tutun. Fırsatlar ve bağlantılar düzenli olarak güncellenir. En son sürümü kullandığınızdan emin olun.",
+        rateApp: "Uygulamayı Puanla",
+        contact: "İletişim",
+        privacyPolicy: "Gizlilik Politikası",
+        termsAndConditions: "Şartlar ve Koşullar",
+        settingsTitle: "Ayarlar",
+        language: "Dil",
+        darkMode: "Koyu Mod",
+        lightMode: "Açık Mod",
+        openInApp: "Uygulamada Aç",
+        openInAppDesc: "Bağlantıları AliExpress uygulamasında aç",
+        openInAppInfo: "Etkinleştirildiğinde, ürün bağlantıları cihazınızda yüklüyse AliExpress uygulamasında açılacaktır.",
+        settingsInfo: "Bilgi",
+        otherCategory: "Diğer",
+        imageLoading: "Yükleniyor...",
+        privacyContent: `
+            <h3>Gizlilik Politikası</h3>
+            <p>Son güncelleme: Aralık 2026</p>
+            <p>Budget Buddy Shop olarak gizliliğinize saygı duyuyoruz. Bu politika, uygulamamızı kullanırken bilgilerinizin nasıl işlendiğini açıklar.</p>
+            <h3>Toplanan Bilgiler</h3>
+            <p>Uygulamamız sadece aşağıdaki verileri cihazınızda yerel olarak saklar:</p>
+            <ul>
+                <li>Favori ürün listeniz (localStorage)</li>
+                <li>Dil ve tema tercihleriniz</li>
+                <li>Uygulama içi ayarlar</li>
+            </ul>
+            <h3>Üçüncü Taraf Bağlantılar</h3>
+            <p>Uygulamamız AliExpress ortaklık bağlantıları içerir. Bu bağlantılara tıkladığınızda AliExpress'in kendi gizlilik politikası geçerli olur.</p>
+            <h3>Veri Paylaşımı</h3>
+            <p>Hiçbir kişisel verinizi üçüncü taraflarla paylaşmıyoruz. Tüm tercihler cihazınızda yerel olarak saklanır.</p>
+            <h3>İletişim</h3>
+            <p>Gizlilik ile ilgili sorularınız için: daastudio42@gmail.com</p>
+        `,
+        termsContent: `
+            <h3>Şartlar ve Koşullar</h3>
+            <p>Son güncelleme: Aralık 2026</p>
+            <p>Budget Buddy Shop uygulamasını kullanarak aşağıdaki şartları kabul etmiş olursunuz.</p>
+            <h3>Hizmet Açıklaması</h3>
+            <p>Budget Buddy Shop, AliExpress ürünlerini indirim kodlarıyla birlikte sunan bir ortaklık pazarlama uygulamasıdır.</p>
+            <h3>Ortaklık İlişkisi</h3>
+            <p>Uygulamamız AliExpress ortaklık programının bir üyesidir. Uygulamamız üzerinden yapılan satın alımlardan komisyon kazanabiliriz. Bu, ürün fiyatını etkilemez.</p>
+            <h3>Kullanıcı Sorumlulukları</h3>
+            <ul>
+                <li>Satın almadan önce ürün detaylarını kontrol edin</li>
+                <li>İndirim kodlarının geçerlilik sürelerini kontrol edin</li>
+                <li>Fiyat ve stok durumunu AliExpress sitesinde doğrulayın</li>
+            </ul>
+            <h3>Sorumluluk Reddi</h3>
+            <p>Ürünler ve fiyatlar AliExpress tarafından sağlanır. Ürün kalitesi, kargo veya iade konularında AliExpress'in şartları geçerlidir.</p>
+            <h3>Değişiklikler</h3>
+            <p>Bu şartları istediğimiz zaman güncelleme hakkımız saklıdır.</p>
+            <h3>İletişim</h3>
+            <p>Sorularınız için: daastudio42@gmail.com</p>
+        `
+    },
+    en: {
+        searchPlaceholder: "Search products...",
+        heroTitle: "Best AliExpress Discounts",
+        heroSubtitle: "Discover the most popular products with daily discount codes!",
+        loadingProducts: "Loading",
+        loadingDescription: "Products preparing...",
+        loadingMore: "Loading more products...",
+        allCategories: "All Categories",
+        allCategoriesModal: "All Categories",
+        filterFavorites: "Favorites",
+        sortDefault: "Sort",
+        sortPriceLow: "Price ↑",
+        sortPriceHigh: "Price ↓",
+        sortDiscount: "Discount",
+        sortRating: "Rating",
+        favoritesCount: "Total {count} favorite products",
+        clearAllFavorites: "Clear All Favorites",
+        noFavoritesTitle: "You don't have any favorite products yet",
+        noFavoritesDescription: "Click the heart icon next to products you like to add them to favorites.",
+        endOfResultsTitle: "You've viewed all products!",
+        endOfResultsDescription: "You've viewed all listed products. Try a different category for more results.",
+        noProductsFound: "No products found.",
+        discountCode: "Code:",
+        buyNow: "Buy Now",
+        confirmationTitle: "Are you sure?",
+        confirmationMessage: "Are you sure you want to clear all your favorite products? This action cannot be undone.",
+        cancelButton: "No",
+        confirmButton: "Yes",
+        addedToFavorites: "Added to favorites",
+        removedFromFavorites: "Removed from favorites",
+        allFavoritesCleared: "All favorites cleared",
+        shareText: "Check this product!",
+        codeCopied: "Code copied",
+        copyFailed: "Copy failed!",
+        emailCopied: "Email copied!",
+        homePage: "Home Page (Smart Links)",
+        infoTitle: "Information",
+        appPurpose: "App Purpose",
+        appPurposeText: "Budget Buddy Shop helps you discover the best AliExpress products with daily discount codes and deals. Save money on every purchase!",
+        importantNotice: "Important",
+        importantNoticeText: "Always keep the app updated. Deals and links are updated regularly. Make sure you're using the latest version.",
+        rateApp: "Rate App",
+        contact: "Contact",
+        privacyPolicy: "Privacy Policy",
+        termsAndConditions: "Terms & Conditions",
+        settingsTitle: "Settings",
+        language: "Language",
+        darkMode: "Dark Mode",
+        lightMode: "Light Mode",
+        openInApp: "Open in App",
+        openInAppDesc: "Open links in AliExpress app",
+        openInAppInfo: "When enabled, product links will open in the AliExpress app if installed on your device.",
+        settingsInfo: "Info",
+        otherCategory: "Other",
+        imageLoading: "Loading...",
+        privacyContent: `
+            <h3>Privacy Policy</h3>
+            <p>Last updated: December 2026</p>
+            <p>At Budget Buddy Shop, we respect your privacy. This policy explains how your information is handled when using our app.</p>
+            <h3>Information Collected</h3>
+            <p>Our app only stores the following data locally on your device:</p>
+            <ul>
+                <li>Your favorite products list (localStorage)</li>
+                <li>Language and theme preferences</li>
+                <li>In-app settings</li>
+            </ul>
+            <h3>Third-Party Links</h3>
+            <p>Our app contains AliExpress affiliate links. When you click these links, AliExpress's own privacy policy applies.</p>
+            <h3>Data Sharing</h3>
+            <p>We do not share any of your personal data with third parties. All preferences are stored locally on your device.</p>
+            <h3>Contact</h3>
+            <p>For privacy-related questions: daastudio42@gmail.com</p>
+        `,
+        termsContent: `
+            <h3>Terms & Conditions</h3>
+            <p>Last updated: December 2026</p>
+            <p>By using the Budget Buddy Shop app, you agree to the following terms.</p>
+            <h3>Service Description</h3>
+            <p>Budget Buddy Shop is an affiliate marketing app that presents AliExpress products with discount codes.</p>
+            <h3>Affiliate Relationship</h3>
+            <p>Our app is a member of the AliExpress affiliate program. We may earn commission from purchases made through our app. This does not affect product prices.</p>
+            <h3>User Responsibilities</h3>
+            <ul>
+                <li>Check product details before purchasing</li>
+                <li>Verify discount code validity periods</li>
+                <li>Confirm prices and stock on AliExpress</li>
+            </ul>
+            <h3>Disclaimer</h3>
+            <p>Products and prices are provided by AliExpress. For product quality, shipping, or returns, AliExpress terms apply.</p>
+            <h3>Changes</h3>
+            <p>We reserve the right to update these terms at any time.</p>
+            <h3>Contact</h3>
+            <p>For questions: daastudio42@gmail.com</p>
+        `
+    },
+    es: {
+        searchPlaceholder: "Buscar...",
+        heroTitle: "Mejores Descuentos",
+        heroSubtitle: "¡Códigos de descuento diarios!",
+        loadingProducts: "Cargando",
+        loadingDescription: "Productos preparándose...",
+        loadingMore: "Cargando más productos...",
+        allCategories: "Todas las Categorías",
+        allCategoriesModal: "Todas las Categorías",
+        filterFavorites: "Favoritos",
+        sortDefault: "Ordenar",
+        sortPriceLow: "Precio ↑",
+        sortPriceHigh: "Precio ↓",
+        sortDiscount: "Descuento",
+        sortRating: "Puntuación",
+        favoritesCount: "{count} favoritos",
+        clearAllFavorites: "Limpiar Todo",
+        noFavoritesTitle: "Sin Favoritos",
+        noFavoritesDescription: "Agrega productos a favoritos.",
+        endOfResultsTitle: "¡Has visto todos los productos!",
+        endOfResultsDescription: "Has visto todos los productos listados.",
+        noProductsFound: "No se encontraron productos.",
+        discountCode: "Código:",
+        buyNow: "Comprar",
+        confirmationTitle: "¿Estás seguro?",
+        confirmationMessage: "¿Eliminar todos tus favoritos? Esta acción no se puede deshacer.",
+        cancelButton: "No",
+        confirmButton: "Sí",
+        addedToFavorites: "Agregado a favoritos",
+        removedFromFavorites: "Eliminado de favoritos",
+        allFavoritesCleared: "Todos los favoritos eliminados",
+        shareText: "¡Mira este producto!",
+        codeCopied: "Código copiado",
+        copyFailed: "¡Copia fallida!",
+        emailCopied: "¡Email copiado!",
+        homePage: "Inicio (Enlaces Inteligentes)",
+        infoTitle: "Información",
+        appPurpose: "Propósito de la App",
+        appPurposeText: "Budget Buddy Shop te ayuda a descubrir los mejores productos de AliExpress con códigos de descuento diarios.",
+        importantNotice: "Importante",
+        importantNoticeText: "Mantén la app siempre actualizada. Las ofertas y enlaces se actualizan regularmente.",
+        rateApp: "Calificar App",
+        contact: "Contacto",
+        privacyPolicy: "Política de Privacidad",
+        termsAndConditions: "Términos y Condiciones",
+        settingsTitle: "Configuración",
+        language: "Idioma",
+        darkMode: "Modo Oscuro",
+        lightMode: "Modo Claro",
+        openInApp: "Abrir en App",
+        openInAppDesc: "Abrir enlaces en la app AliExpress",
+        openInAppInfo: "Si está activado, los enlaces se abrirán en la app AliExpress si está instalada.",
+        settingsInfo: "Info",
+        otherCategory: "Otros",
+        imageLoading: "Cargando...",
+        privacyContent: `<h3>Política de Privacidad</h3><p>Última actualización: Diciembre 2026</p><p>En Budget Buddy Shop respetamos tu privacidad. Solo guardamos tus favoritos y preferencias localmente en tu dispositivo.</p><h3>Enlaces de Terceros</h3><p>Contenemos enlaces de afiliados de AliExpress. Su política de privacidad aplica.</p><h3>Contacto</h3><p>daastudio42@gmail.com</p>`,
+        termsContent: `<h3>Términos y Condiciones</h3><p>Última actualización: Diciembre 2026</p><p>Al usar Budget Buddy Shop aceptas estos términos.</p><h3>Servicio</h3><p>Somos una app de marketing de afiliados de AliExpress.</p><h3>Disclaimer</h3><p>Productos y precios provienen de AliExpress.</p><h3>Contacto</h3><p>daastudio42@gmail.com</p>`
+    },
+    fr: {
+        searchPlaceholder: "Rechercher...",
+        heroTitle: "Meilleures Promotions",
+        heroSubtitle: "Codes de réduction quotidiens !",
+        loadingProducts: "Chargement",
+        loadingDescription: "Produits en préparation...",
+        loadingMore: "Chargement de plus de produits...",
+        allCategories: "Toutes les Catégories",
+        allCategoriesModal: "Toutes les Catégories",
+        filterFavorites: "Favoris",
+        sortDefault: "Trier",
+        sortPriceLow: "Prix ↑",
+        sortPriceHigh: "Prix ↓",
+        sortDiscount: "Réduction",
+        sortRating: "Note",
+        favoritesCount: "{count} favoris",
+        clearAllFavorites: "Tout Effacer",
+        noFavoritesTitle: "Aucun Favori",
+        noFavoritesDescription: "Ajoutez des produits aux favoris.",
+        endOfResultsTitle: "Vous avez vu tous les produits !",
+        endOfResultsDescription: "Vous avez vu tous les produits listés.",
+        noProductsFound: "Aucun produit trouvé.",
+        discountCode: "Code :",
+        buyNow: "Acheter",
+        confirmationTitle: "Êtes-vous sûr ?",
+        confirmationMessage: "Supprimer tous vos favoris ? Cette action est irréversible.",
+        cancelButton: "Non",
+        confirmButton: "Oui",
+        addedToFavorites: "Ajouté aux favoris",
+        removedFromFavorites: "Retiré des favoris",
+        allFavoritesCleared: "Tous les favoris effacés",
+        shareText: "Découvrez ce produit !",
+        codeCopied: "Code copié",
+        copyFailed: "Échec de la copie !",
+        emailCopied: "Email copié !",
+        homePage: "Accueil (Liens Intelligents)",
+        infoTitle: "Information",
+        appPurpose: "But de l'App",
+        appPurposeText: "Budget Buddy Shop vous aide à découvrir les meilleurs produits AliExpress avec des codes de réduction quotidiens.",
+        importantNotice: "Important",
+        importantNoticeText: "Gardez toujours l'app à jour. Les offres sont mises à jour régulièrement.",
+        rateApp: "Noter l'App",
+        contact: "Contact",
+        privacyPolicy: "Politique de Confidentialité",
+        termsAndConditions: "Conditions Générales",
+        settingsTitle: "Paramètres",
+        language: "Langue",
+        darkMode: "Mode Sombre",
+        lightMode: "Mode Clair",
+        openInApp: "Ouvrir dans l'App",
+        openInAppDesc: "Ouvrir les liens dans l'app AliExpress",
+        openInAppInfo: "Si activé, les liens s'ouvriront dans l'app AliExpress si installée.",
+        settingsInfo: "Info",
+        otherCategory: "Autres",
+        imageLoading: "Chargement...",
+        privacyContent: `<h3>Politique de Confidentialité</h3><p>Dernière mise à jour : Décembre 2026</p><p>Chez Budget Buddy Shop, nous respectons votre vie privée.</p><h3>Liens Tiers</h3><p>Nous utilisons des liens d'affiliation AliExpress.</p><h3>Contact</h3><p>daastudio42@gmail.com</p>`,
+        termsContent: `<h3>Conditions Générales</h3><p>Dernière mise à jour : Décembre 2026</p><p>En utilisant Budget Buddy Shop, vous acceptez ces conditions.</p><h3>Contact</h3><p>daastudio42@gmail.com</p>`
+    },
+    de: {
+        searchPlaceholder: "Suchen...",
+        heroTitle: "Beste Rabatte",
+        heroSubtitle: "Tägliche Rabattcodes!",
+        loadingProducts: "Lädt",
+        loadingDescription: "Produkte werden vorbereitet...",
+        loadingMore: "Lade mehr Produkte...",
+        allCategories: "Alle Kategorien",
+        allCategoriesModal: "Alle Kategorien",
+        filterFavorites: "Favoriten",
+        sortDefault: "Sortieren",
+        sortPriceLow: "Preis ↑",
+        sortPriceHigh: "Preis ↓",
+        sortDiscount: "Rabatt",
+        sortRating: "Bewertung",
+        favoritesCount: "{count} Favoriten",
+        clearAllFavorites: "Alle löschen",
+        noFavoritesTitle: "Keine Favoriten",
+        noFavoritesDescription: "Produkte zu Favoriten hinzufügen.",
+        endOfResultsTitle: "Sie haben alle Produkte gesehen!",
+        endOfResultsDescription: "Alle Produkte wurden angezeigt.",
+        noProductsFound: "Keine Produkte gefunden.",
+        discountCode: "Code:",
+        buyNow: "Jetzt kaufen",
+        confirmationTitle: "Sind Sie sicher?",
+        confirmationMessage: "Alle Favoriten löschen? Dies kann nicht rückgängig gemacht werden.",
+        cancelButton: "Nein",
+        confirmButton: "Ja",
+        addedToFavorites: "Zu Favoriten hinzugefügt",
+        removedFromFavorites: "Aus Favoriten entfernt",
+        allFavoritesCleared: "Alle Favoriten gelöscht",
+        shareText: "Schauen Sie sich dieses Produkt an!",
+        codeCopied: "Code kopiert",
+        copyFailed: "Kopieren fehlgeschlagen!",
+        emailCopied: "E-Mail kopiert!",
+        homePage: "Startseite (Smart Links)",
+        infoTitle: "Information",
+        appPurpose: "App-Zweck",
+        appPurposeText: "Budget Buddy Shop hilft Ihnen, die besten AliExpress-Produkte mit täglichen Rabattcodes zu entdecken.",
+        importantNotice: "Wichtig",
+        importantNoticeText: "Halten Sie die App immer aktuell. Angebote werden regelmäßig aktualisiert.",
+        rateApp: "App bewerten",
+        contact: "Kontakt",
+        privacyPolicy: "Datenschutz",
+        termsAndConditions: "AGB",
+        settingsTitle: "Einstellungen",
+        language: "Sprache",
+        darkMode: "Dunkelmodus",
+        lightMode: "Hellmodus",
+        openInApp: "In App öffnen",
+        openInAppDesc: "Links in der AliExpress-App öffnen",
+        openInAppInfo: "Wenn aktiviert, werden Links in der AliExpress-App geöffnet.",
+        settingsInfo: "Info",
+        otherCategory: "Andere",
+        imageLoading: "Lädt...",
+        privacyContent: `<h3>Datenschutzrichtlinie</h3><p>Letzte Aktualisierung: Dezember 2026</p><p>Bei Budget Buddy Shop respektieren wir Ihre Privatsphäre.</p><h3>Kontakt</h3><p>daastudio42@gmail.com</p>`,
+        termsContent: `<h3>AGB</h3><p>Letzte Aktualisierung: Dezember 2026</p><p>Mit der Nutzung von Budget Buddy Shop stimmen Sie diesen Bedingungen zu.</p><h3>Kontakt</h3><p>daastudio42@gmail.com</p>`
+    },
+    ru: {
+        searchPlaceholder: "Поиск...",
+        heroTitle: "Лучшие скидки",
+        heroSubtitle: "Ежедневные коды скидок!",
+        loadingProducts: "Загрузка",
+        loadingDescription: "Товары подготавливаются...",
+        loadingMore: "Загрузка больше товаров...",
+        allCategories: "Все категории",
+        allCategoriesModal: "Все категории",
+        filterFavorites: "Избранное",
+        sortDefault: "Сортировать",
+        sortPriceLow: "Цена ↑",
+        sortPriceHigh: "Цена ↓",
+        sortDiscount: "Скидка",
+        sortRating: "Рейтинг",
+        favoritesCount: "{count} избранных",
+        clearAllFavorites: "Очистить все",
+        noFavoritesTitle: "Нет избранных",
+        noFavoritesDescription: "Добавьте товары в избранное.",
+        endOfResultsTitle: "Вы просмотрели все товары!",
+        endOfResultsDescription: "Все товары просмотрены.",
+        noProductsFound: "Товары не найдены.",
+        discountCode: "Код:",
+        buyNow: "Купить",
+        confirmationTitle: "Вы уверены?",
+        confirmationMessage: "Очистить все избранное? Это действие нельзя отменить.",
+        cancelButton: "Нет",
+        confirmButton: "Да",
+        addedToFavorites: "Добавлено в избранное",
+        removedFromFavorites: "Удалено из избранного",
+        allFavoritesCleared: "Все избранные очищены",
+        shareText: "Посмотрите этот товар!",
+        codeCopied: "Код скопирован",
+        copyFailed: "Копирование не удалось!",
+        emailCopied: "Email скопирован!",
+        homePage: "Главная (Умные ссылки)",
+        infoTitle: "Информация",
+        appPurpose: "Цель приложения",
+        appPurposeText: "Budget Buddy Shop помогает находить лучшие товары AliExpress с ежедневными кодами скидок.",
+        importantNotice: "Важно",
+        importantNoticeText: "Всегда держите приложение обновленным. Предложения обновляются регулярно.",
+        rateApp: "Оценить приложение",
+        contact: "Контакты",
+        privacyPolicy: "Политика конфиденциальности",
+        termsAndConditions: "Условия использования",
+        settingsTitle: "Настройки",
+        language: "Язык",
+        darkMode: "Темный режим",
+        lightMode: "Светлый режим",
+        openInApp: "Открыть в приложении",
+        openInAppDesc: "Открывать ссылки в приложении AliExpress",
+        openInAppInfo: "При включении ссылки откроются в приложении AliExpress.",
+        settingsInfo: "Инфо",
+        otherCategory: "Другие",
+        imageLoading: "Загрузка...",
+        privacyContent: `<h3>Политика конфиденциальности</h3><p>Последнее обновление: Декабрь 2026</p><p>В Budget Buddy Shop мы уважаем вашу конфиденциальность.</p><h3>Контакты</h3><p>daastudio42@gmail.com</p>`,
+        termsContent: `<h3>Условия использования</h3><p>Последнее обновление: Декабрь 2026</p><p>Используя Budget Buddy Shop, вы соглашаетесь с этими условиями.</p><h3>Контакты</h3><p>daastudio42@gmail.com</p>`
+    },
+    ar: {
+        searchPlaceholder: "بحث...",
+        heroTitle: "أفضل الخصومات",
+        heroSubtitle: "رموز الخصم اليومية!",
+        loadingProducts: "جار التحميل",
+        loadingDescription: "يتم تحضير المنتجات...",
+        loadingMore: "جاري تحميل المزيد...",
+        allCategories: "جميع الفئات",
+        allCategoriesModal: "جميع الفئات",
+        filterFavorites: "المفضلة",
+        sortDefault: "ترتيب",
+        sortPriceLow: "السعر ↑",
+        sortPriceHigh: "السعر ↓",
+        sortDiscount: "خصم",
+        sortRating: "تقييم",
+        favoritesCount: "{count} مفضل",
+        clearAllFavorites: "مسح الكل",
+        noFavoritesTitle: "لا توجد مفضلات",
+        noFavoritesDescription: "أضف المنتجات إلى المفضلة.",
+        endOfResultsTitle: "لقد شاهدت جميع المنتجات!",
+        endOfResultsDescription: "تم عرض جميع المنتجات.",
+        noProductsFound: "لم يتم العثور على منتجات.",
+        discountCode: "كود:",
+        buyNow: "اشتر الآن",
+        confirmationTitle: "هل أنت متأكد؟",
+        confirmationMessage: "مسح جميع المفضلات؟ لا يمكن التراجع عن هذا.",
+        cancelButton: "لا",
+        confirmButton: "نعم",
+        addedToFavorites: "تمت الإضافة للمفضلة",
+        removedFromFavorites: "تمت الإزالة من المفضلة",
+        allFavoritesCleared: "تم مسح جميع المفضلات",
+        shareText: "تحقق من هذا المنتج!",
+        codeCopied: "تم نسخ الكود",
+        copyFailed: "فشل النسخ!",
+        emailCopied: "تم نسخ البريد!",
+        homePage: "الرئيسية",
+        infoTitle: "معلومات",
+        appPurpose: "هدف التطبيق",
+        appPurposeText: "يساعدك Budget Buddy Shop في اكتشاف أفضل منتجات AliExpress بأكواد خصم يومية.",
+        importantNotice: "مهم",
+        importantNoticeText: "حافظ دائمًا على تحديث التطبيق. يتم تحديث العروض بانتظام.",
+        rateApp: "تقييم التطبيق",
+        contact: "اتصل بنا",
+        privacyPolicy: "سياسة الخصوصية",
+        termsAndConditions: "الشروط والأحكام",
+        settingsTitle: "الإعدادات",
+        language: "اللغة",
+        darkMode: "الوضع الداكن",
+        lightMode: "الوضع الفاتح",
+        openInApp: "فتح في التطبيق",
+        openInAppDesc: "فتح الروابط في تطبيق AliExpress",
+        openInAppInfo: "عند التفعيل، ستفتح الروابط في تطبيق AliExpress إذا كان مثبتًا.",
+        settingsInfo: "معلومات",
+        otherCategory: "أخرى",
+        imageLoading: "جاري التحميل...",
+        privacyContent: `<h3>سياسة الخصوصية</h3><p>آخر تحديث: ديسمبر 2026</p><p>في Budget Buddy Shop نحترم خصوصيتك.</p><h3>اتصل بنا</h3><p>daastudio42@gmail.com</p>`,
+        termsContent: `<h3>الشروط والأحكام</h3><p>آخر تحديث: ديسمبر 2026</p><p>باستخدام Budget Buddy Shop فإنك توافق على هذه الشروط.</p><h3>اتصل بنا</h3><p>daastudio42@gmail.com</p>`
+    },
+    zh: {
+        searchPlaceholder: "搜索...",
+        heroTitle: "最佳折扣",
+        heroSubtitle: "每日折扣码！",
+        loadingProducts: "加载中",
+        loadingDescription: "产品准备中...",
+        loadingMore: "加载更多产品...",
+        allCategories: "所有类别",
+        allCategoriesModal: "所有类别",
+        filterFavorites: "收藏夹",
+        sortDefault: "排序",
+        sortPriceLow: "价格 ↑",
+        sortPriceHigh: "价格 ↓",
+        sortDiscount: "折扣",
+        sortRating: "评分",
+        favoritesCount: "{count} 收藏",
+        clearAllFavorites: "全部清除",
+        noFavoritesTitle: "无收藏",
+        noFavoritesDescription: "将产品添加到收藏夹。",
+        endOfResultsTitle: "您已查看所有产品！",
+        endOfResultsDescription: "已查看所有列出的产品。",
+        noProductsFound: "未找到产品。",
+        discountCode: "代码：",
+        buyNow: "立即购买",
+        confirmationTitle: "您确定吗？",
+        confirmationMessage: "清除所有收藏？此操作无法撤消。",
+        cancelButton: "否",
+        confirmButton: "是",
+        addedToFavorites: "已添加到收藏夹",
+        removedFromFavorites: "已从收藏夹移除",
+        allFavoritesCleared: "所有收藏已清除",
+        shareText: "查看此产品！",
+        codeCopied: "已复制代码",
+        copyFailed: "复制失败！",
+        emailCopied: "邮件已复制！",
+        homePage: "首页",
+        infoTitle: "信息",
+        appPurpose: "应用目的",
+        appPurposeText: "Budget Buddy Shop 帮助您发现每日折扣码的最佳 AliExpress 产品。",
+        importantNotice: "重要",
+        importantNoticeText: "始终保持应用更新。优惠和链接会定期更新。",
+        rateApp: "评价应用",
+        contact: "联系我们",
+        privacyPolicy: "隐私政策",
+        termsAndConditions: "条款和条件",
+        settingsTitle: "设置",
+        language: "语言",
+        darkMode: "深色模式",
+        lightMode: "浅色模式",
+        openInApp: "在应用中打开",
+        openInAppDesc: "在 AliExpress 应用中打开链接",
+        openInAppInfo: "启用后，如果已安装，链接将在 AliExpress 应用中打开。",
+        settingsInfo: "信息",
+        otherCategory: "其他",
+        imageLoading: "加载中...",
+        privacyContent: `<h3>隐私政策</h3><p>最后更新：2026年12月</p><p>在 Budget Buddy Shop，我们尊重您的隐私。</p><h3>联系方式</h3><p>daastudio42@gmail.com</p>`,
+        termsContent: `<h3>条款和条件</h3><p>最后更新：2026年12月</p><p>使用 Budget Buddy Shop 即表示您同意这些条款。</p><h3>联系方式</h3><p>daastudio42@gmail.com</p>`
+    },
+    ja: {
+        searchPlaceholder: "検索...",
+        heroTitle: "ベストディスカウント",
+        heroSubtitle: "毎日割引コード！",
+        loadingProducts: "読み込み中",
+        loadingDescription: "商品を準備中...",
+        loadingMore: "さらに商品を読み込み中...",
+        allCategories: "すべてのカテゴリー",
+        allCategoriesModal: "すべてのカテゴリー",
+        filterFavorites: "お気に入り",
+        sortDefault: "並び替え",
+        sortPriceLow: "価格 ↑",
+        sortPriceHigh: "価格 ↓",
+        sortDiscount: "割引",
+        sortRating: "評価",
+        favoritesCount: "{count} お気に入り",
+        clearAllFavorites: "すべてクリア",
+        noFavoritesTitle: "お気に入りなし",
+        noFavoritesDescription: "商品をお気に入りに追加します。",
+        endOfResultsTitle: "すべての商品を表示しました！",
+        endOfResultsDescription: "すべての商品を表示しました。",
+        noProductsFound: "商品が見つかりません。",
+        discountCode: "コード：",
+        buyNow: "購入する",
+        confirmationTitle: "よろしいですか？",
+        confirmationMessage: "すべてのお気に入りをクリアしますか？この操作は元に戻せません。",
+        cancelButton: "いいえ",
+        confirmButton: "はい",
+        addedToFavorites: "お気に入りに追加",
+        removedFromFavorites: "お気に入りから削除",
+        allFavoritesCleared: "すべてのお気に入りをクリア",
+        shareText: "この商品をチェック！",
+        codeCopied: "コードをコピーしました",
+        copyFailed: "コピー失敗！",
+        emailCopied: "メールをコピー！",
+        homePage: "ホーム",
+        infoTitle: "情報",
+        appPurpose: "アプリの目的",
+        appPurposeText: "Budget Buddy Shopは、毎日の割引コードで最高のAliExpress商品を発見するのに役立ちます。",
+        importantNotice: "重要",
+        importantNoticeText: "アプリを常に最新の状態に保ってください。特典とリンクは定期的に更新されます。",
+        rateApp: "アプリを評価",
+        contact: "お問い合わせ",
+        privacyPolicy: "プライバシーポリシー",
+        termsAndConditions: "利用規約",
+        settingsTitle: "設定",
+        language: "言語",
+        darkMode: "ダークモード",
+        lightMode: "ライトモード",
+        openInApp: "アプリで開く",
+        openInAppDesc: "AliExpressアプリでリンクを開く",
+        openInAppInfo: "有効にすると、インストールされている場合、リンクがAliExpressアプリで開きます。",
+        settingsInfo: "情報",
+        otherCategory: "その他",
+        imageLoading: "読み込み中...",
+        privacyContent: `<h3>プライバシーポリシー</h3><p>最終更新：2026年12月</p><p>Budget Buddy Shopでは、お客様のプライバシーを尊重します。</p><h3>お問い合わせ</h3><p>daastudio42@gmail.com</p>`,
+        termsContent: `<h3>利用規約</h3><p>最終更新：2026年12月</p><p>Budget Buddy Shopを使用すると、これらの条件に同意したことになります。</p><h3>お問い合わせ</h3><p>daastudio42@gmail.com</p>`
+    }
+};
+
+/* ================================================================
+   GLOBAL STATE
+================================================================ */
+let allProducts = [];
+let filteredProducts = [];
+let currentDisplayedCount = 0;
+const productsPerPage = 50;
+let currentFilter = 'all';
+let currentCategory = 'all';
+let currentSort = 'default';
+let isLoading = false;
+let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+let currentLanguage = localStorage.getItem('language') || 'en';
+let currentTheme = localStorage.getItem('theme') || 'dark';
+let openInApp = localStorage.getItem('openInApp') === 'true';
+
+const EXCEL_FILE_URL = './data55.xls';
+const APP_PACKAGE = 'com.DaaStudio.BudgetBuddyShop';
+const CONTACT_EMAIL = 'daastudio42@gmail.com';
+const PLAY_STORE_URL = `https://play.google.com/store/apps/details?id=${APP_PACKAGE}`;
+
+/* ================================================================
+   CATEGORY KEYWORDS (same as before)
+================================================================ */
+const categoryKeywords = {
+    'Automotive & Motorcycle': ['car','auto','motorcycle','bike','tire','wheel','engine','brake','headlight','helmet','oil','tool','dash cam','speaker','alarm'],
+    'Beauty & Health': ['makeup','skincare','beauty','cream','serum','lipstick','shampoo','perfume','hair','vitamin','massager','brush'],
+    'Phones & Telecommunications': ['smartphone','phone','iphone','samsung','case','charger','cable','power bank','headphone','earphone','smartwatch','tablet'],
+    'Home Improvement & Lighting': ['lamp','light','led','bulb','switch','drill','saw','hammer','paint','shelf'],
+    'Jewelry, Watches & Accessories': ['jewelry','watch','necklace','ring','earring','bracelet','sunglasses'],
+    'Womens Clothing': ['women','dress','blouse','top','sweater','jacket','jeans','skirt','lingerie','bikini'],
+    'Electronics': ['tv','monitor','speaker','headphone','camera','laptop','keyboard','mouse','router','ssd'],
+    'Mens Clothing': ['men','shirt','t-shirt','jacket','jeans','shorts','suit','underwear','belt','wallet'],
+    'Home & Garden': ['home','garden','furniture','kitchen','pillow','blanket','curtain','rug','plant','candle'],
+    'Toys & Games': ['toy','game','puzzle','lego','doll','action figure','board game','drone'],
+    'Luggage, Bags & Shoes': ['luggage','bag','shoe','backpack','handbag','wallet','sneaker','boot','heel'],
+    'Furniture': ['table','chair','sofa','bed','desk','cabinet','shelf','mattress','dresser'],
+    'Computer, Office & Education': ['computer','office','laptop','printer','keyboard','mouse','pen','notebook','calculator'],
+    'Hair Extensions & Wigs': ['hair extension','wig','hairpiece','weave','lace front','synthetic hair','human hair'],
+    'Sports & Entertainment': ['sports','fitness','yoga','running','hiking','cycling','swimming','guitar','piano','drum'],
+    'Baby & Maternity': ['baby','infant','stroller','crib','diaper','maternity','nursing'],
+    'Plus Sized Clothing': ['plus size','curvy','full figured','big','tall'],
+    'Pet Supplies': ['pet','dog','cat','puppy','kitten','leash','collar','pet bed','pet food']
+};
+
+/* ================================================================
+   UTILITY FUNCTIONS
+================================================================ */
+function shuffleArray(array) {
+    const newArray = [...array];
+    for (let i = newArray.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+    }
+    return newArray;
+}
+
+function showToast(message) {
+    const toast = document.getElementById('toast');
+    document.getElementById('toast-message').textContent = message;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+function showCopyMsg() {
+    const copyMsg = document.getElementById('copyMsg');
+    copyMsg.style.display = "block";
+    setTimeout(() => copyMsg.style.display = "none", 1300);
+}
+
+function t(key) {
+    return (translations[currentLanguage] && translations[currentLanguage][key]) || translations.en[key] || key;
+}
+
+function predictCategory(productTitle) {
+    const title = productTitle.toLowerCase();
+    for (const [category, keywords] of Object.entries(categoryKeywords)) {
+        for (const keyword of keywords) {
+            if (title.includes(keyword.toLowerCase())) return category;
+        }
+    }
+    return t('otherCategory') || 'Other';
+}
+
+/* ================================================================
+   JAVASCRIPT BRIDGE (Kodular / Android WebView)
+================================================================ */
+function sendToApp(value) {
+    try {
+        if (window.AppInventor && typeof window.AppInventor.setWebViewString === 'function') {
+            window.AppInventor.setWebViewString(value);
+            console.log('Sent to AppInventor:', value);
+        } else {
+            console.log('AppInventor not available (running in browser)');
+        }
+    } catch(e) {
+        console.log('Error sending to AppInventor:', e);
+    }
+}
+
+/* ================================================================
+   LANGUAGE FUNCTIONS
+================================================================ */
+function changeLanguage(lang) {
+    currentLanguage = lang;
+    localStorage.setItem('language', lang);
+    document.getElementById('language-select').value = lang;
+    
+    // Set RTL for Arabic
+    if (lang === 'ar') {
+        document.documentElement.setAttribute('dir', 'rtl');
+    } else {
+        document.documentElement.setAttribute('dir', 'ltr');
+    }
+    
+    updatePageLanguage();
+    
+    if (allProducts.length > 0) {
+        // Re-render current view
+        if (currentFilter === 'favorites') {
+            currentDisplayedCount = 0;
+            filterAndDisplayProducts();
+        } else {
+            updateAllCategoriesButton();
+            renderCategoriesModal();
+            if (currentDisplayedCount > 0) {
+                productsGrid.innerHTML = '';
+                currentDisplayedCount = 0;
+                loadMoreProducts();
+            }
+        }
+    }
+}
+
+function updatePageLanguage() {
+    document.querySelectorAll('[data-translate]').forEach(element => {
+        const key = element.getAttribute('data-translate');
+        if (translations[currentLanguage] && translations[currentLanguage][key]) {
+            let translatedText = translations[currentLanguage][key];
+            
+            if (key === 'favoritesCount') {
+                translatedText = translatedText.replace('{count}', favorites.length);
+            }
+            
+            if (element.tagName === 'INPUT') {
+                element.placeholder = translatedText;
+            } else {
+                element.textContent = translatedText;
+            }
+        }
+    });
+    
+    // Update theme label
+    updateThemeLabel();
+    updateFavoritesCount();
+    
+    // Update privacy/terms content if modals open
+    const privacyContent = document.getElementById('privacy-content');
+    const termsContent = document.getElementById('terms-content');
+    if (privacyContent) privacyContent.innerHTML = t('privacyContent');
+    if (termsContent) termsContent.innerHTML = t('termsContent');
+}
+
+function updateThemeLabel() {
+    const themeIcon = document.getElementById('theme-icon');
+    const themeLabel = document.getElementById('theme-label');
+    if (currentTheme === 'dark') {
+        themeIcon.className = 'fas fa-moon';
+        themeLabel.setAttribute('data-translate', 'darkMode');
+        themeLabel.textContent = t('darkMode');
+    } else {
+        themeIcon.className = 'fas fa-sun';
+        themeLabel.setAttribute('data-translate', 'lightMode');
+        themeLabel.textContent = t('lightMode');
+    }
+}
+
+/* ================================================================
+   THEME FUNCTIONS
+================================================================ */
+function setTheme(theme) {
+    currentTheme = theme;
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+    
+    // Update meta theme-color
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+        metaTheme.content = theme === 'dark' ? '#121212' : '#f5f6fa';
+    }
+    
+    updateThemeLabel();
+}
+
+function toggleTheme() {
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    setTheme(newTheme);
+}
+
+/* ================================================================
+   DRAWER FUNCTIONS
+================================================================ */
+function openDrawer(id) {
+    document.getElementById(id).classList.add('show');
+    document.getElementById(id + '-overlay').classList.add('show');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeDrawer(id) {
+    document.getElementById(id).classList.remove('show');
+    document.getElementById(id + '-overlay').classList.remove('show');
+    document.body.style.overflow = '';
+}
+
+/* ================================================================
+   MODAL FUNCTIONS
+================================================================ */
+function openModal(id) {
+    document.getElementById(id).classList.add('show');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal(id) {
+    document.getElementById(id).classList.remove('show');
+    document.body.style.overflow = '';
+}
+
+function openCategoriesModal() {
+    renderCategoriesModal();
+    openModal('categories-modal');
+}
+
+function closeCategoriesModal() { closeModal('categories-modal'); }
+
+function showConfirmationModal() {
+    if (favorites.length === 0) {
+        showToast(t('noFavoritesTitle'));
+        return;
+    }
+    openModal('confirmation-modal');
+}
+
+function closeConfirmationModal() { closeModal('confirmation-modal'); }
+
+/* ================================================================
+   CATEGORIES MODAL
+================================================================ */
+function renderCategoriesModal() {
+    if (!allProducts || allProducts.length === 0) return;
+    
+    const categoryCounts = {};
+    allProducts.forEach(product => {
+        const category = product.category || (t('otherCategory') || 'Other');
+        categoryCounts[category] = (categoryCounts[category] || 0) + 1;
+    });
+    
+    const allCategoryList = [
+        'all',
+        'Automotive & Motorcycle', 'Beauty & Health', 'Phones & Telecommunications',
+        'Home Improvement & Lighting', 'Jewelry, Watches & Accessories', 'Womens Clothing',
+        'Electronics', 'Mens Clothing', 'Home & Garden', 'Toys & Games',
+        'Luggage, Bags & Shoes', 'Furniture', 'Computer, Office & Education',
+        'Hair Extensions & Wigs', 'Sports & Entertainment', 'Baby & Maternity',
+        'Plus Sized Clothing', 'Pet Supplies', (t('otherCategory') || 'Other')
+    ];
+    
+    const list = document.getElementById('categories-modal-list');
+    list.innerHTML = allCategoryList.map(category => {
+        let count, displayName;
+        if (category === 'all') {
+            count = allProducts.length;
+            displayName = t('allCategories');
+        } else {
+            count = categoryCounts[category] || 0;
+            displayName = category;
+        }
+        const isActive = currentCategory === category;
+        return `
+            <li class="category-modal-item ${isActive ? 'active' : ''}"
+                data-category="${category}"
+                onclick="selectCategoryFromModal('${category.replace(/'/g, "\\'")}')">
+                <span class="category-name">
+                    <i class="fas ${category === 'all' ? 'fa-th-large' : 'fa-tag'}"></i>
+                    ${displayName}
+                </span>
+                <span class="category-count">${count}</span>
+            </li>
+        `;
+    }).join('');
+}
+
+function selectCategoryFromModal(category) {
+    currentCategory = category;
+    currentDisplayedCount = 0;
+    updateAllCategoriesButton();
+    closeCategoriesModal();
+    
+    currentFilter = 'all';
+    document.getElementById('favorites-management').classList.remove('show');
+    
+    document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+    document.getElementById('all-categories-btn').classList.add('active');
+    
+    filterAndDisplayProducts();
+}
+
+function updateAllCategoriesButton() {
+    const count = currentCategory === 'all'
+        ? allProducts.length
+        : allProducts.filter(p => p.category === currentCategory).length;
+    
+    const btn = document.getElementById('all-categories-btn');
+    btn.innerHTML = `
+        <i class="fas fa-th-large"></i>
+        <span data-translate="allCategories">${currentCategory === 'all' ? t('allCategories') : currentCategory}</span>
+        (<span id="all-categories-count">${count}</span>)
+    `;
+}
+
+/* ================================================================
+   EXCEL LOADING
+================================================================ */
+async function loadExcelFile() {
+    try {
+        const response = await fetch(EXCEL_FILE_URL);
+        if (!response.ok) throw new Error('File not found');
+        
+        const arrayBuffer = await response.arrayBuffer();
+        const data = new Uint8Array(arrayBuffer);
+        const workbook = XLSX.read(data, { type: 'array' });
+        const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+        const jsonData = XLSX.utils.sheet_to_json(firstSheet);
+        
+        if (jsonData.length > 0) {
+            allProducts = jsonData.map(item => ({
+                id: item.ProductId || Math.random().toString(36).substr(2, 9),
+                title: item['Product Desc'] || item.title || 'Product',
+                originalTitle: item['Product Desc'] || item.title || 'Product',
+                image: item['Image Url'] || item.image || '',
+                video: item['Video Url'] || '',
+                originalPrice: item['Origin Price'] || '₺0',
+                discountPrice: item['Discount Price'] || '₺0',
+                discount: item.Discount || '%0',
+                currency: item.Currency || '',
+                code: item['Code Name'] || '',
+                codeValue: item['Code Value'] || '',
+                codeStart: item['Code Start Time'] || '',
+                codeEnd: item['Code End Time'] || '',
+                codeQuantity: item['Code Quantity'] || '',
+                codeMinSpend: item['Code Minimum Spend'] || '',
+                link: item['Promotion Url'] || '#',
+                category: item.Category || '',
+                rating: item['Positive Feedback'] || '0',
+                sales: item.Sales180Day || '0',
+                directCommission: item['Direct linking commission rate (%)'] || '0',
+                indirectCommission: item['Indirect linking commission rate (%)'] || '0'
+            }));
+            
+            // Predict category if missing
+            allProducts.forEach(p => {
+                if (!p.category) p.category = predictCategory(p.title);
+            });
+            
+            allProducts = shuffleArray(allProducts);
+            console.log("Loaded", allProducts.length, "products from", EXCEL_FILE_URL);
+        } else {
+            throw new Error('Empty file');
+        }
+        
+        processProducts();
+    } catch (error) {
+        console.error("Load error:", error);
+        document.getElementById('status-info').style.display = 'none';
+        document.getElementById('home-page-btn-container').style.display = 'block';
+    }
+}
+
+/* ================================================================
+   PROCESS PRODUCTS
+================================================================ */
+function processProducts() {
+    if (allProducts.length === 0) {
+        document.getElementById('status-info').style.display = 'none';
+        document.getElementById('home-page-btn-container').style.display = 'block';
+        return;
+    }
+    
+    document.getElementById('status-info').style.display = 'none';
+    document.getElementById('home-page-btn-container').style.display = 'none';
+    document.getElementById('main-content').style.display = 'block';
+    
+    updateAllCategoriesButton();
+    filterAndDisplayProducts();
+}
+
+/* ================================================================
+   FILTER & DISPLAY
+================================================================ */
+function filterAndDisplayProducts() {
+    filteredProducts = [...allProducts];
+    
+    if (currentFilter === 'favorites') {
+        filteredProducts = filteredProducts.filter(p => favorites.includes(p.id));
+        document.getElementById('favorites-management').classList.add('show');
+        
+        if (favorites.length === 0) {
+            document.getElementById('products').innerHTML = '';
+            document.getElementById('no-favorites').style.display = 'block';
+            document.getElementById('products').style.display = 'none';
+            document.getElementById('end-of-results').style.display = 'none';
+            document.getElementById('loading-indicator').style.display = 'none';
+            return;
+        }
+    } else {
+        if (currentCategory !== 'all') {
+            filteredProducts = filteredProducts.filter(p => p.category === currentCategory);
+        }
+        document.getElementById('favorites-management').classList.remove('show');
+    }
+    
+    filteredProducts = applySorting(filteredProducts);
+    currentDisplayedCount = 0;
+    loadMoreProducts();
+}
+
+function applySorting(products) {
+    let sorted = [...products];
+    switch(currentSort) {
+        case 'price-low':
+            sorted.sort((a, b) => extractPrice(a.discountPrice) - extractPrice(b.discountPrice));
+            break;
+        case 'price-high':
+            sorted.sort((a, b) => extractPrice(b.discountPrice) - extractPrice(a.discountPrice));
+            break;
+        case 'discount':
+            sorted.sort((a, b) => extractDiscount(b.discount) - extractDiscount(a.discount));
+            break;
+        case 'rating':
+            sorted.sort((a, b) => (parseFloat(b.rating) || 0) - (parseFloat(a.rating) || 0));
+            break;
+        default:
+            sorted = shuffleArray(sorted);
+    }
+    return sorted;
+}
+
+function extractPrice(priceStr) {
+    if (!priceStr) return 0;
+    const match = String(priceStr).match(/[\d.,]+/);
+    return match ? parseFloat(match[0].replace(',', '')) : 0;
+}
+
+function extractDiscount(discountStr) {
+    if (!discountStr) return 0;
+    const match = String(discountStr).match(/\d+/);
+    return match ? parseInt(match[0]) : 0;
+}
+
+function handleSortChange() {
+    currentSort = document.getElementById('sort-select').value;
+    currentDisplayedCount = 0;
+    filterAndDisplayProducts();
+}
+
+/* ================================================================
+   LOAD MORE / INFINITE SCROLL
+================================================================ */
+function loadMoreProducts() {
+    if (isLoading) return;
+    
+    const startIndex = currentDisplayedCount;
+    const endIndex = Math.min(currentDisplayedCount + productsPerPage, filteredProducts.length);
+    
+    if (startIndex >= filteredProducts.length) {
+        document.getElementById('end-of-results').style.display = 'block';
+        document.getElementById('loading-indicator').style.display = 'none';
+        return;
+    }
+    
+    isLoading = true;
+    document.getElementById('loading-indicator').style.display = 'block';
+    document.getElementById('end-of-results').style.display = 'none';
+    
+    setTimeout(() => {
+        const productsToShow = filteredProducts.slice(startIndex, endIndex);
+        if (currentDisplayedCount === 0) {
+            document.getElementById('products').innerHTML = '';
+        }
+        renderProducts(productsToShow);
+        currentDisplayedCount = endIndex;
+        isLoading = false;
+        document.getElementById('loading-indicator').style.display = 'none';
+        
+        if (currentDisplayedCount >= filteredProducts.length) {
+            document.getElementById('end-of-results').style.display = 'block';
+        }
+        
+        if (currentFilter === 'favorites' && filteredProducts.length === 0) {
+            document.getElementById('no-favorites').style.display = 'block';
+            document.getElementById('products').style.display = 'none';
+        } else {
+            document.getElementById('no-favorites').style.display = 'none';
+            document.getElementById('products').style.display = 'grid';
+        }
+    }, 300);
+}
+
+function handleScroll() {
+    if (isLoading) return;
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    const windowHeight = window.innerHeight;
+    const documentHeight = document.documentElement.scrollHeight;
+    if (scrollTop + windowHeight >= documentHeight - 500) {
+        loadMoreProducts();
+    }
+}
+
+/* ================================================================
+   RENDER PRODUCTS (with persistent loader)
+================================================================ */
+function renderProducts(products) {
+    const grid = document.getElementById('products');
+    
+    if (products.length === 0 && currentDisplayedCount === 0) {
+        if (currentFilter === 'favorites') {
+            document.getElementById('no-favorites').style.display = 'block';
+            grid.style.display = 'none';
+        } else {
+            grid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-color);">${t('noProductsFound')}</p>`;
+        }
+        return;
+    }
+    
+    document.getElementById('no-favorites').style.display = 'none';
+    grid.style.display = 'grid';
+    
+    products.forEach(product => {
+        const isFavorite = favorites.includes(product.id);
+        const displayTitle = product.title;
+        
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        
+        // Use a unique ID for the image
+        const imgId = 'img-' + product.id.replace(/[^a-zA-Z0-9]/g, '');
+        
+        card.innerHTML = `
+            <div class="product-image-container" onclick="handleProductClick('${product.link}')">
+                <div class="product-badge">${product.discount}</div>
+                <div class="category-badge">${product.category}</div>
+                ${currentFilter === 'favorites' ? `
+                    <button class="remove-favorite-btn" onclick="removeFavorite('${product.id}', event)">
+                        <i class="fas fa-times"></i>
+                    </button>
+                ` : ''}
+                <img id="${imgId}" src="${product.image || ''}" alt="${displayTitle}" class="product-image ${product.image ? 'hidden' : ''}"
+                     data-has-image="${product.image ? 'true' : 'false'}"
+                     onload="handleImageLoad('${imgId}')"
+                     onerror="handleImageError('${imgId}')">
+                <div class="image-loader" id="loader-${imgId}">
+                    <div class="image-spinner"></div>
+                    <div class="image-loader-text">${t('imageLoading')}</div>
+                </div>
+            </div>
+            <div class="product-info">
+                <h3 class="product-title" onclick="toggleTitle(this)">${displayTitle}</h3>
+                <div class="product-price">
+                    <span class="current-price">${product.discountPrice}</span>
+                    <span class="original-price">${product.originalPrice}</span>
+                    <span class="discount">${product.discount}</span>
+                </div>
+                ${product.code ? `
+                    <div class="product-code">
+                        <span class="code-label">${t('discountCode')}</span>
+                        <span class="code-value" onclick="copyCode('${product.code}', event)">${product.code}</span>
+                    </div>
+                ` : ''}
+                <div class="product-actions">
+                    <a href="#" onclick="handleProductClick('${product.link}'); return false;" class="buy-btn">
+                        <i class="fas fa-shopping-cart"></i> ${t('buyNow')}
+                    </a>
+                    <button class="wishlist-btn ${isFavorite ? 'active' : ''}" onclick="toggleFavorite('${product.id}', this)">
+                        <i class="${isFavorite ? 'fas' : 'far'} fa-heart"></i>
+                    </button>
+                    <button class="share-btn" onclick="shareProduct(${JSON.stringify(product).replace(/"/g, '&quot;')}, event)">
+                        <i class="fas fa-share-alt"></i>
+                    </button>
+                </div>
+            </div>
+        `;
+        
+        grid.appendChild(card);
+        
+        // If no image URL, keep loader spinning forever
+        if (!product.image) {
+            // Loader stays visible (spinner keeps spinning)
+        }
+    });
+}
+
+function handleImageLoad(imgId) {
+    const img = document.getElementById(imgId);
+    const loader = document.getElementById('loader-' + imgId);
+    if (img && loader && img.getAttribute('data-has-image') === 'true') {
+        img.classList.remove('hidden');
+        loader.classList.add('hidden');
+    }
+}
+
+function handleImageError(imgId) {
+    const img = document.getElementById(imgId);
+    const loader = document.getElementById('loader-' + imgId);
+    // If image fails to load, keep loader spinning forever (as requested)
+    // The spinner animation continues indefinitely
+    if (img) img.classList.add('hidden');
+    if (loader) loader.classList.remove('hidden');
+}
+
+function toggleTitle(element) {
+    element.classList.toggle('expanded');
+}
+
+/* ================================================================
+   PRODUCT CLICK HANDLER (Open in App logic)
+================================================================ */
+function handleProductClick(url) {
+    if (!url || url === '#') return;
+    
+    if (openInApp) {
+        // Try to open in AliExpress app
+        // Extract product ID from URL if possible
+        const idMatch = url.match(/\/(\d+)\.html/) || url.match(/item\/(\d+)/);
+        const productId = idMatch ? idMatch[1] : null;
+        
+        if (productId) {
+            // AliExpress deep link
+            const appLink = `aliexpress://product/${productId}`;
+            const intentUrl = `intent://product/${productId}#Intent;scheme=aliexpress;package=com.alibaba.aliexpressmobile;S.browser_fallback=${encodeURIComponent(url)};end`;
+            
+            // Try intent for Android
+            window.location.href = intentUrl;
+            
+            // Fallback after 1.5s if app not installed
+            setTimeout(() => {
+                window.open(url, '_blank');
+            }, 1500);
+        } else {
+            // Just open in new tab/window
+            window.open(url, '_blank');
+        }
+    } else {
+        // Normal browser behavior
+        window.open(url, '_blank');
+    }
+}
+
+/* ================================================================
+   FAVORITES
+================================================================ */
+function toggleFavorite(productId, buttonElement) {
+    const index = favorites.indexOf(productId);
+    if (index === -1) {
+        favorites.push(productId);
+        showToast(t('addedToFavorites'));
+        if (buttonElement) {
+            buttonElement.classList.add('active');
+            buttonElement.innerHTML = '<i class="fas fa-heart"></i>';
+        }
+    } else {
+        favorites.splice(index, 1);
+        showToast(t('removedFromFavorites'));
+        if (buttonElement) {
+            buttonElement.classList.remove('active');
+            buttonElement.innerHTML = '<i class="far fa-heart"></i>';
+        }
+    }
+    
+    localStorage.setItem('favorites', JSON.stringify(favorites));
+    updateFavoritesUI();
+    
+    if (currentFilter === 'favorites') {
+        currentDisplayedCount = 0;
+        filterAndDisplayProducts();
+        if (favorites.length === 0) {
+            document.getElementById('products').innerHTML = '';
+            document.getElementById('no-favorites').style.display = 'block';
+            document.getElementById('products').style.display = 'none';
+        }
+    }
+}
+
+function removeFavorite(productId, event) {
+    if (event) event.stopPropagation();
+    const index = favorites.indexOf(productId);
+    if (index !== -1) {
+        favorites.splice(index, 1);
+        localStorage.setItem('favorites', JSON.stringify(favorites));
+        showToast(t('removedFromFavorites'));
+        updateFavoritesUI();
+        
+        if (currentFilter === 'favorites') {
+            currentDisplayedCount = 0;
+            filterAndDisplayProducts();
+            if (favorites.length === 0) {
+                document.getElementById('products').innerHTML = '';
+                document.getElementById('no-favorites').style.display = 'block';
+                document.getElementById('products').style.display = 'none';
+            }
+        }
+    }
+}
+
+function clearAllFavorites() {
+    if (favorites.length > 0) {
+        favorites = [];
+        localStorage.setItem('favorites', JSON.stringify(favorites));
+        showToast(t('allFavoritesCleared'));
+        updateFavoritesUI();
+        closeConfirmationModal();
+        
+        if (currentFilter === 'favorites') {
+            document.getElementById('products').innerHTML = '';
+            currentDisplayedCount = 0;
+            document.getElementById('no-favorites').style.display = 'block';
+            document.getElementById('products').style.display = 'none';
+        } else {
+            updateAllFavoriteButtons();
+        }
+    } else {
+        closeConfirmationModal();
+        showToast(t('noFavoritesTitle'));
+    }
+}
+
+function updateAllFavoriteButtons() {
+    document.querySelectorAll('.wishlist-btn').forEach(btn => {
+        btn.classList.remove('active');
+        btn.innerHTML = '<i class="far fa-heart"></i>';
+    });
+}
+
+function updateFavoritesUI() {
+    updateFavoritesCount();
+    const badge = document.getElementById('favorites-count-badge');
+    if (badge) badge.textContent = favorites.length;
+}
+
+function updateFavoritesCount() {
+    const count = favorites.length;
+    const el = document.getElementById('favorites-count');
+    if (el) {
+        el.textContent = t('favoritesCount').replace('{count}', count);
+    }
+}
+
+/* ================================================================
+   SEARCH
+================================================================ */
+function performSearch() {
+    const term = document.getElementById('search-input').value.toLowerCase().trim();
+    if (!term) {
+        currentDisplayedCount = 0;
+        filterAndDisplayProducts();
+        return;
+    }
+    
+    filteredProducts = allProducts.filter(p => {
+        return p.title.toLowerCase().includes(term) ||
+               (p.category && p.category.toLowerCase().includes(term));
+    });
+    
+    currentDisplayedCount = 0;
+    loadMoreProducts();
+}
+
+/* ================================================================
+   COPY / SHARE
+================================================================ */
+function copyCode(code, event) {
+    if (event) event.stopPropagation();
+    navigator.clipboard.writeText(code).then(() => {
+        showToast(t('codeCopied') + ': ' + code);
+    }).catch(() => {
+        showToast(t('copyFailed'));
+    });
+}
+
+function copyEmail(event) {
+    if (event) event.stopPropagation();
+    navigator.clipboard.writeText(CONTACT_EMAIL).then(() => {
+        showToast(t('emailCopied'));
+    }).catch(() => {
+        showToast(t('copyFailed'));
+    });
+}
+
+function shareProduct(product, event) {
+    if (event) event.stopPropagation();
+    const shareText = t('shareText');
+    const discountCode = product.code ? `\n${t('discountCode')} ${product.code}` : '';
+    
+    if (navigator.share) {
+        navigator.share({
+            title: product.title,
+            text: `${shareText}${discountCode}`,
+            url: product.link
+        }).catch(err => console.log('Share cancelled'));
+    } else {
+        navigator.clipboard.writeText(`${product.title} - ${product.link}${discountCode}`);
+        showToast(t('codeCopied'));
+    }
+}
+
+function rateApp() {
+    window.open(PLAY_STORE_URL, '_blank');
+}
+
+/* ================================================================
+   EVENT LISTENERS
+================================================================ */
+document.getElementById('search-btn').addEventListener('click', performSearch);
+document.getElementById('search-input').addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') performSearch();
+});
+
+// Info drawer
+document.getElementById('info-btn').addEventListener('click', () => openDrawer('info-drawer'));
+document.getElementById('info-close').addEventListener('click', () => closeDrawer('info-drawer'));
+document.getElementById('info-overlay').addEventListener('click', () => closeDrawer('info-drawer'));
+
+// Settings drawer
+document.getElementById('settings-btn').addEventListener('click', () => openDrawer('settings-drawer'));
+document.getElementById('settings-close').addEventListener('click', () => closeDrawer('settings-drawer'));
+document.getElementById('settings-overlay').addEventListener('click', () => closeDrawer('settings-drawer'));
+
+// Info items
+document.getElementById('rate-app-btn').addEventListener('click', rateApp);
+document.getElementById('copy-email-btn').addEventListener('click', copyEmail);
+document.getElementById('privacy-btn').addEventListener('click', () => {
+    closeDrawer('info-drawer');
+    setTimeout(() => openModal('privacy-modal'), 200);
+});
+document.getElementById('terms-btn').addEventListener('click', () => {
+    closeDrawer('info-drawer');
+    setTimeout(() => openModal('terms-modal'), 200);
+});
+
+// Privacy/Terms modal close
+document.getElementById('privacy-close').addEventListener('click', () => closeModal('privacy-modal'));
+document.getElementById('terms-close').addEventListener('click', () => closeModal('terms-modal'));
+document.getElementById('privacy-modal').addEventListener('click', (e) => {
+    if (e.target.id === 'privacy-modal') closeModal('privacy-modal');
+});
+document.getElementById('terms-modal').addEventListener('click', (e) => {
+    if (e.target.id === 'terms-modal') closeModal('terms-modal');
+});
+
+// Categories
+document.getElementById('all-categories-btn').addEventListener('click', openCategoriesModal);
+document.getElementById('modal-close').addEventListener('click', closeCategoriesModal);
+document.getElementById('categories-modal').addEventListener('click', (e) => {
+    if (e.target.id === 'categories-modal') closeCategoriesModal();
+});
+
+// Favorites filter
+document.getElementById('favorites-filter-btn').addEventListener('click', function() {
+    document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+    this.classList.add('active');
+    currentFilter = 'favorites';
+    currentDisplayedCount = 0;
+    filterAndDisplayProducts();
+});
+
+// Sort
+document.getElementById('sort-select').addEventListener('change', handleSortChange);
+
+// Clear favorites
+document.getElementById('clear-all-favorites').addEventListener('click', showConfirmationModal);
+document.getElementById('confirmation-close').addEventListener('click', closeConfirmationModal);
+document.getElementById('cancel-clear').addEventListener('click', closeConfirmationModal);
+document.getElementById('confirm-clear').addEventListener('click', clearAllFavorites);
+document.getElementById('confirmation-modal').addEventListener('click', (e) => {
+    if (e.target.id === 'confirmation-modal') closeConfirmationModal();
+});
+
+// Language select
+document.getElementById('language-select').addEventListener('change', (e) => {
+    changeLanguage(e.target.value);
+});
+
+// Theme toggle
+document.getElementById('theme-toggle').addEventListener('change', (e) => {
+    toggleTheme();
+});
+
+// Open in App toggle
+document.getElementById('open-in-app-toggle').addEventListener('change', (e) => {
+    openInApp = e.target.checked;
+    localStorage.setItem('openInApp', openInApp);
+    
+    // Send to Kodular via JavaScript Bridge
+    if (openInApp) {
+        sendToApp("webview_acik");
+    } else {
+        sendToApp("webview_kapali");
+    }
+    
+    console.log('Open in App:', openInApp);
+});
+
+// ESC key
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        ['categories-modal', 'confirmation-modal', 'privacy-modal', 'terms-modal'].forEach(id => {
+            if (document.getElementById(id).classList.contains('show')) closeModal(id);
+        });
+        ['info-drawer', 'settings-drawer'].forEach(id => {
+            if (document.getElementById(id).classList.contains('show')) closeDrawer(id);
+        });
+    }
+});
+
+// Infinite scroll
+window.addEventListener('scroll', handleScroll);
+
+/* ================================================================
+   INIT ON LOAD
+================================================================ */
+window.addEventListener('DOMContentLoaded', () => {
+    console.log("Page loaded");
+    
+    // Apply saved theme
+    setTheme(currentTheme);
+    
+    // Apply saved language
+    document.getElementById('language-select').value = currentLanguage;
+    updatePageLanguage();
+    
+    // Apply Open in App state (default: OFF)
+    document.getElementById('open-in-app-toggle').checked = openInApp;
+    // Send initial state to Kodular
+    if (openInApp) {
+        sendToApp("webview_acik");
+    } else {
+        sendToApp("webview_kapali");
+    }
+    
+    // Apply RTL if Arabic
+    if (currentLanguage === 'ar') {
+        document.documentElement.setAttribute('dir', 'rtl');
+    }
+    
+    // Load Excel
+    loadExcelFile();
+});
+
+/* ================================================================
+   GLOBAL FUNCTIONS (for inline onclick)
+================================================================ */
+window.changeLanguage = changeLanguage;
+window.toggleFavorite = toggleFavorite;
+window.removeFavorite = removeFavorite;
+window.copyCode = copyCode;
+window.copyEmail = copyEmail;
+window.shareProduct = shareProduct;
+window.toggleTitle = toggleTitle;
+window.openCategoriesModal = openCategoriesModal;
+window.closeCategoriesModal = closeCategoriesModal;
+window.selectCategoryFromModal = selectCategoryFromModal;
+window.showConfirmationModal = showConfirmationModal;
+window.closeConfirmationModal = closeConfirmationModal;
+window.handleProductClick = handleProductClick;
+window.handleImageLoad = handleImageLoad;
+window.handleImageError = handleImageError;
+window.rateApp = rateApp;
+</script>
+</body>
+</html>
