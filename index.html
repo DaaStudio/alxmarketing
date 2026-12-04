@@ -48,7 +48,6 @@
 body { background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; transition: background-color 0.3s ease, color 0.3s ease; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
 .container { max-width: 1200px; margin: 0 auto; padding: 0 10px; }
 
-/* HEADER */
 header { background: var(--header-bg); color: white; padding: 8px 0; box-shadow: var(--shadow); position: sticky; top: 0; z-index: 1000; }
 .header-content { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
 .logo-container { display: flex; align-items: center; flex-shrink: 0; }
@@ -62,13 +61,11 @@ header { background: var(--header-bg); color: white; padding: 8px 0; box-shadow:
 .search-bar button { background: var(--primary); border: none; color: white; padding: 0 12px; cursor: pointer; transition: var(--transition); flex-shrink: 0; }
 .search-bar button:hover { background: var(--primary-dark); }
 
-/* HERO & STATUS */
 .hero { background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)), url('https://images.unsplash.com/photo-1607082350899-7e185aa886ae?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'); background-size: cover; background-position: center; color: white; text-align: center; padding: 25px 12px; margin-bottom: 12px; }
 .hero h1 { font-size: 1.1rem; margin-bottom: 5px; }
 .hero p { font-size: 0.75rem; color: rgba(255, 255, 255, 0.8); }
 .status-info { background: var(--card-bg); padding: 12px; border-radius: 10px; box-shadow: var(--shadow); margin-bottom: 10px; text-align: center; font-size: 0.8rem; border: 1px solid var(--dark-gray); }
 
-/* CATEGORIES & PRODUCTS */
 .categories { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 5px; -webkit-overflow-scrolling: touch; }
 .categories::-webkit-scrollbar { height: 3px; }
 .categories::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 3px; }
@@ -122,7 +119,6 @@ header { background: var(--header-bg); color: white; padding: 8px 0; box-shadow:
 .home-page-btn { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; border: none; padding: 10px 20px; border-radius: 10px; cursor: pointer; font-weight: 600; transition: var(--transition); font-size: 0.9rem; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; box-shadow: var(--shadow); }
 .home-page-btn:hover { transform: translateY(-2px); }
 
-/* TOAST & MODALS */
 .toast { position: fixed; bottom: 15px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--success); color: white; padding: 10px 16px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.3); z-index: 3000; opacity: 0; transition: all 0.4s ease; display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 0.8rem; max-width: 90%; }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; z-index: 2500; padding: 12px; opacity: 0; visibility: hidden; transition: all 0.3s ease; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
@@ -159,7 +155,6 @@ header { background: var(--header-bg); color: white; padding: 8px 0; box-shadow:
 .cancel-btn { background: var(--dark-gray); color: var(--text-color); }
 .cancel-btn:hover { opacity: 0.8; }
 
-/* Info & Settings Modal Specifics */
 .info-section { background: var(--bg-color); border: 1px solid var(--dark-gray); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
 .info-section-title { font-size: 0.85rem; font-weight: 700; color: var(--primary); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
 .info-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: var(--bg-color); border: 1px solid var(--dark-gray); border-radius: 10px; margin-bottom: 8px; cursor: pointer; transition: var(--transition); color: var(--text-color); }
@@ -197,7 +192,6 @@ header { background: var(--header-bg); color: white; padding: 8px 0; box-shadow:
 
 <div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toast-message"></span></div>
 
-<!-- HEADER -->
 <header>
     <div class="container">
         <div class="header-content">
@@ -216,7 +210,6 @@ header { background: var(--header-bg); color: white; padding: 8px 0; box-shadow:
     </div>
 </header>
 
-<!-- HERO -->
 <section class="hero">
     <div class="container">
         <h1 data-translate="heroTitle">Best Discounts</h1>
@@ -272,7 +265,6 @@ header { background: var(--header-bg); color: white; padding: 8px 0; box-shadow:
     </div>
 </div>
 
-<!-- INFO MODAL -->
 <div class="modal-overlay" id="info-modal">
     <div class="modal-content">
         <div class="modal-header">
@@ -315,7 +307,6 @@ header { background: var(--header-bg); color: white; padding: 8px 0; box-shadow:
     </div>
 </div>
 
-<!-- SETTINGS MODAL -->
 <div class="modal-overlay" id="settings-modal">
     <div class="modal-content">
         <div class="modal-header">
@@ -325,7 +316,7 @@ header { background: var(--header-bg); color: white; padding: 8px 0; box-shadow:
         <div class="modal-body padded">
             <div class="settings-item">
                 <div class="settings-item-label"><i class="fas fa-globe"></i> <span data-translate="language">Language</span></div>
-                <select class="language-select" id="language-select" onchange="changeLanguage(this.value)">
+                <select class="language-select" id="language-select">
                     <option value="en">🇺🇸 English</option>
                     <option value="tr">🇹🇷 Türkçe</option>
                     <option value="es">🇪🇸 Español</option>
@@ -343,7 +334,7 @@ header { background: var(--header-bg); color: white; padding: 8px 0; box-shadow:
                     <span id="theme-label" data-translate="darkMode">Dark Mode</span>
                 </div>
                 <label class="toggle-switch">
-                    <input type="checkbox" id="theme-toggle" onchange="toggleTheme()">
+                    <input type="checkbox" id="theme-toggle">
                     <span class="toggle-slider"></span>
                 </label>
             </div>
@@ -356,7 +347,7 @@ header { background: var(--header-bg); color: white; padding: 8px 0; box-shadow:
                     </div>
                 </div>
                 <label class="toggle-switch">
-                    <input type="checkbox" id="open-in-media-toggle" checked onchange="toggleOpenInMedia(this)">
+                    <input type="checkbox" id="open-in-media-toggle" checked>
                     <span class="toggle-slider"></span>
                 </label>
             </div>
@@ -364,7 +355,6 @@ header { background: var(--header-bg); color: white; padding: 8px 0; box-shadow:
     </div>
 </div>
 
-<!-- CATEGORIES MODAL -->
 <div class="modal-overlay" id="categories-modal">
     <div class="modal-content">
         <div class="modal-header">
@@ -377,7 +367,6 @@ header { background: var(--header-bg); color: white; padding: 8px 0; box-shadow:
     </div>
 </div>
 
-<!-- CONFIRMATION MODAL -->
 <div class="modal-overlay" id="confirmation-modal">
     <div class="modal-content confirmation-content">
         <div class="modal-header">
@@ -394,7 +383,6 @@ header { background: var(--header-bg); color: white; padding: 8px 0; box-shadow:
     </div>
 </div>
 
-<!-- PRIVACY POLICY MODAL -->
 <div class="modal-overlay" id="privacy-modal">
     <div class="modal-content">
         <div class="modal-header">
@@ -407,7 +395,6 @@ header { background: var(--header-bg); color: white; padding: 8px 0; box-shadow:
     </div>
 </div>
 
-<!-- TERMS & CONDITIONS MODAL -->
 <div class="modal-overlay" id="terms-modal">
     <div class="modal-content">
         <div class="modal-header">
@@ -421,9 +408,6 @@ header { background: var(--header-bg); color: white; padding: 8px 0; box-shadow:
 </div>
 
 <script>
-/* ================================================================
-   TRANSLATIONS - ALL 9 LANGUAGES WITH FULL LEGAL TEXTS
-================================================================ */
 const translations = {
     en: {
         searchPlaceholder: "Search products...", heroTitle: "Best Discounts", heroSubtitle: "Discover the most popular products with daily discount codes!",
@@ -643,9 +627,6 @@ const translations = {
     }
 };
 
-/* ================================================================
-   GLOBAL STATE
-================================================================ */
 let allProducts = [];
 let filteredProducts = [];
 let currentDisplayedCount = 0;
@@ -655,9 +636,9 @@ let currentCategory = 'all';
 let currentSort = 'default';
 let isLoading = false;
 let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
-let currentLanguage = localStorage.getItem('language') || 'en'; // Default is English
+let currentLanguage = localStorage.getItem('language') || 'en';
 let currentTheme = localStorage.getItem('theme') || 'dark';
-let openInMedia = localStorage.getItem('openInMedia') !== 'false'; // Default is TRUE (Open in Media)
+let openInMedia = localStorage.getItem('openInMedia') !== 'false';
 
 const EXCEL_FILE_URL = './data55.xls';
 const APP_PACKAGE = 'com.DaaStudio.BudgetBuddyShop';
@@ -685,9 +666,6 @@ const categoryKeywords = {
     'Pet Supplies': ['pet','dog','cat','puppy','kitten','leash','collar','pet bed','pet food']
 };
 
-/* ================================================================
-   UTILITY FUNCTIONS
-================================================================ */
 function shuffleArray(array) {
     const newArray = [...array];
     for (let i = newArray.length - 1; i > 0; i--) {
@@ -726,9 +704,6 @@ function hasValidImage(p) {
     return imgStr !== '' && imgStr !== 'null' && imgStr !== 'undefined' && (imgStr.startsWith('http://') || imgStr.startsWith('https://') || imgStr.startsWith('data:'));
 }
 
-/* ================================================================
-   JAVASCRIPT BRIDGE (Kodular)
-================================================================ */
 function sendToApp(value) {
     try {
         if (window.AppInventor && typeof window.AppInventor.setWebViewString === 'function') {
@@ -737,9 +712,6 @@ function sendToApp(value) {
     } catch(e) { console.log('Bridge error:', e); }
 }
 
-/* ================================================================
-   MODAL FUNCTIONS (Unified & Bulletproof)
-================================================================ */
 function openModal(modalId) {
     const modal = document.getElementById(modalId);
     if (modal) {
@@ -756,9 +728,6 @@ function closeModal(modalId) {
     }
 }
 
-/* ================================================================
-   LANGUAGE & THEME
-================================================================ */
 function changeLanguage(lang) {
     currentLanguage = lang;
     localStorage.setItem('language', lang);
@@ -811,7 +780,12 @@ function setTheme(theme) {
     updateThemeLabel();
 }
 
-function toggleTheme() { setTheme(currentTheme === 'dark' ? 'light' : 'dark'); }
+function toggleTheme() {
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    setTheme(newTheme);
+    const themeToggle = document.getElementById('theme-toggle');
+    if (themeToggle) themeToggle.checked = (newTheme === 'light');
+}
 
 function updateThemeLabel() {
     const themeIcon = document.getElementById('theme-icon');
@@ -853,9 +827,6 @@ function toggleOpenInMedia(checkbox) {
     else sendToApp("webview_kapali");
 }
 
-/* ================================================================
-   CATEGORIES MODAL
-================================================================ */
 function renderCategoriesModal() {
     if (!allProducts || allProducts.length === 0) return;
     const categoryCounts = {};
@@ -881,9 +852,9 @@ function renderCategoriesModal() {
 function selectCategoryFromModal(category) {
     currentCategory = category;
     currentDisplayedCount = 0;
+    currentFilter = 'all';
     updateAllCategoriesButton();
     closeModal('categories-modal');
-    currentFilter = 'all';
     const favMgmt = document.getElementById('favorites-management');
     if (favMgmt) favMgmt.classList.remove('show');
     document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
@@ -896,12 +867,14 @@ function updateAllCategoriesButton() {
     const count = currentCategory === 'all' ? allProducts.length : allProducts.filter(p => p.category === currentCategory).length;
     const btn = document.getElementById('all-categories-btn');
     if (!btn) return;
-    btn.innerHTML = `<i class="fas fa-th-large"></i> <span data-translate="allCategories">${currentCategory === 'all' ? t('allCategories') : currentCategory}</span> (<span id="all-categories-count">${count}</span>)`;
+    const span = btn.querySelector('span[data-translate]');
+    if (span) {
+        span.textContent = currentCategory === 'all' ? t('allCategories') : currentCategory;
+    }
+    const countSpan = document.getElementById('all-categories-count');
+    if (countSpan) countSpan.textContent = count;
 }
 
-/* ================================================================
-   EXCEL LOADING & IMAGE PRIORITY (FIXED)
-================================================================ */
 async function loadExcelFile() {
     try {
         const response = await fetch(EXCEL_FILE_URL);
@@ -927,12 +900,9 @@ async function loadExcelFile() {
                 sales: item.Sales180Day || '0'
             }));
             allProducts.forEach(p => { if (!p.category) p.category = predictCategory(p.title); });
-            
-            // IMAGE PRIORITY: Products with VALID images first, then without
             const withImages = shuffleArray(allProducts.filter(hasValidImage));
             const withoutImages = shuffleArray(allProducts.filter(p => !hasValidImage(p)));
             allProducts = [...withImages, ...withoutImages];
-            
             console.log(`Loaded ${allProducts.length} products (${withImages.length} with valid images, ${withoutImages.length} without)`);
         } else throw new Error('Empty file');
         processProducts();
@@ -963,9 +933,6 @@ function processProducts() {
     filterAndDisplayProducts();
 }
 
-/* ================================================================
-   FILTER & DISPLAY
-================================================================ */
 function filterAndDisplayProducts() {
     filteredProducts = [...allProducts];
     const favMgmt = document.getElementById('favorites-management');
@@ -1008,9 +975,6 @@ function extractPrice(priceStr) { if (!priceStr) return 0; const match = String(
 function extractDiscount(discountStr) { if (!discountStr) return 0; const match = String(discountStr).match(/\d+/); return match ? parseInt(match[0]) : 0; }
 function handleSortChange() { const sortSel = document.getElementById('sort-select'); if (sortSel) currentSort = sortSel.value; currentDisplayedCount = 0; filterAndDisplayProducts(); }
 
-/* ================================================================
-   LOAD MORE / INFINITE SCROLL
-================================================================ */
 function loadMoreProducts() {
     if (isLoading) return;
     const startIndex = currentDisplayedCount;
@@ -1062,9 +1026,6 @@ function handleScroll() {
     if (scrollTop + windowHeight >= documentHeight - 500) loadMoreProducts();
 }
 
-/* ================================================================
-   RENDER PRODUCTS (INFINITE SPINNER FOR MISSING IMAGES)
-================================================================ */
 function renderProducts(products) {
     const grid = document.getElementById('products');
     if (!grid) return;
@@ -1116,7 +1077,6 @@ function renderProducts(products) {
             </div>
         `;
         grid.appendChild(card);
-        // Attach share handler
         const shareBtn = card.querySelector('.share-btn');
         if (shareBtn) {
             shareBtn.addEventListener('click', function(e) {
@@ -1137,18 +1097,14 @@ function handleImageError(imgId) {
     const img = document.getElementById(imgId);
     const loader = document.getElementById('loader-' + imgId);
     if (img) img.classList.add('hidden');
-    if (loader) loader.style.display = 'flex'; // Spinner stays forever as requested
+    if (loader) loader.style.display = 'flex';
 }
 
 function toggleTitle(element) { element.classList.toggle('expanded'); }
 
-/* ================================================================
-   PRODUCT CLICK, FAVORITES, SEARCH, COPY
-================================================================ */
 function handleProductClick(url) {
     if (!url || url === '#') return;
     if (!openInMedia) {
-        // Open in App mode (intent)
         const idMatch = url.match(/\/(\d+)\.html/) || url.match(/item\/(\d+)/);
         const productId = idMatch ? idMatch[1] : null;
         if (productId) {
@@ -1159,7 +1115,6 @@ function handleProductClick(url) {
             window.open(url, '_blank');
         }
     } else {
-        // Open in Media (default) - external browser
         window.open(url, '_blank');
     }
 }
@@ -1277,23 +1232,17 @@ function shareProduct(product, event) {
 
 function rateApp() { window.open(PLAY_STORE_URL, '_blank'); }
 
-/* ================================================================
-   INIT - ALL EVENT LISTENERS IN DOMContentLoaded
-================================================================ */
 document.addEventListener('DOMContentLoaded', function() {
     console.log("Page loaded - DOM ready");
 
-    // Apply saved theme
     setTheme(currentTheme);
     const themeToggle = document.getElementById('theme-toggle');
     if (themeToggle) themeToggle.checked = (currentTheme === 'light');
 
-    // Apply saved language (Default: English)
     const langSelect = document.getElementById('language-select');
     if (langSelect) langSelect.value = currentLanguage;
     updatePageLanguage();
 
-    // Apply Open in Media state (Default: TRUE/checked)
     const openMediaToggle = document.getElementById('open-in-media-toggle');
     if (openMediaToggle) {
         openMediaToggle.checked = openInMedia;
@@ -1304,82 +1253,45 @@ document.addEventListener('DOMContentLoaded', function() {
 
     if (currentLanguage === 'ar') document.documentElement.setAttribute('dir', 'rtl');
 
-    // Search
     const searchBtn = document.getElementById('search-btn');
     const searchInput = document.getElementById('search-input');
     if (searchBtn) searchBtn.addEventListener('click', performSearch);
     if (searchInput) searchInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') performSearch(); });
 
-    // Info & Settings buttons
     const infoBtn = document.getElementById('info-btn');
     const settingsBtn = document.getElementById('settings-btn');
     if (infoBtn) infoBtn.addEventListener('click', () => openModal('info-modal'));
     if (settingsBtn) settingsBtn.addEventListener('click', () => openModal('settings-modal'));
 
-    // Info Items
-    const rateAppBtn = document.getElementById('rate-app-btn');
-    const copyEmailBtn = document.getElementById('copy-email-btn');
-    if (rateAppBtn) rateAppBtn.addEventListener('click', rateApp);
-    if (copyEmailBtn) copyEmailBtn.addEventListener('click', copyEmail);
+    const allCategoriesBtn = document.getElementById('all-categories-btn');
+    if (allCategoriesBtn) {
+        allCategoriesBtn.addEventListener('click', function() {
+            renderCategoriesModal();
+            openModal('categories-modal');
+        });
+    }
 
-    // Privacy & Terms Modals close handlers
-    const privacyClose = document.getElementById('privacy-close');
-    const termsClose = document.getElementById('terms-close');
-    if (privacyClose) privacyClose.addEventListener('click', () => closeModal('privacy-modal'));
-    if (termsClose) termsClose.addEventListener('click', () => closeModal('terms-modal'));
-    
-    const privacyModal = document.getElementById('privacy-modal');
-    const termsModal = document.getElementById('terms-modal');
-    if (privacyModal) privacyModal.addEventListener('click', (e) => { if (e.target.id === 'privacy-modal') closeModal('privacy-modal'); });
-    if (termsModal) termsModal.addEventListener('click', (e) => { if (e.target.id === 'terms-modal') closeModal('terms-modal'); });
-
-    // Categories Modal
-    const modalCloseBtn = document.getElementById('modal-close');
-    const categoriesModalEl = document.getElementById('categories-modal');
-    if (modalCloseBtn) modalCloseBtn.addEventListener('click', () => closeModal('categories-modal'));
-    if (categoriesModalEl) categoriesModalEl.addEventListener('click', (e) => { if (e.target.id === 'categories-modal') closeModal('categories-modal'); });
-
-    // Favorites Filter
     const favoritesFilterBtn = document.getElementById('favorites-filter-btn');
-    if (favoritesFilterBtn) favoritesFilterBtn.addEventListener('click', function() {
-        document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
-        this.classList.add('active');
-        currentFilter = 'favorites';
-        currentDisplayedCount = 0;
-        filterAndDisplayProducts();
-    });
+    if (favoritesFilterBtn) {
+        favoritesFilterBtn.addEventListener('click', function() {
+            document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+            this.classList.add('active');
+            currentFilter = 'favorites';
+            currentDisplayedCount = 0;
+            filterAndDisplayProducts();
+        });
+    }
 
-    // Sort
     const sortSelect = document.getElementById('sort-select');
     if (sortSelect) sortSelect.addEventListener('change', handleSortChange);
 
-    // Clear Favorites
     const clearAllFavoritesBtn = document.getElementById('clear-all-favorites');
     if (clearAllFavoritesBtn) clearAllFavoritesBtn.addEventListener('click', () => openModal('confirmation-modal'));
-    
-    const cancelClearBtn = document.getElementById('cancel-clear');
-    if (cancelClearBtn) cancelClearBtn.addEventListener('click', () => closeModal('confirmation-modal'));
-    
-    const confirmClearBtn = document.getElementById('confirm-clear');
-    if (confirmClearBtn) confirmClearBtn.addEventListener('click', clearAllFavorites);
-    
-    const confirmationModalEl = document.getElementById('confirmation-modal');
-    if (confirmationModalEl) confirmationModalEl.addEventListener('click', (e) => { if (e.target.id === 'confirmation-modal') closeModal('confirmation-modal'); });
 
-    // Language & Theme
     if (langSelect) langSelect.addEventListener('change', (e) => changeLanguage(e.target.value));
     if (themeToggle) themeToggle.addEventListener('change', toggleTheme);
+    if (openMediaToggle) openMediaToggle.addEventListener('change', (e) => toggleOpenInMedia(e.target));
 
-    // Open in Media Toggle
-    if (openMediaToggle) openMediaToggle.addEventListener('change', (e) => {
-        openInMedia = e.target.checked;
-        localStorage.setItem('openInMedia', openInMedia);
-        updateOpenModeLabel();
-        if (openInMedia) sendToApp("webview_acik");
-        else sendToApp("webview_kapali");
-    });
-
-    // ESC Key
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
             ['categories-modal', 'confirmation-modal', 'privacy-modal', 'terms-modal', 'info-modal', 'settings-modal'].forEach(id => {
@@ -1394,9 +1306,6 @@ document.addEventListener('DOMContentLoaded', function() {
     loadExcelFile();
 });
 
-/* ================================================================
-   GLOBAL FUNCTIONS (for inline onclick)
-================================================================ */
 window.openModal = openModal;
 window.closeModal = closeModal;
 window.toggleTheme = toggleTheme;
