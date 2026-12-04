@@ -27,946 +27,184 @@
     --text-color: #f0f0f0;
     --card-bg: #1e1e1e;
     --header-bg: linear-gradient(135deg, var(--primary), var(--secondary));
-    --footer-bg: #0a0a0a;
     --image-border: #333;
     --input-bg: rgba(255,255,255,0.1);
     --border-color: rgba(255,255,255,0.1);
 }
-
 [data-theme="light"] {
     --bg-color: #f5f6fa;
     --text-color: #1a1a2e;
     --card-bg: #ffffff;
     --dark-gray: #e5e5e5;
     --gray: #666666;
-    --footer-bg: #eaeaea;
     --image-border: #ddd;
     --input-bg: #f0f0f0;
     --border-color: rgba(0,0,0,0.1);
     --shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
 }
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    -webkit-tap-highlight-color: transparent;
-}
-
-body {
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    line-height: 1.6;
-    transition: background-color 0.3s ease, color 0.3s ease;
-    overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
-}
-
-.container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 10px;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; -webkit-tap-highlight-color: transparent; }
+body { background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; transition: background-color 0.3s ease, color 0.3s ease; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 10px; }
 
 /* HEADER */
-header {
-    background: var(--header-bg);
-    color: white;
-    padding: 8px 0;
-    box-shadow: var(--shadow);
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-}
-
-.header-content {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 6px;
-}
-
-.logo-container {
-    display: flex;
-    align-items: center;
-    flex-shrink: 0;
-}
-
-.logo {
-    height: 30px;
-    width: auto;
-    object-fit: contain;
-    border-radius: 4px;
-}
-
-.header-actions {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex: 1;
-    justify-content: flex-end;
-}
-
-.header-icon-btn {
-    background: rgba(255, 255, 255, 0.15);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    color: white;
-    width: 32px;
-    height: 32px;
-    border-radius: 12px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.85rem;
-    transition: var(--transition);
-    flex-shrink: 0;
-}
-
-.header-icon-btn:hover, .header-icon-btn:active {
-    background: rgba(255, 255, 255, 0.3);
-    transform: scale(1.05);
-}
-
-.search-bar {
-    display: flex;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 16px;
-    overflow: hidden;
-    flex: 1;
-    min-width: 80px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.search-bar input {
-    flex: 1;
-    border: none;
-    padding: 6px 12px;
-    outline: none;
-    font-size: 0.75rem;
-    color: white;
-    background: transparent;
-    min-width: 0;
-}
-
-.search-bar input::placeholder {
-    color: rgba(255, 255, 255, 0.6);
-}
-
-.search-bar button {
-    background: var(--primary);
-    border: none;
-    color: white;
-    padding: 0 12px;
-    cursor: pointer;
-    transition: var(--transition);
-    flex-shrink: 0;
-}
-
-.search-bar button:hover {
-    background: var(--primary-dark);
-}
+header { background: var(--header-bg); color: white; padding: 8px 0; box-shadow: var(--shadow); position: sticky; top: 0; z-index: 1000; }
+.header-content { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.logo-container { display: flex; align-items: center; flex-shrink: 0; }
+.logo { height: 30px; width: auto; object-fit: contain; border-radius: 4px; }
+.header-actions { display: flex; align-items: center; gap: 6px; flex: 1; justify-content: flex-end; }
+.header-icon-btn { background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.25); color: white; width: 32px; height: 32px; border-radius: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; transition: var(--transition); flex-shrink: 0; }
+.header-icon-btn:hover, .header-icon-btn:active { background: rgba(255, 255, 255, 0.3); transform: scale(1.05); }
+.search-bar { display: flex; background: rgba(255, 255, 255, 0.1); border-radius: 16px; overflow: hidden; flex: 1; min-width: 80px; border: 1px solid rgba(255, 255, 255, 0.1); }
+.search-bar input { flex: 1; border: none; padding: 6px 12px; outline: none; font-size: 0.75rem; color: white; background: transparent; min-width: 0; }
+.search-bar input::placeholder { color: rgba(255, 255, 255, 0.6); }
+.search-bar button { background: var(--primary); border: none; color: white; padding: 0 12px; cursor: pointer; transition: var(--transition); flex-shrink: 0; }
+.search-bar button:hover { background: var(--primary-dark); }
 
 /* DRAWERS */
-.drawer-overlay {
-    position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(0,0,0,0.6);
-    z-index: 2000;
-    opacity: 0;
-    visibility: hidden;
-    transition: all 0.3s ease;
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-}
-
-.drawer-overlay.show {
-    opacity: 1;
-    visibility: visible;
-}
-
-.drawer {
-    position: fixed;
-    top: 0;
-    right: -100%;
-    width: 85%;
-    max-width: 360px;
-    height: 100vh;
-    background: var(--card-bg);
-    color: var(--text-color);
-    z-index: 2001;
-    transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-    display: flex;
-    flex-direction: column;
-    box-shadow: -5px 0 20px rgba(0,0,0,0.3);
-    overflow: hidden;
-}
-
-[dir="rtl"] .drawer {
-    right: auto;
-    left: -100%;
-}
-[dir="rtl"] .drawer.show {
-    right: auto;
-    left: 0;
-}
-
-.drawer.show {
-    right: 0;
-}
-
-.drawer-header {
-    padding: 16px;
-    background: var(--header-bg);
-    color: white;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-shrink: 0;
-}
-
-.drawer-title {
-    font-size: 1.1rem;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.drawer-close {
-    background: rgba(255,255,255,0.2);
-    border: none;
-    color: white;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.9rem;
-    transition: var(--transition);
-}
-
-.drawer-close:hover {
-    background: rgba(255,255,255,0.35);
-    transform: rotate(90deg);
-}
-
-.drawer-body {
-    flex: 1;
-    overflow-y: auto;
-    padding: 12px;
-}
-
-.drawer-section {
-    background: var(--bg-color);
-    border: 1px solid var(--dark-gray);
-    border-radius: 10px;
-    padding: 12px;
-    margin-bottom: 10px;
-}
-
-.drawer-section-title {
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: var(--primary);
-    margin-bottom: 8px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.drawer-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 12px;
-    background: var(--bg-color);
-    border: 1px solid var(--dark-gray);
-    border-radius: 10px;
-    margin-bottom: 8px;
-    cursor: pointer;
-    transition: var(--transition);
-    color: var(--text-color);
-}
-
-.drawer-item:hover, .drawer-item:active {
-    border-color: var(--primary);
-    transform: translateX(-2px);
-}
-
-.drawer-item-left {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 0.85rem;
-    font-weight: 500;
-}
-
-.drawer-item-left i {
-    color: var(--primary);
-    width: 20px;
-    text-align: center;
-}
-
-.drawer-item-right {
-    color: var(--gray);
-    font-size: 0.75rem;
-}
-
-.email-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--bg-color);
-    border: 1px solid var(--dark-gray);
-    border-radius: 10px;
-    padding: 8px 12px;
-    margin-bottom: 8px;
-}
-
-.email-text {
-    flex: 1;
-    font-size: 0.78rem;
-    color: var(--primary);
-    text-decoration: none;
-    word-break: break-all;
-}
-
-.copy-email-btn {
-    background: var(--primary);
-    color: white;
-    border: none;
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: var(--transition);
-    flex-shrink: 0;
-}
-
+.drawer-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.6); z-index: 2000; opacity: 0; visibility: hidden; transition: all 0.3s ease; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.drawer-overlay.show { opacity: 1; visibility: visible; }
+.drawer { position: fixed; top: 0; right: -100%; width: 85%; max-width: 360px; height: 100vh; background: var(--card-bg); color: var(--text-color); z-index: 2001; transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; box-shadow: -5px 0 20px rgba(0,0,0,0.3); overflow: hidden; }
+[dir="rtl"] .drawer { right: auto; left: -100%; }
+[dir="rtl"] .drawer.show { right: auto; left: 0; }
+.drawer.show { right: 0; }
+.drawer-header { padding: 16px; background: var(--header-bg); color: white; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
+.drawer-title { font-size: 1.1rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.drawer-close { background: rgba(255,255,255,0.2); border: none; color: white; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; transition: var(--transition); }
+.drawer-close:hover { background: rgba(255,255,255,0.35); transform: rotate(90deg); }
+.drawer-body { flex: 1; overflow-y: auto; padding: 12px; }
+.drawer-section { background: var(--bg-color); border: 1px solid var(--dark-gray); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+.drawer-section-title { font-size: 0.85rem; font-weight: 700; color: var(--primary); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+.drawer-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: var(--bg-color); border: 1px solid var(--dark-gray); border-radius: 10px; margin-bottom: 8px; cursor: pointer; transition: var(--transition); color: var(--text-color); }
+.drawer-item:hover, .drawer-item:active { border-color: var(--primary); transform: translateX(-2px); }
+.drawer-item-left { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; font-weight: 500; }
+.drawer-item-left i { color: var(--primary); width: 20px; text-align: center; }
+.drawer-item-right { color: var(--gray); font-size: 0.75rem; }
+.email-row { display: flex; align-items: center; gap: 8px; background: var(--bg-color); border: 1px solid var(--dark-gray); border-radius: 10px; padding: 8px 12px; margin-bottom: 8px; }
+.email-text { flex: 1; font-size: 0.78rem; color: var(--primary); text-decoration: none; word-break: break-all; }
+.copy-email-btn { background: var(--primary); color: white; border: none; width: 32px; height: 32px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition); flex-shrink: 0; }
 .copy-email-btn:hover { background: var(--primary-dark); }
-
-.important-notice {
-    background: linear-gradient(135deg, rgba(255,51,102,0.15), rgba(124,92,255,0.15));
-    border: 1px solid var(--primary);
-    border-radius: 10px;
-    padding: 12px;
-    margin-bottom: 10px;
-}
-
-.important-notice-title {
-    color: var(--primary);
-    font-weight: 700;
-    font-size: 0.85rem;
-    margin-bottom: 6px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.important-notice-text {
-    font-size: 0.75rem;
-    line-height: 1.5;
-    color: var(--text-color);
-}
-
-.settings-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px;
-    background: var(--bg-color);
-    border: 1px solid var(--dark-gray);
-    border-radius: 10px;
-    margin-bottom: 8px;
-}
-
-.settings-item-label {
-    font-size: 0.85rem;
-    font-weight: 500;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.settings-item-label i {
-    color: var(--primary);
-    width: 20px;
-    text-align: center;
-}
-
-.toggle-switch {
-    position: relative;
-    display: inline-block;
-    width: 50px;
-    height: 26px;
-    flex-shrink: 0;
-}
-
+.important-notice { background: linear-gradient(135deg, rgba(255,51,102,0.15), rgba(124,92,255,0.15)); border: 1px solid var(--primary); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+.important-notice-title { color: var(--primary); font-weight: 700; font-size: 0.85rem; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+.important-notice-text { font-size: 0.75rem; line-height: 1.5; color: var(--text-color); }
+.settings-item { display: flex; justify-content: space-between; align-items: center; padding: 12px; background: var(--bg-color); border: 1px solid var(--dark-gray); border-radius: 10px; margin-bottom: 8px; }
+.settings-item-label { font-size: 0.85rem; font-weight: 500; display: flex; align-items: center; gap: 10px; }
+.settings-item-label i { color: var(--primary); width: 20px; text-align: center; }
+.toggle-switch { position: relative; display: inline-block; width: 50px; height: 26px; flex-shrink: 0; }
 .toggle-switch input { opacity: 0; width: 0; height: 0; }
-
-.toggle-slider {
-    position: absolute;
-    cursor: pointer;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background-color: var(--dark-gray);
-    transition: 0.3s;
-    border-radius: 26px;
-}
-
-.toggle-slider:before {
-    position: absolute;
-    content: "";
-    height: 20px;
-    width: 20px;
-    left: 3px;
-    bottom: 3px;
-    background-color: white;
-    transition: 0.3s;
-    border-radius: 50%;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-}
-
-.toggle-switch input:checked + .toggle-slider {
-    background: linear-gradient(135deg, var(--primary), var(--secondary));
-}
-
-.toggle-switch input:checked + .toggle-slider:before {
-    transform: translateX(24px);
-}
-
-.language-select {
-    background: var(--bg-color);
-    color: var(--text-color);
-    border: 1px solid var(--dark-gray);
-    padding: 6px 10px;
-    border-radius: 8px;
-    font-size: 0.8rem;
-    cursor: pointer;
-    outline: none;
-}
-
-.language-select option {
-    background: var(--card-bg);
-    color: var(--text-color);
-}
+.toggle-slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--dark-gray); transition: 0.3s; border-radius: 26px; }
+.toggle-slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 3px; bottom: 3px; background-color: white; transition: 0.3s; border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+.toggle-switch input:checked + .toggle-slider { background: linear-gradient(135deg, var(--primary), var(--secondary)); }
+.toggle-switch input:checked + .toggle-slider:before { transform: translateX(24px); }
+.language-select { background: var(--bg-color); color: var(--text-color); border: 1px solid var(--dark-gray); padding: 6px 10px; border-radius: 8px; font-size: 0.8rem; cursor: pointer; outline: none; }
+.language-select option { background: var(--card-bg); color: var(--text-color); }
 
 /* HERO & STATUS */
-.hero {
-    background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)),
-        url('https://images.unsplash.com/photo-1607082350899-7e185aa886ae?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
-    background-size: cover;
-    background-position: center;
-    color: white;
-    text-align: center;
-    padding: 25px 12px;
-    margin-bottom: 12px;
-}
-
+.hero { background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)), url('https://images.unsplash.com/photo-1607082350899-7e185aa886ae?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'); background-size: cover; background-position: center; color: white; text-align: center; padding: 25px 12px; margin-bottom: 12px; }
 .hero h1 { font-size: 1.1rem; margin-bottom: 5px; }
 .hero p { font-size: 0.75rem; color: rgba(255, 255, 255, 0.8); }
-
-.status-info {
-    background: var(--card-bg);
-    padding: 12px;
-    border-radius: 10px;
-    box-shadow: var(--shadow);
-    margin-bottom: 10px;
-    text-align: center;
-    font-size: 0.8rem;
-    border: 1px solid var(--dark-gray);
-}
+.status-info { background: var(--card-bg); padding: 12px; border-radius: 10px; box-shadow: var(--shadow); margin-bottom: 10px; text-align: center; font-size: 0.8rem; border: 1px solid var(--dark-gray); }
 
 /* CATEGORIES & PRODUCTS */
-.categories {
-    display: flex;
-    gap: 6px;
-    margin-bottom: 10px;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    padding-bottom: 5px;
-    -webkit-overflow-scrolling: touch;
-}
-
+.categories { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 5px; -webkit-overflow-scrolling: touch; }
 .categories::-webkit-scrollbar { height: 3px; }
 .categories::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 3px; }
-
-.category-btn {
-    background: var(--card-bg);
-    border: 1px solid var(--dark-gray);
-    padding: 6px 12px;
-    border-radius: 16px;
-    cursor: pointer;
-    font-size: 0.75rem;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    transition: var(--transition);
-    color: var(--text-color);
-    white-space: nowrap;
-    flex-shrink: 0;
-}
-
-.category-btn.active {
-    background: linear-gradient(135deg, var(--primary), var(--secondary));
-    color: white;
-    border-color: transparent;
-}
-
-.sort-select {
-    padding: 6px 10px;
-    border-radius: 16px;
-    border: 1px solid var(--dark-gray);
-    background: var(--card-bg);
-    color: var(--text-color);
-    font-size: 0.75rem;
-    cursor: pointer;
-    flex-shrink: 0;
-}
-
-.favorites-management {
-    background: var(--card-bg);
-    padding: 10px;
-    border-radius: 10px;
-    box-shadow: var(--shadow);
-    margin-bottom: 10px;
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    border: 1px solid var(--dark-gray);
-}
-
+.category-btn { background: var(--card-bg); border: 1px solid var(--dark-gray); padding: 6px 12px; border-radius: 16px; cursor: pointer; font-size: 0.75rem; display: flex; align-items: center; gap: 5px; transition: var(--transition); color: var(--text-color); white-space: nowrap; flex-shrink: 0; }
+.category-btn.active { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; border-color: transparent; }
+.sort-select { padding: 6px 10px; border-radius: 16px; border: 1px solid var(--dark-gray); background: var(--card-bg); color: var(--text-color); font-size: 0.75rem; cursor: pointer; flex-shrink: 0; }
+.favorites-management { background: var(--card-bg); padding: 10px; border-radius: 10px; box-shadow: var(--shadow); margin-bottom: 10px; display: none; flex-direction: column; align-items: center; gap: 8px; border: 1px solid var(--dark-gray); }
 .favorites-management.show { display: flex; }
-
-.clear-favorites-btn {
-    background: var(--danger);
-    color: white;
-    border: none;
-    padding: 8px 16px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: 600;
-    font-size: 0.8rem;
-    width: 100%;
-    max-width: 300px;
-}
-
-#favorites-count {
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--text-color);
-}
-
-.products-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-    padding: 0;
-    max-width: 100%;
-    margin: 0 auto;
-}
-
-.product-card {
-    background: var(--card-bg);
-    border-radius: 10px;
-    padding: 8px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    box-shadow: var(--shadow);
-    transition: transform .2s, border-color .2s;
-    border: 1px solid var(--dark-gray);
-    overflow: hidden;
-}
-
-.product-card:hover, .product-card:active {
-    border-color: var(--primary);
-}
-
-.product-image-container {
-    position: relative;
-    cursor: pointer;
-    margin-bottom: 6px;
-    width: 100%;
-    height: 130px;
-    overflow: hidden;
-    border-radius: 8px;
-    background: var(--dark-gray);
-}
-
-.product-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 8px;
-    display: block;
-    transition: opacity 0.3s ease;
-}
-
+.clear-favorites-btn { background: var(--danger); color: white; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.8rem; width: 100%; max-width: 300px; }
+#favorites-count { font-size: 0.85rem; font-weight: 600; color: var(--text-color); }
+.products-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 0; max-width: 100%; margin: 0 auto; }
+.product-card { background: var(--card-bg); border-radius: 10px; padding: 8px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--shadow); transition: transform .2s, border-color .2s; border: 1px solid var(--dark-gray); overflow: hidden; }
+.product-card:hover, .product-card:active { border-color: var(--primary); }
+.product-image-container { position: relative; cursor: pointer; margin-bottom: 6px; width: 100%; height: 130px; overflow: hidden; border-radius: 8px; background: var(--dark-gray); }
+.product-image { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; display: block; transition: opacity 0.3s ease; }
 .product-image.hidden { opacity: 0; }
-
-.image-loader {
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    gap: 6px;
-    background: var(--dark-gray);
-    z-index: 1;
-    transition: opacity 0.3s ease;
-}
-
+.image-loader { position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 6px; background: var(--dark-gray); z-index: 1; transition: opacity 0.3s ease; }
 .image-loader.hidden { opacity: 0; pointer-events: none; }
-
-.image-spinner {
-    width: 32px;
-    height: 32px;
-    border: 3px solid rgba(255,255,255,0.15);
-    border-top-color: var(--primary);
-    border-radius: 50%;
-    animation: spin 1s linear infinite;
-}
-
-.image-loader-text {
-    font-size: 0.65rem;
-    color: var(--gray);
-}
-
-@keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-}
-
-.product-badge {
-    position: absolute;
-    top: 6px; right: 6px;
-    background: var(--primary);
-    color: white;
-    padding: 3px 6px;
-    border-radius: 6px;
-    font-size: 0.6rem;
-    font-weight: 700;
-    z-index: 2;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-}
-
-.category-badge {
-    position: absolute;
-    top: 6px; left: 6px;
-    background: var(--secondary);
-    color: white;
-    padding: 3px 6px;
-    border-radius: 6px;
-    font-size: 0.55rem;
-    font-weight: 700;
-    z-index: 2;
-    max-width: 80px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-}
-
-.remove-favorite-btn {
-    position: absolute;
-    top: 30px; right: 6px;
-    background: rgba(30, 30, 30, 0.95);
-    border: 1px solid var(--dark-gray);
-    border-radius: 50%;
-    width: 22px; height: 22px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: var(--transition);
-    z-index: 3;
-    font-size: 0.6rem;
-    color: var(--text-color);
-}
-
-.remove-favorite-btn:hover, .remove-favorite-btn:active {
-    background: var(--primary);
-    color: white;
-}
-
+.image-spinner { width: 32px; height: 32px; border: 3px solid rgba(255,255,255,0.15); border-top-color: var(--primary); border-radius: 50%; animation: spin 1s linear infinite; }
+.image-loader-text { font-size: 0.65rem; color: var(--gray); }
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+.product-badge { position: absolute; top: 6px; right: 6px; background: var(--primary); color: white; padding: 3px 6px; border-radius: 6px; font-size: 0.6rem; font-weight: 700; z-index: 2; box-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+.category-badge { position: absolute; top: 6px; left: 6px; background: var(--secondary); color: white; padding: 3px 6px; border-radius: 6px; font-size: 0.55rem; font-weight: 700; z-index: 2; max-width: 80px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; box-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+.remove-favorite-btn { position: absolute; top: 30px; right: 6px; background: rgba(30, 30, 30, 0.95); border: 1px solid var(--dark-gray); border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: var(--transition); z-index: 3; font-size: 0.6rem; color: var(--text-color); }
+.remove-favorite-btn:hover, .remove-favorite-btn:active { background: var(--primary); color: white; }
 .product-info { flex-grow: 1; display: flex; flex-direction: column; }
-
-.product-title {
-    font-weight: 600;
-    margin: 4px 0;
-    font-size: 0.72rem;
-    line-height: 1.25;
-    cursor: pointer;
-    overflow: hidden;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    color: var(--text-color);
-    min-height: 32px;
-}
-
+.product-title { font-weight: 600; margin: 4px 0; font-size: 0.72rem; line-height: 1.25; cursor: pointer; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; color: var(--text-color); min-height: 32px; }
 .product-title.expanded { -webkit-line-clamp: unset; }
-
-.product-price {
-    display: flex;
-    align-items: center;
-    margin-bottom: 5px;
-    gap: 4px;
-    flex-wrap: wrap;
-}
-
+.product-price { display: flex; align-items: center; margin-bottom: 5px; gap: 4px; flex-wrap: wrap; }
 .current-price { font-weight: bold; font-size: 0.85rem; color: var(--primary); }
 .original-price { font-size: 0.65rem; color: var(--gray); text-decoration: line-through; }
 .discount { background: var(--success); color: white; padding: 2px 5px; border-radius: 4px; font-size: 0.55rem; font-weight: 700; }
-
-.product-code {
-    background: linear-gradient(90deg, var(--primary), var(--secondary));
-    color: white;
-    padding: 5px 8px;
-    border-radius: 6px;
-    margin-bottom: 6px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 0.7rem;
-    font-weight: 600;
-}
-
+.product-code { background: linear-gradient(90deg, var(--primary), var(--secondary)); color: white; padding: 5px 8px; border-radius: 6px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; font-size: 0.7rem; font-weight: 600; }
 .code-label { font-size: 0.6rem; white-space: nowrap; }
-
-.code-value {
-    cursor: pointer;
-    padding: 2px 6px;
-    border-radius: 4px;
-    background: rgba(255,255,255,0.2);
-    font-weight: 700;
-    transition: var(--transition);
-}
-
+.code-value { cursor: pointer; padding: 2px 6px; border-radius: 4px; background: rgba(255,255,255,0.2); font-weight: 700; transition: var(--transition); }
 .code-value:hover, .code-value:active { background: rgba(255,255,255,0.35); }
-
 .product-actions { display: flex; gap: 4px; margin-top: 6px; }
-
-.buy-btn {
-    flex: 2;
-    background: var(--primary);
-    color: white;
-    border: none;
-    padding: 7px 6px;
-    border-radius: 6px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    font-size: 0.7rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition: var(--transition);
-    white-space: nowrap;
-}
-
+.buy-btn { flex: 2; background: var(--primary); color: white; border: none; padding: 7px 6px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 0.7rem; font-weight: 600; text-decoration: none; transition: var(--transition); white-space: nowrap; }
 .buy-btn:hover { background: var(--primary-dark); }
-
-.wishlist-btn, .share-btn {
-    flex: 1;
-    background: var(--card-bg);
-    border: 1px solid var(--dark-gray);
-    border-radius: 6px;
-    padding: 7px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: var(--transition);
-    color: var(--text-color);
-}
-
+.wishlist-btn, .share-btn { flex: 1; background: var(--card-bg); border: 1px solid var(--dark-gray); border-radius: 6px; padding: 7px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition); color: var(--text-color); }
 .wishlist-btn.active { background: #ff4757; color: white; border-color: #ff4757; }
-.wishlist-btn:hover, .wishlist-btn:active, .share-btn:hover, .share-btn:active {
-    background: var(--secondary); color: white; border-color: var(--secondary);
-}
-
+.wishlist-btn:hover, .wishlist-btn:active, .share-btn:hover, .share-btn:active { background: var(--secondary); color: white; border-color: var(--secondary); }
 .loading { text-align: center; padding: 12px; display: none; grid-column: 1 / -1; }
-.loading-spinner {
-    border: 3px solid var(--dark-gray);
-    border-top: 3px solid var(--primary);
-    border-radius: 50%;
-    width: 24px; height: 24px;
-    animation: spin 1s linear infinite;
-    margin: 0 auto 8px;
-}
+.loading-spinner { border: 3px solid var(--dark-gray); border-top: 3px solid var(--primary); border-radius: 50%; width: 24px; height: 24px; animation: spin 1s linear infinite; margin: 0 auto 8px; }
 .loading p { font-size: 0.8rem; color: var(--text-color); }
-
-.end-of-results, .no-favorites {
-    text-align: center; padding: 25px 12px; color: var(--gray);
-    display: none; grid-column: 1 / -1;
-}
+.end-of-results, .no-favorites { text-align: center; padding: 25px 12px; color: var(--gray); display: none; grid-column: 1 / -1; }
 .end-of-results i, .no-favorites i { font-size: 2rem; margin-bottom: 8px; color: var(--gray); }
 .end-of-results h3, .no-favorites h3 { font-size: 0.95rem; margin-bottom: 6px; color: var(--text-color); }
 .end-of-results p, .no-favorites p { font-size: 0.8rem; color: var(--gray); }
-
 .home-page-btn-container { text-align: center; margin: 20px 0; display: none; }
-.home-page-btn {
-    background: linear-gradient(135deg, var(--primary), var(--secondary));
-    color: white; border: none; padding: 10px 20px; border-radius: 10px;
-    cursor: pointer; font-weight: 600; transition: var(--transition);
-    font-size: 0.9rem; display: inline-flex; align-items: center; gap: 8px;
-    text-decoration: none; box-shadow: var(--shadow);
-}
+.home-page-btn { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; border: none; padding: 10px 20px; border-radius: 10px; cursor: pointer; font-weight: 600; transition: var(--transition); font-size: 0.9rem; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; box-shadow: var(--shadow); }
 .home-page-btn:hover { transform: translateY(-2px); }
 
 /* TOAST & MODALS */
-.toast {
-    position: fixed; bottom: 15px; left: 50%;
-    transform: translateX(-50%) translateY(100px);
-    background: var(--success); color: white;
-    padding: 10px 16px; border-radius: 10px;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
-    z-index: 3000; opacity: 0; transition: all 0.4s ease;
-    display: flex; align-items: center; gap: 6px;
-    font-weight: 600; font-size: 0.8rem; max-width: 90%;
-}
+.toast { position: fixed; bottom: 15px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--success); color: white; padding: 10px 16px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.3); z-index: 3000; opacity: 0; transition: all 0.4s ease; display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 0.8rem; max-width: 90%; }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-.copy-msg {
-    position: fixed; bottom: 12px; right: 12px;
-    background: linear-gradient(90deg, var(--primary), var(--secondary));
-    color: white; padding: 8px 12px; border-radius: 8px;
-    font-weight: bold; display: none;
-    box-shadow: 0 0 12px rgba(124,92,255,0.4);
-    z-index: 3001; font-size: 0.8rem;
-}
-
-.modal-overlay {
-    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(0,0,0,0.7);
-    display: flex; align-items: center; justify-content: center;
-    z-index: 2500; padding: 12px;
-    opacity: 0; visibility: hidden; transition: all 0.3s ease;
-    backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
-}
-
+.modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; z-index: 2500; padding: 12px; opacity: 0; visibility: hidden; transition: all 0.3s ease; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
 .modal-overlay.show { opacity: 1; visibility: visible; }
-
-.modal-content {
-    background: var(--card-bg);
-    border-radius: 12px;
-    box-shadow: var(--shadow);
-    width: 100%;
-    max-width: 500px;
-    max-height: 85vh;
-    overflow: hidden;
-    transform: translateY(20px);
-    transition: transform 0.3s ease;
-    border: 1px solid var(--dark-gray);
-    display: flex;
-    flex-direction: column;
-}
-
+.modal-content { background: var(--card-bg); border-radius: 12px; box-shadow: var(--shadow); width: 100%; max-width: 500px; max-height: 85vh; overflow: hidden; transform: translateY(20px); transition: transform 0.3s ease; border: 1px solid var(--dark-gray); display: flex; flex-direction: column; }
 .modal-overlay.show .modal-content { transform: translateY(0); }
-
-.modal-header {
-    padding: 12px 14px;
-    border-bottom: 1px solid var(--dark-gray);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: var(--header-bg);
-    color: white;
-    flex-shrink: 0;
-}
-
+.modal-header { padding: 12px 14px; border-bottom: 1px solid var(--dark-gray); display: flex; justify-content: space-between; align-items: center; background: var(--header-bg); color: white; flex-shrink: 0; }
 .modal-title { font-size: 1rem; font-weight: 700; margin: 0; display: flex; align-items: center; gap: 6px; }
-
-.modal-close {
-    background: rgba(255,255,255,0.2); border: none; color: white;
-    width: 26px; height: 26px; display: flex; align-items: center;
-    justify-content: center; border-radius: 50%; cursor: pointer; transition: var(--transition);
-}
+.modal-close { background: rgba(255,255,255,0.2); border: none; color: white; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; border-radius: 50%; cursor: pointer; transition: var(--transition); }
 .modal-close:hover { background: rgba(255,255,255,0.35); }
-
 .modal-body { padding: 0; overflow-y: auto; flex: 1; }
 .modal-body.padded { padding: 14px; }
-
 .categories-modal-list { list-style: none; margin: 0; padding: 0; }
-
-.category-modal-item {
-    padding: 10px 14px; border-bottom: 1px solid var(--dark-gray);
-    cursor: pointer; transition: var(--transition);
-    display: flex; justify-content: space-between; align-items: center; color: var(--text-color);
-}
+.category-modal-item { padding: 10px 14px; border-bottom: 1px solid var(--dark-gray); cursor: pointer; transition: var(--transition); display: flex; justify-content: space-between; align-items: center; color: var(--text-color); }
 .category-modal-item:last-child { border-bottom: none; }
 .category-modal-item:hover, .category-modal-item:active { background: var(--primary); color: white; }
 .category-modal-item.active { background: var(--secondary); color: white; }
-
 .category-name { font-weight: 500; display: flex; align-items: center; gap: 8px; font-size: 0.85rem; }
-.category-count {
-    background: var(--dark-gray); color: white; padding: 2px 8px;
-    border-radius: 10px; font-size: 0.7rem; font-weight: 600; min-width: 30px; text-align: center;
-}
+.category-count { background: var(--dark-gray); color: white; padding: 2px 8px; border-radius: 10px; font-size: 0.7rem; font-weight: 600; min-width: 30px; text-align: center; }
 .category-modal-item:hover .category-count, .category-modal-item.active .category-count { background: rgba(255,255,255,0.3); }
-
-.text-modal-content { padding: 14px; font-size: 0.8rem; line-height: 1.6; color: var(--text-color); white-space: pre-wrap; }
+.text-modal-content { padding: 14px; font-size: 0.8rem; line-height: 1.6; color: var(--text-color); }
 .text-modal-content h3 { color: var(--primary); margin: 14px 0 8px; font-size: 0.95rem; }
 .text-modal-content h3:first-child { margin-top: 0; }
 .text-modal-content p { margin-bottom: 10px; color: var(--text-color); }
 .text-modal-content ul { margin: 6px 0 10px 20px; }
 .text-modal-content li { margin-bottom: 4px; }
-
 .confirmation-content { max-width: 320px; }
 .confirmation-body { padding: 16px; text-align: center; }
 .confirmation-message { font-size: 0.85rem; margin-bottom: 16px; line-height: 1.4; color: var(--text-color); }
 .confirmation-actions { display: flex; gap: 8px; }
-.confirm-btn, .cancel-btn {
-    flex: 1; padding: 10px; border-radius: 8px; border: none;
-    cursor: pointer; font-weight: 600; font-size: 0.85rem; transition: var(--transition);
-}
+.confirm-btn, .cancel-btn { flex: 1; padding: 10px; border-radius: 8px; border: none; cursor: pointer; font-weight: 600; font-size: 0.85rem; transition: var(--transition); }
 .confirm-btn { background: var(--primary); color: white; }
 .confirm-btn:hover { background: var(--primary-dark); }
 .cancel-btn { background: var(--dark-gray); color: var(--text-color); }
 .cancel-btn:hover { opacity: 0.8; }
 
-/* RESPONSIVE */
-@media (min-width: 480px) {
-    .container { padding: 0 12px; }
-    .products-grid { gap: 10px; }
-    .product-image-container { height: 150px; }
-    .product-title { font-size: 0.8rem; }
-    .current-price { font-size: 0.95rem; }
-    .logo { height: 34px; }
-}
-@media (min-width: 768px) {
-    .container { padding: 0 15px; }
-    .products-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .product-image-container { height: 160px; }
-    .logo { height: 36px; }
-}
-@media (min-width: 1024px) {
-    .products-grid { grid-template-columns: repeat(4, 1fr); gap: 15px; }
-    .product-image-container { height: 170px; }
-    .logo { height: 40px; }
-}
-@media (min-width: 1200px) {
-    .products-grid { grid-template-columns: repeat(5, 1fr); gap: 18px; }
-    .product-image-container { height: 180px; }
-}
+@media (min-width: 480px) { .container { padding: 0 12px; } .products-grid { gap: 10px; } .product-image-container { height: 150px; } .product-title { font-size: 0.8rem; } .current-price { font-size: 0.95rem; } .logo { height: 34px; } }
+@media (min-width: 768px) { .container { padding: 0 15px; } .products-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; } .product-image-container { height: 160px; } .logo { height: 36px; } }
+@media (min-width: 1024px) { .products-grid { grid-template-columns: repeat(4, 1fr); gap: 15px; } .product-image-container { height: 170px; } .logo { height: 40px; } }
+@media (min-width: 1200px) { .products-grid { grid-template-columns: repeat(5, 1fr); gap: 18px; } .product-image-container { height: 180px; } }
 @media (hover: none) { .product-card:hover { transform: none; } }
 </style>
 </head>
 <body>
 
 <div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toast-message"></span></div>
-<div id="copyMsg" class="copy-msg">Copied ✅</div>
 
 <!-- HEADER -->
 <header>
@@ -980,9 +218,7 @@ header {
                     <input type="text" id="search-input" placeholder="Search products..." data-translate="searchPlaceholder">
                     <button id="search-btn"><i class="fas fa-search"></i></button>
                 </div>
-                <!-- Info Button -->
                 <button class="header-icon-btn" id="info-btn" title="Info"><i class="fas fa-info"></i></button>
-                <!-- Settings Button -->
                 <button class="header-icon-btn" id="settings-btn" title="Settings"><i class="fas fa-cog"></i></button>
             </div>
         </div>
@@ -999,23 +235,16 @@ header {
     <div class="drawer-body">
         <div class="drawer-section">
             <div class="drawer-section-title"><i class="fas fa-bullseye"></i><span data-translate="appPurpose">App Purpose</span></div>
-            <p style="font-size: 0.78rem; line-height: 1.5;" data-translate="appPurposeText">
-                Budget Buddy Shop helps you discover the best products with daily discount codes and deals. Save money on every purchase!
-            </p>
+            <p style="font-size: 0.78rem; line-height: 1.5;" data-translate="appPurposeText">Budget Buddy Shop helps you discover the best products with daily discount codes and deals. Save money on every purchase!</p>
         </div>
-
         <div class="important-notice">
             <div class="important-notice-title"><i class="fas fa-exclamation-triangle"></i><span data-translate="importantNotice">Important</span></div>
-            <p class="important-notice-text" data-translate="importantNoticeText">
-                Always keep the app updated. Deals and links are updated regularly. Make sure you're using the latest version.
-            </p>
+            <p class="important-notice-text" data-translate="importantNoticeText">Always keep the app updated. Deals and links are updated regularly. Make sure you're using the latest version.</p>
         </div>
-
         <div class="drawer-item" id="rate-app-btn">
             <div class="drawer-item-left"><i class="fas fa-star"></i><span data-translate="rateApp">Rate App</span></div>
             <div class="drawer-item-right"><i class="fas fa-chevron-right"></i></div>
         </div>
-
         <div style="margin-bottom: 8px;">
             <div style="font-size: 0.75rem; color: var(--gray); margin-bottom: 4px; padding: 0 4px;" data-translate="contact">Contact</div>
             <div class="email-row">
@@ -1023,17 +252,14 @@ header {
                 <button class="copy-email-btn" id="copy-email-btn" title="Copy email"><i class="fas fa-copy"></i></button>
             </div>
         </div>
-
         <div class="drawer-item" id="privacy-btn">
             <div class="drawer-item-left"><i class="fas fa-shield-alt"></i><span data-translate="privacyPolicy">Privacy Policy</span></div>
             <div class="drawer-item-right"><i class="fas fa-chevron-right"></i></div>
         </div>
-
         <div class="drawer-item" id="terms-btn">
             <div class="drawer-item-left"><i class="fas fa-file-contract"></i><span data-translate="termsAndConditions">Terms & Conditions</span></div>
             <div class="drawer-item-right"><i class="fas fa-chevron-right"></i></div>
         </div>
-
         <div style="text-align: center; padding: 14px 8px; font-size: 0.7rem; color: var(--gray);">
             <div>Budget Buddy Shop</div>
             <div>v1.0.0 · © 2026 DaaStudio</div>
@@ -1063,7 +289,6 @@ header {
                 <option value="ja">🇯🇵 日本語</option>
             </select>
         </div>
-
         <div class="settings-item">
             <div class="settings-item-label">
                 <i class="fas fa-moon" id="theme-icon"></i>
@@ -1074,7 +299,6 @@ header {
                 <span class="toggle-slider"></span>
             </label>
         </div>
-
         <div class="settings-item">
             <div class="settings-item-label">
                 <i class="fas fa-play-circle"></i>
@@ -1104,13 +328,11 @@ header {
         <h3><i class="fas fa-sync-alt fa-spin"></i> <span data-translate="loadingProducts">Loading Products</span>...</h3>
         <p data-translate="loadingDescription">Product information is being retrieved. Please wait.</p>
     </div>
-
     <div class="home-page-btn-container" id="home-page-btn-container">
         <a href="https://s.click.aliexpress.com/e/_c40uRQID" target="_blank" class="home-page-btn">
             <i class="fas fa-home"></i> <span data-translate="homePage">Home Page (Smart Links)</span>
         </a>
     </div>
-
     <div id="main-content" style="display: none;">
         <div class="categories" id="categories">
             <button class="category-btn active" data-category="all" id="all-categories-btn">
@@ -1127,25 +349,20 @@ header {
                 <option value="rating" data-translate="sortRating">Rating</option>
             </select>
         </div>
-
         <div class="favorites-management" id="favorites-management">
             <div id="favorites-count" data-translate="favoritesCount">Total 0 favorite products</div>
             <button class="clear-favorites-btn" id="clear-all-favorites" data-translate="clearAllFavorites">Clear All Favorites</button>
         </div>
-
         <div id="products" class="products-grid"></div>
-
         <div class="loading" id="loading-indicator">
             <div class="loading-spinner"></div>
             <p data-translate="loadingMore">Loading more products...</p>
         </div>
-
         <div class="end-of-results" id="end-of-results">
             <i class="fas fa-flag-checkered"></i>
             <h3 data-translate="endOfResultsTitle">You've viewed all products!</h3>
             <p data-translate="endOfResultsDescription">You've viewed all listed products. Try a different category or filter for more results.</p>
         </div>
-
         <div class="no-favorites" id="no-favorites">
             <i class="far fa-heart"></i>
             <h3 data-translate="noFavoritesTitle">You don't have any favorite products yet</h3>
@@ -1212,7 +429,7 @@ header {
 
 <script>
 /* ================================================================
-   TRANSLATIONS (All languages active, Legal texts included)
+   TRANSLATIONS
 ================================================================ */
 const translations = {
     tr: {
@@ -1268,8 +485,8 @@ const translations = {
         openInMediaDesc: "Bağlantıları harici medya/tarayıcı uygulamalarında aç",
         otherCategory: "Diğer",
         imageLoading: "Yükleniyor...",
-        privacyContent: `Gizlilik Politikası\n\nGeliştirici, Budget Buddy Shop uygulamasını ücretsiz bir uygulama olarak geliştirdi. Bu HİZMET, Geliştirici tarafından ücretsiz olarak sağlanmaktadır ve olduğu gibi kullanılmak üzere tasarlanmıştır. Bu sayfa, Hizmetimizi kullanmaya karar veren herhangi bir kişinin Kişisel Bilgilerin toplanması, kullanılması ve ifşa edilmesi ile ilgili politikalarımız hakkında ziyaretçileri bilgilendirmek için kullanılır.\n\nHizmetimizi kullanmayı seçerseniz, bu politikayla ilgili olarak bilgilerin toplanmasını ve kullanılmasını kabul etmiş olursunuz. Topladığımız Kişisel Bilgiler, Hizmeti sağlamak ve geliştirmek için kullanılır. Bilgilerinizi, bu Gizlilik Politikasında açıklandığı durumlar haricinde kimseyle kullanmayacağız veya paylaşmayacağız.\n\nBilgi Toplama ve Kullanım\nHizmetimizi kullanırken daha iyi bir deneyim için, bize belirli kişisel olarak tanımlanabilir bilgiler sağlamanızı isteyebiliriz. İstediğimiz bilgiler cihazınızda tutulur ve bizim tarafımızdan hiçbir şekilde toplanmaz. Uygulama, sizi tanımlamak için kullanılabilecek bilgileri toplayabilecek üçüncü taraf hizmetlerini kullanır.\n\nGünlük Verileri (Log Data)\nHizmetimizi her kullandığınızda, uygulamada bir hata olması durumunda, telefonunuzda Günlük Verileri (Log Data) adlı verileri ve bilgileri (üçüncü taraf ürünleri aracılığıyla) topladığımızı size bildirmek isteriz. Bu Günlük Verileri, cihazınızın İnternet Protokolü ("IP") adresi, cihaz adı, işletim sistemi sürümü, Hizmetimizi kullanırken uygulamanın yapılandırması, Hizmeti kullanımınızın zamanı ve tarihi ve diğer istatistikler gibi bilgileri içerebilir.\n\nÇerezler (Cookies)\nÇerezler, genellikle anonim benzersiz tanımlayıcılar olarak kullanılan küçük miktarlarda veri içeren dosyalardır. Ziyaret ettiğiniz web sitelerinden tarayıcınıza gönderilir ve cihazınızın dahili hafızasında saklanır. Bu Hizmet bu "çerezleri" açıkça kullanmaz. Ancak, uygulama, hizmetlerini toplamak ve iyileştirmek için "çerezleri" kullanan üçüncü taraf kodlarını ve kütüphanelerini kullanabilir. Bu çerezleri kabul etmeyi veya reddetmeyi ve cihazınıza bir çerez gönderildiğinde haberdar olmayı seçme seçeneğiniz vardır.\n\nHizmet Sağlayıcılar\nHizmetimizi kolaylaştırmak, Hizmeti bizim adımıza sağlamak, Hizmetle ilgili hizmetleri gerçekleştirmek veya Hizmetimizin nasıl kullanıldığını analiz etmemize yardımcı olmak için üçüncü taraf şirketleri ve bireyleri istihdam edebiliriz.\n\nGüvenlik\nKişisel Bilgilerinizi bize sağlama konusundaki güveninize değer veriyoruz, bu nedenle onu korumak için ticari olarak kabul edilebilir yöntemler kullanmaya çalışıyoruz. Ancak internet üzerinden iletim veya elektronik depolama yönteminin %100 güvenli ve güvenilir olmadığını ve mutlak güvenliğini garanti edemeyeceğimizi unutmayın.\n\nDiğer Sitelere Bağlantılar\nBu Hizmet, diğer sitelere bağlantılar içerebilir. Üçüncü taraf bir bağlantıya tıklarsanız, o siteye yönlendirileceksiniz. Bu harici sitelerin bizim tarafımızdan işletilmediğini unutmayın. Bu nedenle, bu web sitelerinin Gizlilik Politikasını incelemenizi şiddetle tavsiye ederiz.\n\nÇocukların Gizliliği\nBu Hizmetler, 13 yaşın altındaki hiç kimseye hitap etmez. 13 yaşın altındaki çocuklardan bilerek kişisel olarak tanımlanabilir bilgi toplamayız. 13 yaşın altındaki bir çocuğun bize kişisel bilgi sağladığını keşfetmemiz durumunda, bunu derhal sunucularımızdan sileriz.\n\nBu Gizlilik Politikasında Değişiklikler\nGizlilik Politikamızı zaman zaman güncelleyebiliriz. Bu nedenle, bu sayfayı herhangi bir değişiklik için periyodik olarak incelemeniz tavsiye edilir. Yeni Gizlilik Politikasını bu sayfada yayınlayarak herhangi bir değişikliği size bildireceğiz. Bu politika 2025-12-20 tarihinden itibaren geçerlidir.\n\nBize Ulaşın\nGizlilik Politikamız hakkında herhangi bir sorunuz veya öneriniz varsa, lütfen daastudio42@gmail.com adresinden bizimle iletişime geçmekten çekinmeyin.`,
-        termsContent: `Şartlar ve Koşullar\n\nUygulamayı indirerek veya kullanarak, bu şartlar otomatik olarak size uygulanacaktır – bu nedenle uygulamayı kullanmadan önce dikkatlice okuduğunuzdan emin olmalısınız. Budget Buddy Shop uygulaması geliştiricisi ve yapımcıları herhangi bir sorumluluk ve zarardan sorumlu değildir. Tüm sorumluluk kullanıcıya aittir.\n\nUygulamayı, uygulamanın herhangi bir bölümünü veya ticari markalarımızı hiçbir şekilde kopyalamanıza veya değiştirmenize izin verilmez. Uygulamanın kaynak kodunu çıkarmaya çalışmanıza izin verilmez ve ayrıca uygulamayı diğer dillere çevirmeye veya türev sürümler oluşturmaya çalışmamalısınız. Uygulamanın kendisi ve buna ilişkin tüm ticari markalar, telif hakları, veri tabanı hakları ve diğer fikri mülkiyet hakları Geliştiriciye aittir.\n\nBudget Buddy Shop uygulaması, Hizmetimizi sağlamak amacıyla bize sağladığınız kişisel verileri saklar ve işler. Telefonunuzu ve uygulamaya erişiminizi güvende tutmak sizin sorumluluğunuzdadır. Bu nedenle, cihazınızın resmi işletim sistemi tarafından getirilen yazılım kısıtlamalarını ve sınırlamalarını kaldırma işlemi olan telefonunuzu jailbreak veya root yapmamanızı öneririz. Bu, telefonunuzu kötü amaçlı yazılımlara/virüslere/kötü amaçlı programlara karşı savunmasız hale getirebilir, telefonunuzun güvenlik özelliklerini tehlikeye atabilir ve uygulamanın düzgün veya hiç çalışmamasına neden olabilir.\n\nUygulama, kendi Şartlar ve Koşullarını beyan eden üçüncü taraf hizmetlerini kullanır.\n\nGeliştiricinin sorumluluk almayacağı belirli şeyler olduğunu bilmelisiniz. Uygulamanın belirli işlevleri, uygulamanın aktif bir internet bağlantısına sahip olmasını gerektirecektir. Bağlantı Wi-Fi olabilir veya mobil ağ sağlayıcınız tarafından sağlanabilir, ancak Wi-Fi erişiminiz yoksa ve veri kotanız kalmadıysa, uygulamanın tam işlevsellikte çalışmamasından Geliştirici sorumlu tutulamaz.\n\nUygulamayı kullanırken, cihazınızın şarjlı kalmasını sağlamanız gerekir - pili biterse ve Hizmetten yararlanmak için açamazsanız, Geliştirici sorumluluk kabul edemez.\n\nBu Şartlar ve Koşullarda Değişiklikler\nŞartlar ve Koşullarımızı zaman zaman güncelleyebiliriz. Bu nedenle, bu sayfayı herhangi bir değişiklik için periyodik olarak incelemeniz tavsiye edilir. Yeni Şartlar ve Koşulları bu sayfada yayınlayarak herhangi bir değişikliği size bildireceğiz. Bu şartlar ve koşullar 2025-12-20 tarihinden itibaren geçerlidir.\n\nBize Ulaşın\nŞartlar ve Koşullarımız hakkında herhangi bir sorunuz veya öneriniz varsa, lütfen daastudio42@gmail.com adresinden bizimle iletişime geçmekten çekinmeyin.`
+        privacyContent: `<h3>Gizlilik Politikası</h3><p>Son güncelleme: 2025-12-20</p><p>Geliştirici, Budget Buddy Shop uygulamasını ücretsiz bir uygulama olarak geliştirdi. Bu HİZMET, Geliştirici tarafından ücretsiz olarak sağlanmaktadır ve olduğu gibi kullanılmak üzere tasarlanmıştır. Bu sayfa, Hizmetimizi kullanmaya karar veren herhangi bir kişinin Kişisel Bilgilerin toplanması, kullanılması ve ifşa edilmesi ile ilgili politikalarımız hakkında ziyaretçileri bilgilendirmek için kullanılır.</p><p>Hizmetimizi kullanmayı seçerseniz, bu politikayla ilgili olarak bilgilerin toplanmasını ve kullanılmasını kabul etmiş olursunuz. Topladığımız Kişisel Bilgiler, Hizmeti sağlamak ve geliştirmek için kullanılır. Bilgilerinizi, bu Gizlilik Politikasında açıklandığı durumlar haricinde kimseyle kullanmayacağız veya paylaşmayacağız.</p><h3>Bilgi Toplama ve Kullanım</h3><p>Hizmetimizi kullanırken daha iyi bir deneyim için, bize belirli kişisel olarak tanımlanabilir bilgiler sağlamanızı isteyebiliriz. İstediğimiz bilgiler cihazınızda tutulur ve bizim tarafımızdan hiçbir şekilde toplanmaz. Uygulama, sizi tanımlamak için kullanılabilecek bilgileri toplayabilecek üçüncü taraf hizmetlerini kullanır.</p><h3>Günlük Verileri (Log Data)</h3><p>Hizmetimizi her kullandığınızda, uygulamada bir hata olması durumunda, telefonunuzda Günlük Verileri (Log Data) adlı verileri ve bilgileri (üçüncü taraf ürünleri aracılığıyla) topladığımızı size bildirmek isteriz. Bu Günlük Verileri, cihazınızın İnternet Protokolü ("IP") adresi, cihaz adı, işletim sistemi sürümü, Hizmetimizi kullanırken uygulamanın yapılandırması, Hizmeti kullanımınızın zamanı ve tarihi ve diğer istatistikler gibi bilgileri içerebilir.</p><h3>Çerezler (Cookies)</h3><p>Çerezler, genellikle anonim benzersiz tanımlayıcılar olarak kullanılan küçük miktarlarda veri içeren dosyalardır. Ziyaret ettiğiniz web sitelerinden tarayıcınıza gönderilir ve cihazınızın dahili hafızasında saklanır. Bu Hizmet bu "çerezleri" açıkça kullanmaz. Ancak, uygulama, hizmetlerini toplamak ve iyileştirmek için "çerezleri" kullanan üçüncü taraf kodlarını ve kütüphanelerini kullanabilir.</p><h3>Hizmet Sağlayıcılar</h3><p>Hizmetimizi kolaylaştırmak, Hizmeti bizim adımıza sağlamak, Hizmetle ilgili hizmetleri gerçekleştirmek veya Hizmetimizin nasıl kullanıldığını analiz etmemize yardımcı olmak için üçüncü taraf şirketleri ve bireyleri istihdam edebiliriz.</p><h3>Güvenlik</h3><p>Budget Buddy Shop uygulama yapımcıları herhangi bir sorumluluk ve zarardan sorumlu değildir. Tüm sorumluluk kullanıcıya aittir. Kişisel Bilgilerinizi bize sağlama konusundaki güveninize değer veriyoruz, bu nedenle onu korumak için ticari olarak kabul edilebilir yöntemler kullanmaya çalışıyoruz. Ancak internet üzerinden iletim veya elektronik depolama yönteminin %100 güvenli ve güvenilir olmadığını ve mutlak güvenliğini garanti edemeyeceğimizi unutmayın.</p><h3>Diğer Sitelere Bağlantılar</h3><p>Bu Hizmet, diğer sitelere bağlantılar içerebilir. Üçüncü taraf bir bağlantıya tıklarsanız, o siteye yönlendirileceksiniz. Bu harici sitelerin bizim tarafımızdan işletilmediğini unutmayın. Bu nedenle, bu web sitelerinin Gizlilik Politikasını incelemenizi şiddetle tavsiye ederiz.</p><h3>Çocukların Gizliliği</h3><p>Bu Hizmetler, 13 yaşın altındaki hiç kimseye hitap etmez. 13 yaşın altındaki çocuklardan bilerek kişisel olarak tanımlanabilir bilgi toplamayız. 13 yaşın altındaki bir çocuğun bize kişisel bilgi sağladığını keşfetmemiz durumunda, bunu derhal sunucularımızdan sileriz.</p><h3>Bu Gizlilik Politikasında Değişiklikler</h3><p>Gizlilik Politikamızı zaman zaman güncelleyebiliriz. Bu nedenle, bu sayfayı herhangi bir değişiklik için periyodik olarak incelemeniz tavsiye edilir. Yeni Gizlilik Politikasını bu sayfada yayınlayarak herhangi bir değişikliği size bildireceğiz. Bu politika 2025-12-20 tarihinden itibaren geçerlidir.</p><h3>Bize Ulaşın</h3><p>Gizlilik Politikamız hakkında herhangi bir sorunuz veya öneriniz varsa, lütfen daastudio42@gmail.com adresinden bizimle iletişime geçmekten çekinmeyin.`,
+        termsContent: `<h3>Şartlar ve Koşullar</h3><p>Son güncelleme: 2025-12-20</p><p>Uygulamayı indirerek veya kullanarak, bu şartlar otomatik olarak size uygulanacaktır – bu nedenle uygulamayı kullanmadan önce dikkatlice okuduğunuzdan emin olmalısınız. Budget Buddy Shop uygulaması geliştiricisi ve yapımcıları herhangi bir sorumluluk ve zarardan sorumlu değildir. Tüm sorumluluk kullanıcıya aittir.</p><p>Uygulamayı, uygulamanın herhangi bir bölümünü veya ticari markalarımızı hiçbir şekilde kopyalamanıza veya değiştirmenize izin verilmez. Uygulamanın kaynak kodunu çıkarmaya çalışmanıza izin verilmez ve ayrıca uygulamayı diğer dillere çevirmeye veya türev sürümler oluşturmaya çalışmamalısınız. Uygulamanın kendisi ve buna ilişkin tüm ticari markalar, telif hakları, veri tabanı hakları ve diğer fikri mülkiyet hakları Geliştiriciye aittir.</p><p>Budget Buddy Shop uygulaması, Hizmetimizi sağlamak amacıyla bize sağladığınız kişisel verileri saklar ve işler. Telefonunuzu ve uygulamaya erişiminizi güvende tutmak sizin sorumluluğunuzdadır. Bu nedenle, cihazınızın resmi işletim sistemi tarafından getirilen yazılım kısıtlamalarını ve sınırlamalarını kaldırma işlemi olan telefonunuzu jailbreak veya root yapmamanızı öneririz.</p><p>Uygulama, kendi Şartlar ve Koşullarını beyan eden üçüncü taraf hizmetlerini kullanır.</p><p>Geliştiricinin sorumluluk almayacağı belirli şeyler olduğunu bilmelisiniz. Uygulamanın belirli işlevleri, uygulamanın aktif bir internet bağlantısına sahip olmasını gerektirecektir. Bağlantı Wi-Fi olabilir veya mobil ağ sağlayıcınız tarafından sağlanabilir, ancak Wi-Fi erişiminiz yoksa ve veri kotanız kalmadıysa, uygulamanın tam işlevsellikte çalışmamasından Geliştirici sorumlu tutulamaz.</p><p>Uygulamayı kullanırken, cihazınızın şarjlı kalmasını sağlamanız gerekir - pili biterse ve Hizmetten yararlanmak için açamazsanız, Geliştirici sorumluluk kabul edemez.</p><h3>Bu Şartlar ve Koşullarda Değişiklikler</h3><p>Şartlar ve Koşullarımızı zaman zaman güncelleyebiliriz. Bu nedenle, bu sayfayı herhangi bir değişiklik için periyodik olarak incelemeniz tavsiye edilir. Yeni Şartlar ve Koşulları bu sayfada yayınlayarak herhangi bir değişikliği size bildireceğiz. Bu şartlar ve koşullar 2025-12-20 tarihinden itibaren geçerlidir.</p><h3>Bize Ulaşın</h3><p>Şartlar ve Koşullarımız hakkında herhangi bir sorunuz veya öneriniz varsa, lütfen daastudio42@gmail.com adresinden bizimle iletişime geçmekten çekinmeyin.`
     },
     en: {
         searchPlaceholder: "Search products...",
@@ -1324,25 +541,24 @@ const translations = {
         openInMediaDesc: "Open links in external media/browser apps",
         otherCategory: "Other",
         imageLoading: "Loading...",
-        privacyContent: `Privacy Policy\n\n[Developer/Company name] built the Budget Buddy Shop app as a free app. This SERVICE is provided by [Developer/Company name] at no cost and is intended for use as is. This page is used to inform visitors regarding our policies with the collection, use, and disclosure of Personal Information if anyone decided to use our Service.\n\nIf you choose to use our Service, then you agree to the collection and use of information in relation to this policy. The Personal Information that we collect is used for providing and improving the Service. We will not use or share your information with anyone except as described in this Privacy Policy.\n\nInformation Collection and Use\nFor a better experience, while using our Service, we may require you to provide us with certain personally identifiable information. The information that we request will be retained on your device and is not collected by us in any way. The app does use third party services that may collect information used to identify you.\n\nLog Data\nWe want to inform you that whenever you use our Service, in a case of an error in the app we collect data and information (through third party products) on your phone called Log Data. This Log Data may include information such as your device Internet Protocol ("IP") address, device name, operating system version, the configuration of the app when utilizing our Service, the time and date of your use of the Service, and other statistics.\n\nCookies\nCookies are files with a small amount of data that are commonly used as anonymous unique identifiers. These are sent to your browser from the websites that you visit and are stored on your device's internal memory. This Service does not use these "cookies" explicitly. However, the app may use third party code and libraries that use "cookies" to collect information and improve their services.\n\nService Providers\nWe may employ third-party companies and individuals due to the following reasons: To facilitate our Service; To provide the Service on our behalf; To perform Service-related services; or To assist us in analyzing how our Service is used.\n\nSecurity\nBudget Buddy Shop app maker and makers are not responsible for any liability and damages. All responsibility belongs to the user. We value your trust in providing us your Personal Information, thus we are striving to use commercially acceptable means of protecting it. But remember that no method of transmission over the internet, or method of electronic storage is 100% secure and reliable, and we cannot guarantee its absolute security.\n\nLinks to Other Sites\nThis Service may contain links to other sites. If you click on a third-party link, you will be directed to that site. Note that these external sites are not operated by us. Therefore, we strongly advise you to review the Privacy Policy of these websites.\n\nChildren's Privacy\nThese Services do not address anyone under the age of 13. We do not knowingly collect personally identifiable information from children under 13 years of age. In the case we discover that a child under 13 has provided us with personal information, we immediately delete this from our servers.\n\nChanges to This Privacy Policy\nWe may update our Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes. We will notify you of any changes by posting the new Privacy Policy on this page. This policy is effective as of 2025-12-20.\n\nContact Us\nIf you have any questions or suggestions about our Privacy Policy, do not hesitate to contact us at daastudio42@gmail.com.`,
-        termsContent: `Terms & Conditions\n\nBy downloading or using the app, these terms will automatically apply to you – you should make sure therefore that you read them carefully before using the app. Budget Buddy Shop app maker and makers are not responsible for any liability and damages. All responsibility belongs to the user. You're not allowed to copy, or modify the app, any part of the app, or our trademarks in any way. You're not allowed to attempt to extract the source code of the app, and you also shouldn't try to translate the app into other languages, or make derivative versions. The app itself, and all the trade marks, copyright, database rights and other intellectual property rights related to it, still belong to [Developer/Company name].\n\nThe Budget Buddy Shop app stores and processes personal data that you have provided to us, in order to provide our Service. It's your responsibility to keep your phone and access to the app secure. We therefore recommend that you do not jailbreak or root your phone, which is the process of removing software restrictions and limitations imposed by the official operating system of your device.\n\nThe app does use third party services that declare their own Terms and Conditions.\n\nYou should be aware that there are certain things that [Developer/Company name] will not take responsibility for. Certain functions of the app will require the app to have an active internet connection. The connection can be Wi-Fi, or provided by your mobile network provider, but [Developer/Company name] cannot take responsibility for the app not working at full functionality if you don't have access to Wi-Fi, and you don't have any of your data allowance left.\n\nWith respect to [Developer/Company name]'s responsibility for your use of the app, when you're using the app, it's important to bear in mind that although we endeavour to ensure that it is updated and correct at all times, we do rely on third parties to provide information to us so that we can make it available to you. [Developer/Company name] accepts no liability for any loss, direct or indirect, you experience as a result of relying wholly on this functionality of the app.\n\nChanges to This Terms and Conditions\nWe may update our Terms and Conditions from time to time. Thus, you are advised to review this page periodically for any changes. We will notify you of any changes by posting the new Terms and Conditions on this page. These terms and conditions are effective as of 2025-12-20.\n\nContact Us\nIf you have any questions or suggestions about our Terms and Conditions, do not hesitate to contact us at daastudio42@gmail.com.`
+        privacyContent: `<h3>Privacy Policy</h3><p>Last updated: 2025-12-20</p><p>[Developer/Company name] built the Budget Buddy Shop app as a free app. This SERVICE is provided by [Developer/Company name] at no cost and is intended for use as is. This page is used to inform visitors regarding our policies with the collection, use, and disclosure of Personal Information if anyone decided to use our Service.</p><p>If you choose to use our Service, then you agree to the collection and use of information in relation to this policy. The Personal Information that we collect is used for providing and improving the Service. We will not use or share your information with anyone except as described in this Privacy Policy.</p><h3>Information Collection and Use</h3><p>For a better experience, while using our Service, we may require you to provide us with certain personally identifiable information. The information that we request will be retained on your device and is not collected by us in any way. The app does use third party services that may collect information used to identify you.</p><h3>Log Data</h3><p>We want to inform you that whenever you use our Service, in a case of an error in the app we collect data and information (through third party products) on your phone called Log Data. This Log Data may include information such as your device Internet Protocol ("IP") address, device name, operating system version, the configuration of the app when utilizing our Service, the time and date of your use of the Service, and other statistics.</p><h3>Cookies</h3><p>Cookies are files with a small amount of data that are commonly used as anonymous unique identifiers. These are sent to your browser from the websites that you visit and are stored on your device's internal memory. This Service does not use these "cookies" explicitly. However, the app may use third party code and libraries that use "cookies" to collect information and improve their services.</p><h3>Service Providers</h3><p>We may employ third-party companies and individuals due to the following reasons: To facilitate our Service; To provide the Service on our behalf; To perform Service-related services; or To assist us in analyzing how our Service is used.</p><h3>Security</h3><p>Budget Buddy Shop app maker and makers are not responsible for any liability and damages. All responsibility belongs to the user. We value your trust in providing us your Personal Information, thus we are striving to use commercially acceptable means of protecting it. But remember that no method of transmission over the internet, or method of electronic storage is 100% secure and reliable, and we cannot guarantee its absolute security.</p><h3>Links to Other Sites</h3><p>This Service may contain links to other sites. If you click on a third-party link, you will be directed to that site. Note that these external sites are not operated by us. Therefore, we strongly advise you to review the Privacy Policy of these websites.</p><h3>Children's Privacy</h3><p>These Services do not address anyone under the age of 13. We do not knowingly collect personally identifiable information from children under 13 years of age. In the case we discover that a child under 13 has provided us with personal information, we immediately delete this from our servers.</p><h3>Changes to This Privacy Policy</h3><p>We may update our Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes. We will notify you of any changes by posting the new Privacy Policy on this page. This policy is effective as of 2025-12-20.</p><h3>Contact Us</h3><p>If you have any questions or suggestions about our Privacy Policy, do not hesitate to contact us at daastudio42@gmail.com.`,
+        termsContent: `<h3>Terms & Conditions</h3><p>Last updated: 2025-12-20</p><p>By downloading or using the app, these terms will automatically apply to you – you should make sure therefore that you read them carefully before using the app. Budget Buddy Shop app maker and makers are not responsible for any liability and damages. All responsibility belongs to the user. You're not allowed to copy, or modify the app, any part of the app, or our trademarks in any way. You're not allowed to attempt to extract the source code of the app, and you also shouldn't try to translate the app into other languages, or make derivative versions. The app itself, and all the trade marks, copyright, database rights and other intellectual property rights related to it, still belong to [Developer/Company name].</p><p>The Budget Buddy Shop app stores and processes personal data that you have provided to us, in order to provide our Service. It's your responsibility to keep your phone and access to the app secure. We therefore recommend that you do not jailbreak or root your phone, which is the process of removing software restrictions and limitations imposed by the official operating system of your device.</p><p>The app does use third party services that declare their own Terms and Conditions.</p><p>You should be aware that there are certain things that [Developer/Company name] will not take responsibility for. Certain functions of the app will require the app to have an active internet connection. The connection can be Wi-Fi, or provided by your mobile network provider, but [Developer/Company name] cannot take responsibility for the app not working at full functionality if you don't have access to Wi-Fi, and you don't have any of your data allowance left.</p><p>With respect to [Developer/Company name]'s responsibility for your use of the app, when you're using the app, it's important to bear in mind that although we endeavour to ensure that it is updated and correct at all times, we do rely on third parties to provide information to us so that we can make it available to you. [Developer/Company name] accepts no liability for any loss, direct or indirect, you experience as a result of relying wholly on this functionality of the app.</p><h3>Changes to This Terms and Conditions</h3><p>We may update our Terms and Conditions from time to time. Thus, you are advised to review this page periodically for any changes. We will notify you of any changes by posting the new Terms and Conditions on this page. These terms and conditions are effective as of 2025-12-20.</p><h3>Contact Us</h3><p>If you have any questions or suggestions about our Terms and Conditions, do not hesitate to contact us at daastudio42@gmail.com.`
     }
 };
 
-// Fallback for other languages (UI only, legal text falls back to English)
-const fallbackLangs = ['es', 'fr', 'de', 'ru', 'ar', 'zh', 'ja'];
-fallbackLangs.forEach(lang => {
-    translations[lang] = {
-        ...translations.en,
-        searchPlaceholder: lang === 'es' ? 'Buscar...' : lang === 'fr' ? 'Rechercher...' : lang === 'de' ? 'Suchen...' : lang === 'ru' ? 'Поиск...' : lang === 'ar' ? 'بحث...' : lang === 'zh' ? '搜索...' : '検索...',
-        heroTitle: lang === 'es' ? 'Mejores Descuentos' : lang === 'fr' ? 'Meilleures Promotions' : lang === 'de' ? 'Beste Rabatte' : lang === 'ru' ? 'Лучшие скидки' : lang === 'ar' ? 'أفضل الخصومات' : lang === 'zh' ? '最佳折扣' : 'ベストディスカウント',
-        allCategories: lang === 'es' ? 'Todas las Categorías' : lang === 'fr' ? 'Toutes les Catégories' : lang === 'de' ? 'Alle Kategorien' : lang === 'ru' ? 'Все категории' : lang === 'ar' ? 'جميع الفئات' : lang === 'zh' ? '所有类别' : 'すべてのカテゴリー',
-        filterFavorites: lang === 'es' ? 'Favoritos' : lang === 'fr' ? 'Favoris' : lang === 'de' ? 'Favoriten' : lang === 'ru' ? 'Избранное' : lang === 'ar' ? 'المفضلة' : lang === 'zh' ? '收藏夹' : 'お気に入り',
-        privacyPolicy: lang === 'es' ? 'Política de Privacidad' : lang === 'fr' ? 'Politique de Confidentialité' : lang === 'de' ? 'Datenschutz' : lang === 'ru' ? 'Политика конфиденциальности' : lang === 'ar' ? 'سياسة الخصوصية' : lang === 'zh' ? '隐私政策' : 'プライバシーポリシー',
-        termsAndConditions: lang === 'es' ? 'Términos y Condiciones' : lang === 'fr' ? 'Conditions Générales' : lang === 'de' ? 'AGB' : lang === 'ru' ? 'Условия использования' : lang === 'ar' ? 'الشروط والأحكام' : lang === 'zh' ? '条款和条件' : '利用規約',
-        openInMedia: lang === 'es' ? 'Abrir en Media' : lang === 'fr' ? 'Ouvrir dans Média' : lang === 'de' ? 'In Medien öffnen' : lang === 'ru' ? 'Открыть в медиа' : lang === 'ar' ? 'فتح في الوسائط' : lang === 'zh' ? '在媒体中打开' : 'メディアで開く',
-        openInMediaDesc: lang === 'es' ? 'Abrir enlaces en apps externas' : lang === 'fr' ? 'Ouvrir les liens dans des apps externes' : lang === 'de' ? 'Links in externen Apps öffnen' : lang === 'ru' ? 'Открывать ссылки во внешних приложениях' : lang === 'ar' ? 'فتح الروابط في تطبيقات خارجية' : lang === 'zh' ? '在外部应用中打开链接' : '外部アプリでリンクを開く'
-    };
+// Fallback for other languages
+const fallbackLangs = {
+    es: { searchPlaceholder: "Buscar...", heroTitle: "Mejores Descuentos", allCategories: "Todas las Categorías", filterFavorites: "Favoritos", privacyPolicy: "Política de Privacidad", termsAndConditions: "Términos y Condiciones", openInMedia: "Abrir en Media", openInMediaDesc: "Abrir enlaces en apps externas" },
+    fr: { searchPlaceholder: "Rechercher...", heroTitle: "Meilleures Promotions", allCategories: "Toutes les Catégories", filterFavorites: "Favoris", privacyPolicy: "Politique de Confidentialité", termsAndConditions: "Conditions Générales", openInMedia: "Ouvrir dans Média", openInMediaDesc: "Ouvrir les liens dans des apps externes" },
+    de: { searchPlaceholder: "Suchen...", heroTitle: "Beste Rabatte", allCategories: "Alle Kategorien", filterFavorites: "Favoriten", privacyPolicy: "Datenschutz", termsAndConditions: "AGB", openInMedia: "In Medien öffnen", openInMediaDesc: "Links in externen Apps öffnen" },
+    ru: { searchPlaceholder: "Поиск...", heroTitle: "Лучшие скидки", allCategories: "Все категории", filterFavorites: "Избранное", privacyPolicy: "Политика конфиденциальности", termsAndConditions: "Условия использования", openInMedia: "Открыть в медиа", openInMediaDesc: "Открывать ссылки во внешних приложениях" },
+    ar: { searchPlaceholder: "بحث...", heroTitle: "أفضل الخصومات", allCategories: "جميع الفئات", filterFavorites: "المفضلة", privacyPolicy: "سياسة الخصوصية", termsAndConditions: "الشروط والأحكام", openInMedia: "فتح في الوسائط", openInMediaDesc: "فتح الروابط في تطبيقات خارجية" },
+    zh: { searchPlaceholder: "搜索...", heroTitle: "最佳折扣", allCategories: "所有类别", filterFavorites: "收藏夹", privacyPolicy: "隐私政策", termsAndConditions: "条款和条件", openInMedia: "在媒体中打开", openInMediaDesc: "在外部应用中打开链接" },
+    ja: { searchPlaceholder: "検索...", heroTitle: "ベストディスカウント", allCategories: "すべてのカテゴリー", filterFavorites: "お気に入り", privacyPolicy: "プライバシーポリシー", termsAndConditions: "利用規約", openInMedia: "メディアで開く", openInMediaDesc: "外部アプリでリンクを開く" }
+};
+
+Object.keys(fallbackLangs).forEach(lang => {
+    translations[lang] = { ...translations.en, ...fallbackLangs[lang] };
 });
 
 /* ================================================================
@@ -1359,8 +575,7 @@ let isLoading = false;
 let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
 let currentLanguage = localStorage.getItem('language') || 'en';
 let currentTheme = localStorage.getItem('theme') || 'dark';
-// DEFAULT: Open in Media is TRUE (checked). When false, it means Open in App.
-let openInMedia = localStorage.getItem('openInMedia') !== 'false'; 
+let openInMedia = localStorage.getItem('openInMedia') !== 'false';
 
 const EXCEL_FILE_URL = './data55.xls';
 const APP_PACKAGE = 'com.DaaStudio.BudgetBuddyShop';
@@ -1428,11 +643,8 @@ function sendToApp(value) {
     try {
         if (window.AppInventor && typeof window.AppInventor.setWebViewString === 'function') {
             window.AppInventor.setWebViewString(value);
-            console.log('Sent to AppInventor:', value);
         }
-    } catch(e) {
-        console.log('Bridge error:', e);
-    }
+    } catch(e) { console.log('Bridge error:', e); }
 }
 
 /* ================================================================
@@ -1442,15 +654,8 @@ function changeLanguage(lang) {
     currentLanguage = lang;
     localStorage.setItem('language', lang);
     document.getElementById('language-select').value = lang;
-    
-    if (lang === 'ar') {
-        document.documentElement.setAttribute('dir', 'rtl');
-    } else {
-        document.documentElement.setAttribute('dir', 'ltr');
-    }
-    
+    document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
     updatePageLanguage();
-    
     if (allProducts.length > 0) {
         if (currentFilter === 'favorites') {
             currentDisplayedCount = 0;
@@ -1472,30 +677,15 @@ function updatePageLanguage() {
         const key = element.getAttribute('data-translate');
         if (translations[currentLanguage] && translations[currentLanguage][key]) {
             let translatedText = translations[currentLanguage][key];
-            if (key === 'favoritesCount') {
-                translatedText = translatedText.replace('{count}', favorites.length);
-            }
-            if (element.tagName === 'INPUT') {
-                element.placeholder = translatedText;
-            } else {
-                element.textContent = translatedText;
-            }
+            if (key === 'favoritesCount') translatedText = translatedText.replace('{count}', favorites.length);
+            if (element.tagName === 'INPUT') element.placeholder = translatedText;
+            else element.textContent = translatedText;
         }
     });
-    
     updateThemeLabel();
     updateFavoritesCount();
-    
-    document.getElementById('privacy-content').innerHTML = formatTextToHtml(t('privacyContent'));
-    document.getElementById('terms-content').innerHTML = formatTextToHtml(t('termsContent'));
-}
-
-function formatTextToHtml(text) {
-    return text.split('\n').map(line => {
-        if (line.trim().length === 0) return '<br>';
-        if (line.startsWith('• ')) return `<ul><li>${line.substring(2)}</li></ul>`;
-        return `<p>${line}</p>`;
-    }).join('');
+    document.getElementById('privacy-content').innerHTML = t('privacyContent');
+    document.getElementById('terms-content').innerHTML = t('termsContent');
 }
 
 function setTheme(theme) {
@@ -1507,9 +697,7 @@ function setTheme(theme) {
     updateThemeLabel();
 }
 
-function toggleTheme() {
-    setTheme(currentTheme === 'dark' ? 'light' : 'dark');
-}
+function toggleTheme() { setTheme(currentTheme === 'dark' ? 'light' : 'dark'); }
 
 function updateThemeLabel() {
     const themeIcon = document.getElementById('theme-icon');
@@ -1529,24 +717,34 @@ function updateThemeLabel() {
    DRAWER & MODAL FUNCTIONS
 ================================================================ */
 function openDrawer(id) {
-    document.getElementById(id).classList.add('show');
-    document.getElementById(id + '-overlay').classList.add('show');
+    const drawer = document.getElementById(id);
+    const overlay = document.getElementById(id + '-overlay');
+    if (!drawer || !overlay) { console.error('Drawer not found:', id); return; }
+    drawer.classList.add('show');
+    overlay.classList.add('show');
     document.body.style.overflow = 'hidden';
 }
 
 function closeDrawer(id) {
-    document.getElementById(id).classList.remove('show');
-    document.getElementById(id + '-overlay').classList.remove('show');
+    const drawer = document.getElementById(id);
+    const overlay = document.getElementById(id + '-overlay');
+    if (!drawer || !overlay) return;
+    drawer.classList.remove('show');
+    overlay.classList.remove('show');
     document.body.style.overflow = '';
 }
 
 function openModal(id) {
-    document.getElementById(id).classList.add('show');
+    const modal = document.getElementById(id);
+    if (!modal) { console.error('Modal not found:', id); return; }
+    modal.classList.add('show');
     document.body.style.overflow = 'hidden';
 }
 
 function closeModal(id) {
-    document.getElementById(id).classList.remove('show');
+    const modal = document.getElementById(id);
+    if (!modal) return;
+    modal.classList.remove('show');
     document.body.style.overflow = '';
 }
 
@@ -1560,19 +758,12 @@ function renderCategoriesModal() {
         const category = product.category || (t('otherCategory') || 'Other');
         categoryCounts[category] = (categoryCounts[category] || 0) + 1;
     });
-    
     const allCategoryList = ['all', 'Automotive & Motorcycle', 'Beauty & Health', 'Phones & Telecommunications', 'Home Improvement & Lighting', 'Jewelry, Watches & Accessories', 'Womens Clothing', 'Electronics', 'Mens Clothing', 'Home & Garden', 'Toys & Games', 'Luggage, Bags & Shoes', 'Furniture', 'Computer, Office & Education', 'Hair Extensions & Wigs', 'Sports & Entertainment', 'Baby & Maternity', 'Plus Sized Clothing', 'Pet Supplies', (t('otherCategory') || 'Other')];
-    
     const list = document.getElementById('categories-modal-list');
     list.innerHTML = allCategoryList.map(category => {
         let count, displayName;
-        if (category === 'all') {
-            count = allProducts.length;
-            displayName = t('allCategories');
-        } else {
-            count = categoryCounts[category] || 0;
-            displayName = category;
-        }
+        if (category === 'all') { count = allProducts.length; displayName = t('allCategories'); }
+        else { count = categoryCounts[category] || 0; displayName = category; }
         const isActive = currentCategory === category;
         return `<li class="category-modal-item ${isActive ? 'active' : ''}" data-category="${category}" onclick="selectCategoryFromModal('${category.replace(/'/g, "\\'")}')">
             <span class="category-name"><i class="fas ${category === 'all' ? 'fa-th-large' : 'fa-tag'}"></i> ${displayName}</span>
@@ -1611,7 +802,6 @@ async function loadExcelFile() {
         const workbook = XLSX.read(data, { type: 'array' });
         const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
         const jsonData = XLSX.utils.sheet_to_json(firstSheet);
-        
         if (jsonData.length > 0) {
             allProducts = jsonData.map(item => ({
                 id: item.ProductId || Math.random().toString(36).substr(2, 9),
@@ -1627,18 +817,12 @@ async function loadExcelFile() {
                 rating: item['Positive Feedback'] || '0',
                 sales: item.Sales180Day || '0'
             }));
-            
             allProducts.forEach(p => { if (!p.category) p.category = predictCategory(p.title); });
-            
-            // IMAGE PRIORITY: Separate into with/without images, shuffle both, put with-images first
             const withImages = shuffleArray(allProducts.filter(p => p.image && p.image.trim() !== ''));
             const withoutImages = shuffleArray(allProducts.filter(p => !p.image || p.image.trim() === ''));
             allProducts = [...withImages, ...withoutImages];
-            
             console.log("Loaded", allProducts.length, "products (Images first)");
-        } else {
-            throw new Error('Empty file');
-        }
+        } else throw new Error('Empty file');
         processProducts();
     } catch (error) {
         console.error("Load error:", error);
@@ -1677,12 +861,9 @@ function filterAndDisplayProducts() {
             return;
         }
     } else {
-        if (currentCategory !== 'all') {
-            filteredProducts = filteredProducts.filter(p => p.category === currentCategory);
-        }
+        if (currentCategory !== 'all') filteredProducts = filteredProducts.filter(p => p.category === currentCategory);
         document.getElementById('favorites-management').classList.remove('show');
     }
-    
     filteredProducts = applySorting(filteredProducts);
     currentDisplayedCount = 0;
     loadMoreProducts();
@@ -1700,23 +881,9 @@ function applySorting(products) {
     return sorted;
 }
 
-function extractPrice(priceStr) {
-    if (!priceStr) return 0;
-    const match = String(priceStr).match(/[\d.,]+/);
-    return match ? parseFloat(match[0].replace(',', '')) : 0;
-}
-
-function extractDiscount(discountStr) {
-    if (!discountStr) return 0;
-    const match = String(discountStr).match(/\d+/);
-    return match ? parseInt(match[0]) : 0;
-}
-
-function handleSortChange() {
-    currentSort = document.getElementById('sort-select').value;
-    currentDisplayedCount = 0;
-    filterAndDisplayProducts();
-}
+function extractPrice(priceStr) { if (!priceStr) return 0; const match = String(priceStr).match(/[\d.,]+/); return match ? parseFloat(match[0].replace(',', '')) : 0; }
+function extractDiscount(discountStr) { if (!discountStr) return 0; const match = String(discountStr).match(/\d+/); return match ? parseInt(match[0]) : 0; }
+function handleSortChange() { currentSort = document.getElementById('sort-select').value; currentDisplayedCount = 0; filterAndDisplayProducts(); }
 
 /* ================================================================
    LOAD MORE / INFINITE SCROLL
@@ -1725,17 +892,14 @@ function loadMoreProducts() {
     if (isLoading) return;
     const startIndex = currentDisplayedCount;
     const endIndex = Math.min(currentDisplayedCount + productsPerPage, filteredProducts.length);
-    
     if (startIndex >= filteredProducts.length) {
         document.getElementById('end-of-results').style.display = 'block';
         document.getElementById('loading-indicator').style.display = 'none';
         return;
     }
-    
     isLoading = true;
     document.getElementById('loading-indicator').style.display = 'block';
     document.getElementById('end-of-results').style.display = 'none';
-    
     setTimeout(() => {
         const productsToShow = filteredProducts.slice(startIndex, endIndex);
         if (currentDisplayedCount === 0) document.getElementById('products').innerHTML = '';
@@ -1743,7 +907,6 @@ function loadMoreProducts() {
         currentDisplayedCount = endIndex;
         isLoading = false;
         document.getElementById('loading-indicator').style.display = 'none';
-        
         if (currentDisplayedCount >= filteredProducts.length) document.getElementById('end-of-results').style.display = 'block';
         if (currentFilter === 'favorites' && filteredProducts.length === 0) {
             document.getElementById('no-favorites').style.display = 'block';
@@ -1764,27 +927,21 @@ function handleScroll() {
 }
 
 /* ================================================================
-   RENDER PRODUCTS (WITH INFINITE SPINNER FOR MISSING IMAGES)
+   RENDER PRODUCTS
 ================================================================ */
 function renderProducts(products) {
     const grid = document.getElementById('products');
     if (products.length === 0 && currentDisplayedCount === 0) {
-        if (currentFilter === 'favorites') {
-            document.getElementById('no-favorites').style.display = 'block';
-            grid.style.display = 'none';
-        } else {
-            grid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-color);">${t('noProductsFound')}</p>`;
-        }
+        if (currentFilter === 'favorites') { document.getElementById('no-favorites').style.display = 'block'; grid.style.display = 'none'; }
+        else grid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-color);">${t('noProductsFound')}</p>`;
         return;
     }
     document.getElementById('no-favorites').style.display = 'none';
     grid.style.display = 'grid';
-    
     products.forEach(product => {
         const isFavorite = favorites.includes(product.id);
         const imgId = 'img-' + product.id.replace(/[^a-zA-Z0-9]/g, '');
         const hasImage = product.image && product.image.trim() !== '';
-        
         const card = document.createElement('div');
         card.className = 'product-card';
         card.innerHTML = `
@@ -1809,7 +966,7 @@ function renderProducts(products) {
                 <div class="product-actions">
                     <a href="#" onclick="handleProductClick('${product.link}'); return false;" class="buy-btn"><i class="fas fa-shopping-cart"></i> ${t('buyNow')}</a>
                     <button class="wishlist-btn ${isFavorite ? 'active' : ''}" onclick="toggleFavorite('${product.id}', this)"><i class="${isFavorite ? 'fas' : 'far'} fa-heart"></i></button>
-                    <button class="share-btn" onclick="shareProduct('${product.title}', '${product.link}', '${product.code}', event)"><i class="fas fa-share-alt"></i></button>
+                    <button class="share-btn" onclick="shareProduct('${product.title.replace(/'/g, "\\'")}', '${product.link}', '${product.code}', event)"><i class="fas fa-share-alt"></i></button>
                 </div>
             </div>
         `;
@@ -1820,17 +977,14 @@ function renderProducts(products) {
 function handleImageLoad(imgId) {
     const img = document.getElementById(imgId);
     const loader = document.getElementById('loader-' + imgId);
-    if (img && loader && img.getAttribute('data-has-image') === 'true') {
-        img.classList.remove('hidden');
-        loader.classList.add('hidden');
-    }
+    if (img && loader && img.getAttribute('data-has-image') === 'true') { img.classList.remove('hidden'); loader.classList.add('hidden'); }
 }
 
 function handleImageError(imgId) {
     const img = document.getElementById(imgId);
     const loader = document.getElementById('loader-' + imgId);
     if (img) img.classList.add('hidden');
-    if (loader) loader.classList.remove('hidden'); // Spinner stays forever as requested
+    if (loader) loader.classList.remove('hidden');
 }
 
 function toggleTitle(element) { element.classList.toggle('expanded'); }
@@ -1840,9 +994,6 @@ function toggleTitle(element) { element.classList.toggle('expanded'); }
 ================================================================ */
 function handleProductClick(url) {
     if (!url || url === '#') return;
-    
-    // If openInMedia is FALSE, it means "Open in App" mode is active.
-    // If openInMedia is TRUE (default), it opens in external media/browser.
     if (!openInMedia) {
         const idMatch = url.match(/\/(\d+)\.html/) || url.match(/item\/(\d+)/);
         const productId = idMatch ? idMatch[1] : null;
@@ -1850,13 +1001,8 @@ function handleProductClick(url) {
             const intentUrl = `intent://product/${productId}#Intent;scheme=aliexpress;package=com.alibaba.aliexpressmobile;S.browser_fallback=${encodeURIComponent(url)};end`;
             window.location.href = intentUrl;
             setTimeout(() => { window.open(url, '_blank'); }, 1500);
-        } else {
-            window.open(url, '_blank');
-        }
-    } else {
-        // Default: Open in Media (external browser/app)
-        window.open(url, '_blank');
-    }
+        } else window.open(url, '_blank');
+    } else window.open(url, '_blank');
 }
 
 function toggleFavorite(productId, buttonElement) {
@@ -1970,99 +1116,89 @@ function rateApp() { window.open(PLAY_STORE_URL, '_blank'); }
 /* ================================================================
    EVENT LISTENERS & INIT
 ================================================================ */
-document.getElementById('search-btn').addEventListener('click', performSearch);
-document.getElementById('search-input').addEventListener('keypress', (e) => { if (e.key === 'Enter') performSearch(); });
+document.addEventListener('DOMContentLoaded', () => {
+    console.log("Page loaded - DOM ready");
 
-// Info Drawer
-document.getElementById('info-btn').addEventListener('click', () => openDrawer('info-drawer'));
-document.getElementById('info-close').addEventListener('click', () => closeDrawer('info-drawer'));
-document.getElementById('info-overlay').addEventListener('click', () => closeDrawer('info-drawer'));
-
-// Settings Drawer
-document.getElementById('settings-btn').addEventListener('click', () => openDrawer('settings-drawer'));
-document.getElementById('settings-close').addEventListener('click', () => closeDrawer('settings-drawer'));
-document.getElementById('settings-overlay').addEventListener('click', () => closeDrawer('settings-drawer'));
-
-// Info Items
-document.getElementById('rate-app-btn').addEventListener('click', rateApp);
-document.getElementById('copy-email-btn').addEventListener('click', copyEmail);
-
-// Privacy & Terms Modals (FIXED: Now they correctly open)
-document.getElementById('privacy-btn').addEventListener('click', () => { 
-    closeDrawer('info-drawer'); 
-    setTimeout(() => openModal('privacy-modal'), 200); 
-});
-document.getElementById('terms-btn').addEventListener('click', () => { 
-    closeDrawer('info-drawer'); 
-    setTimeout(() => openModal('terms-modal'), 200); 
-});
-
-document.getElementById('privacy-close').addEventListener('click', () => closeModal('privacy-modal'));
-document.getElementById('terms-close').addEventListener('click', () => closeModal('terms-modal'));
-document.getElementById('privacy-modal').addEventListener('click', (e) => { if (e.target.id === 'privacy-modal') closeModal('privacy-modal'); });
-document.getElementById('terms-modal').addEventListener('click', (e) => { if (e.target.id === 'terms-modal') closeModal('terms-modal'); });
-
-// Categories Modal
-document.getElementById('all-categories-btn').addEventListener('click', () => { renderCategoriesModal(); openModal('categories-modal'); });
-document.getElementById('modal-close').addEventListener('click', () => closeModal('categories-modal'));
-document.getElementById('categories-modal').addEventListener('click', (e) => { if (e.target.id === 'categories-modal') closeModal('categories-modal'); });
-
-// Favorites Filter
-document.getElementById('favorites-filter-btn').addEventListener('click', function() {
-    document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
-    this.classList.add('active');
-    currentFilter = 'favorites';
-    currentDisplayedCount = 0;
-    filterAndDisplayProducts();
-});
-
-// Sort
-document.getElementById('sort-select').addEventListener('change', handleSortChange);
-
-// Clear Favorites
-document.getElementById('clear-all-favorites').addEventListener('click', () => openModal('confirmation-modal'));
-document.getElementById('confirmation-close').addEventListener('click', () => closeModal('confirmation-modal'));
-document.getElementById('cancel-clear').addEventListener('click', () => closeModal('confirmation-modal'));
-document.getElementById('confirm-clear').addEventListener('click', clearAllFavorites);
-document.getElementById('confirmation-modal').addEventListener('click', (e) => { if (e.target.id === 'confirmation-modal') closeModal('confirmation-modal'); });
-
-// Language & Theme
-document.getElementById('language-select').addEventListener('change', (e) => changeLanguage(e.target.value));
-document.getElementById('theme-toggle').addEventListener('change', toggleTheme);
-
-// Open in Media Toggle (Default: TRUE/Checked)
-document.getElementById('open-in-media-toggle').addEventListener('change', (e) => {
-    openInMedia = e.target.checked;
-    localStorage.setItem('openInMedia', openInMedia);
-    // Kodular Bridge: webview_acik when ON (Media), webview_kapali when OFF (App)
-    if (openInMedia) {
-        sendToApp("webview_acik");
-    } else {
-        sendToApp("webview_kapali");
-    }
-});
-
-// ESC Key
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-        ['categories-modal', 'confirmation-modal', 'privacy-modal', 'terms-modal'].forEach(id => { if (document.getElementById(id).classList.contains('show')) closeModal(id); });
-        ['info-drawer', 'settings-drawer'].forEach(id => { if (document.getElementById(id).classList.contains('show')) closeDrawer(id); });
-    }
-});
-
-window.addEventListener('scroll', handleScroll);
-
-window.addEventListener('DOMContentLoaded', () => {
     setTheme(currentTheme);
     document.getElementById('language-select').value = currentLanguage;
     updatePageLanguage();
-    
-    // Default: Open in Media is TRUE (checked)
     document.getElementById('open-in-media-toggle').checked = openInMedia;
     if (openInMedia) sendToApp("webview_acik");
     else sendToApp("webview_kapali");
-    
     if (currentLanguage === 'ar') document.documentElement.setAttribute('dir', 'rtl');
+
+    // Search
+    document.getElementById('search-btn').addEventListener('click', performSearch);
+    document.getElementById('search-input').addEventListener('keypress', (e) => { if (e.key === 'Enter') performSearch(); });
+
+    // Info Drawer
+    document.getElementById('info-btn').addEventListener('click', () => openDrawer('info-drawer'));
+    document.getElementById('info-close').addEventListener('click', () => closeDrawer('info-drawer'));
+    document.getElementById('info-overlay').addEventListener('click', () => closeDrawer('info-drawer'));
+
+    // Settings Drawer
+    document.getElementById('settings-btn').addEventListener('click', () => openDrawer('settings-drawer'));
+    document.getElementById('settings-close').addEventListener('click', () => closeDrawer('settings-drawer'));
+    document.getElementById('settings-overlay').addEventListener('click', () => closeDrawer('settings-drawer'));
+
+    // Info Items
+    document.getElementById('rate-app-btn').addEventListener('click', rateApp);
+    document.getElementById('copy-email-btn').addEventListener('click', copyEmail);
+
+    // Privacy & Terms Modals
+    document.getElementById('privacy-btn').addEventListener('click', () => { closeDrawer('info-drawer'); setTimeout(() => openModal('privacy-modal'), 200); });
+    document.getElementById('terms-btn').addEventListener('click', () => { closeDrawer('info-drawer'); setTimeout(() => openModal('terms-modal'), 200); });
+    document.getElementById('privacy-close').addEventListener('click', () => closeModal('privacy-modal'));
+    document.getElementById('terms-close').addEventListener('click', () => closeModal('terms-modal'));
+    document.getElementById('privacy-modal').addEventListener('click', (e) => { if (e.target.id === 'privacy-modal') closeModal('privacy-modal'); });
+    document.getElementById('terms-modal').addEventListener('click', (e) => { if (e.target.id === 'terms-modal') closeModal('terms-modal'); });
+
+    // Categories Modal
+    document.getElementById('all-categories-btn').addEventListener('click', () => { renderCategoriesModal(); openModal('categories-modal'); });
+    document.getElementById('modal-close').addEventListener('click', () => closeModal('categories-modal'));
+    document.getElementById('categories-modal').addEventListener('click', (e) => { if (e.target.id === 'categories-modal') closeModal('categories-modal'); });
+
+    // Favorites Filter
+    document.getElementById('favorites-filter-btn').addEventListener('click', function() {
+        document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+        this.classList.add('active');
+        currentFilter = 'favorites';
+        currentDisplayedCount = 0;
+        filterAndDisplayProducts();
+    });
+
+    // Sort
+    document.getElementById('sort-select').addEventListener('change', handleSortChange);
+
+    // Clear Favorites
+    document.getElementById('clear-all-favorites').addEventListener('click', () => openModal('confirmation-modal'));
+    document.getElementById('confirmation-close').addEventListener('click', () => closeModal('confirmation-modal'));
+    document.getElementById('cancel-clear').addEventListener('click', () => closeModal('confirmation-modal'));
+    document.getElementById('confirm-clear').addEventListener('click', clearAllFavorites);
+    document.getElementById('confirmation-modal').addEventListener('click', (e) => { if (e.target.id === 'confirmation-modal') closeModal('confirmation-modal'); });
+
+    // Language & Theme
+    document.getElementById('language-select').addEventListener('change', (e) => changeLanguage(e.target.value));
+    document.getElementById('theme-toggle').addEventListener('change', toggleTheme);
+
+    // Open in Media Toggle
+    document.getElementById('open-in-media-toggle').addEventListener('change', (e) => {
+        openInMedia = e.target.checked;
+        localStorage.setItem('openInMedia', openInMedia);
+        if (openInMedia) sendToApp("webview_acik");
+        else sendToApp("webview_kapali");
+    });
+
+    // ESC Key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            ['categories-modal', 'confirmation-modal', 'privacy-modal', 'terms-modal'].forEach(id => { const m = document.getElementById(id); if (m && m.classList.contains('show')) closeModal(id); });
+            ['info-drawer', 'settings-drawer'].forEach(id => { const d = document.getElementById(id); if (d && d.classList.contains('show')) closeDrawer(id); });
+        }
+    });
+
+    window.addEventListener('scroll', handleScroll);
+
     loadExcelFile();
 });
 </script>
