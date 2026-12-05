@@ -679,7 +679,7 @@ function copyTextSafe(text, okMsg){ if(navigator.clipboard && navigator.clipboar
 function fallbackCopy(text, okMsg){ try{ var ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.focus(); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); showToast(okMsg); }catch(e){ showToast(t('copyFailed')); } }
 function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
-/* 🔌 KODULAR BRIDGE — INFINITE LOOP KORUMASI */
+/* 🔌 KODULAR BRIDGE — Productora ile BİREBİR AYNI */
 var bridgeCooldown = false;
 function sendToApp(value){
 if(bridgeCooldown) return;
@@ -784,7 +784,7 @@ var rm=card.querySelector('.remove-favorite-btn'); if(rm) rm.addEventListener('c
 return card;
 }
 
-/* 🔗 LINK OPEN — Productora ile BİREBİR AYNI */
+/* 🔗 LINK OPEN — Productora ile BİREBİR AYNI (intent:// KALDIRILDI) */
 function openProductLink(url){
 if(!url || url==='#') return;
 if(openInApp){
