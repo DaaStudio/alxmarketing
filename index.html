@@ -144,239 +144,222 @@ header{background:var(--header-bg);color:#fff;padding:8px 0;box-shadow:var(--sha
 </style>
 </head>
 <body>
-
 <div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toast-message"></span></div>
-
 <header>
-  <div class="container">
-    <div class="header-content">
-      <div class="logo-container">
-        <img src="https://i.hizliresim.com/kyoizyx.jpg" alt="Budget Buddy" class="logo">
-      </div>
-      <div class="header-actions">
-        <div class="search-bar">
-          <input type="text" id="search-input" placeholder="Search products..." data-translate="searchPlaceholder" onkeydown="if(event.key==='Enter'){performSearch();}">
-          <button onclick="performSearch()"><i class="fas fa-search"></i></button>
-        </div>
-        <button class="header-icon-btn" onclick="openModal('info-modal')" title="Info"><i class="fas fa-info"></i></button>
-        <button class="header-icon-btn" onclick="openModal('settings-modal')" title="Settings"><i class="fas fa-cog"></i></button>
-      </div>
-    </div>
-  </div>
-</header>
-
-<section class="hero">
-  <div class="container">
-    <h1 data-translate="heroTitle">Best Discounts</h1>
-    <p data-translate="heroSubtitle">Discover the most popular products with daily discount codes!</p>
-  </div>
-</section>
-
 <div class="container">
-  <div class="status-info" id="status-info">
-    <h3><i class="fas fa-sync-alt fa-spin"></i> <span data-translate="loadingProducts">Loading</span>...</h3>
-    <p data-translate="loadingDescription">Products preparing...</p>
-  </div>
-
-  <div class="home-page-btn-container" id="home-page-btn-container">
-    <a href="https://s.click.aliexpress.com/e/_c40uRQID" target="_blank" class="home-page-btn">
-      <i class="fas fa-home"></i> <span data-translate="homePage">Home Page (Smart Links)</span>
-    </a>
-  </div>
-
-  <div id="main-content" style="display:none;">
-    <div class="categories" id="categories">
-      <button class="category-btn active" id="all-categories-btn" onclick="openCategoriesModal()">
-        <i class="fas fa-th-large"></i>
-        <span id="current-category-label" data-translate="allCategories">All Categories</span>
-        (<span id="all-categories-count">0</span>)
-      </button>
-      <button class="category-btn" id="favorites-filter-btn" onclick="showFavorites()">
-        <i class="fas fa-heart"></i>
-        <span data-translate="filterFavorites">Favorites</span>
-        (<span id="favorites-count-badge">0</span>)
-      </button>
-      <select class="sort-select" id="sort-select" onchange="handleSortChange(this)">
-        <option value="default" data-translate="sortDefault">Sort</option>
-        <option value="price-low" data-translate="sortPriceLow">Price ↑</option>
-        <option value="price-high" data-translate="sortPriceHigh">Price ↓</option>
-        <option value="discount" data-translate="sortDiscount">Discount</option>
-        <option value="rating" data-translate="sortRating">Rating</option>
-      </select>
-    </div>
-
-    <div class="favorites-management" id="favorites-management">
-      <div id="favorites-count">Total 0 favorite products</div>
-      <button class="clear-favorites-btn" onclick="openModal('confirmation-modal')" data-translate="clearAllFavorites">Clear All Favorites</button>
-    </div>
-
-    <div id="products" class="products-grid"></div>
-
-    <div class="loading" id="loading-indicator">
-      <div class="loading-spinner"></div>
-      <p data-translate="loadingMore">Loading more products...</p>
-    </div>
-
-    <div class="end-of-results" id="end-of-results">
-      <i class="fas fa-flag-checkered"></i>
-      <h3 data-translate="endOfResultsTitle">You've viewed all products!</h3>
-      <p data-translate="endOfResultsDescription">Try a different category or filter for more results.</p>
-    </div>
-
-    <div class="no-favorites" id="no-favorites">
-      <i class="far fa-heart"></i>
-      <h3 data-translate="noFavoritesTitle">You don't have any favorite products yet</h3>
-      <p data-translate="noFavoritesDescription">Click the heart icon next to products you like.</p>
-    </div>
-  </div>
+<div class="header-content">
+<div class="logo-container">
+<img src="https://i.hizliresim.com/kyoizyx.jpg" alt="Budget Buddy" class="logo">
 </div>
-
+<div class="header-actions">
+<div class="search-bar">
+<input type="text" id="search-input" placeholder="Search products..." data-translate="searchPlaceholder" onkeydown="if(event.key==='Enter'){performSearch();}">
+<button onclick="performSearch()"><i class="fas fa-search"></i></button>
+</div>
+<button class="header-icon-btn" onclick="openModal('info-modal')" title="Info"><i class="fas fa-info"></i></button>
+<button class="header-icon-btn" onclick="openModal('settings-modal')" title="Settings"><i class="fas fa-cog"></i></button>
+</div>
+</div>
+</div>
+</header>
+<section class="hero">
+<div class="container">
+<h1 data-translate="heroTitle">Best Discounts</h1>
+<p data-translate="heroSubtitle">Discover the most popular products with daily discount codes!</p>
+</div>
+</section>
+<div class="container">
+<div class="status-info" id="status-info">
+<h3><i class="fas fa-sync-alt fa-spin"></i> <span data-translate="loadingProducts">Loading</span>...</h3>
+<p data-translate="loadingDescription">Products preparing...</p>
+</div>
+<div class="home-page-btn-container" id="home-page-btn-container">
+<a href="https://s.click.aliexpress.com/e/_c40uRQID" target="_blank" class="home-page-btn">
+<i class="fas fa-home"></i> <span data-translate="homePage">Home Page (Smart Links)</span>
+</a>
+</div>
+<div id="main-content" style="display:none;">
+<div class="categories" id="categories">
+<button class="category-btn active" id="all-categories-btn" onclick="openCategoriesModal()">
+<i class="fas fa-th-large"></i>
+<span id="current-category-label" data-translate="allCategories">All Categories</span>
+(<span id="all-categories-count">0</span>)
+</button>
+<button class="category-btn" id="favorites-filter-btn" onclick="showFavorites()">
+<i class="fas fa-heart"></i>
+<span data-translate="filterFavorites">Favorites</span>
+(<span id="favorites-count-badge">0</span>)
+</button>
+<select class="sort-select" id="sort-select" onchange="handleSortChange(this)">
+<option value="default" data-translate="sortDefault">Sort</option>
+<option value="price-low" data-translate="sortPriceLow">Price ↑</option>
+<option value="price-high" data-translate="sortPriceHigh">Price ↓</option>
+<option value="discount" data-translate="sortDiscount">Discount</option>
+<option value="rating" data-translate="sortRating">Rating</option>
+</select>
+</div>
+<div class="favorites-management" id="favorites-management">
+<div id="favorites-count">Total 0 favorite products</div>
+<button class="clear-favorites-btn" onclick="openModal('confirmation-modal')" data-translate="clearAllFavorites">Clear All Favorites</button>
+</div>
+<div id="products" class="products-grid"></div>
+<div class="loading" id="loading-indicator">
+<div class="loading-spinner"></div>
+<p data-translate="loadingMore">Loading more products...</p>
+</div>
+<div class="end-of-results" id="end-of-results">
+<i class="fas fa-flag-checkered"></i>
+<h3 data-translate="endOfResultsTitle">You've viewed all products!</h3>
+<p data-translate="endOfResultsDescription">Try a different category or filter for more results.</p>
+</div>
+<div class="no-favorites" id="no-favorites">
+<i class="far fa-heart"></i>
+<h3 data-translate="noFavoritesTitle">You don't have any favorite products yet</h3>
+<p data-translate="noFavoritesDescription">Click the heart icon next to products you like.</p>
+</div>
+</div>
+</div>
 <!-- INFO MODAL -->
 <div class="modal-overlay" id="info-modal" onclick="if(event.target===this)closeModal('info-modal')">
-  <div class="modal-content">
-    <div class="modal-header">
-      <h3 class="modal-title"><i class="fas fa-info-circle"></i> <span data-translate="infoTitle">Information</span></h3>
-      <button class="modal-close" onclick="closeModal('info-modal')"><i class="fas fa-times"></i></button>
-    </div>
-    <div class="modal-body padded">
-      <div class="info-section">
-        <div class="info-section-title"><i class="fas fa-bullseye"></i> <span data-translate="appPurpose">App Purpose</span></div>
-        <p style="font-size:.78rem;line-height:1.5" data-translate="appPurposeText">Budget Buddy Shop helps you discover the best products with daily discount codes and deals.</p>
-      </div>
-      <div class="important-notice">
-        <div class="important-notice-title"><i class="fas fa-exclamation-triangle"></i> <span data-translate="importantNotice">Important</span></div>
-        <p class="important-notice-text" data-translate="importantNoticeText">Always keep the app updated. Deals and links are updated regularly.</p>
-      </div>
-      <div class="info-item" onclick="rateApp()">
-        <div class="info-item-left"><i class="fas fa-star"></i> <span data-translate="rateApp">Rate App</span></div>
-        <div class="info-item-right"><i class="fas fa-chevron-right"></i></div>
-      </div>
-      <div style="margin-bottom:12px">
-        <div style="font-size:.75rem;color:var(--gray);margin-bottom:4px" data-translate="contact">Contact</div>
-        <div class="email-row">
-          <a href="mailto:daastudio42@gmail.com" class="email-text">daastudio42@gmail.com</a>
-          <button class="copy-email-btn" onclick="copyEmail(event)"><i class="fas fa-copy"></i></button>
-        </div>
-      </div>
-      <div class="info-item" onclick="closeModal('info-modal');openModal('privacy-modal')">
-        <div class="info-item-left"><i class="fas fa-shield-alt"></i> <span data-translate="privacyPolicy">Privacy Policy</span></div>
-        <div class="info-item-right"><i class="fas fa-chevron-right"></i></div>
-      </div>
-      <div class="info-item" onclick="closeModal('info-modal');openModal('terms-modal')">
-        <div class="info-item-left"><i class="fas fa-file-contract"></i> <span data-translate="termsAndConditions">Terms &amp; Conditions</span></div>
-        <div class="info-item-right"><i class="fas fa-chevron-right"></i></div>
-      </div>
-      <div style="text-align:center;padding:14px 8px;font-size:.7rem;color:var(--gray)">
-        <div>Budget Buddy Shop</div><div>v1.0.0 · © 2026 DaaStudio</div>
-      </div>
-    </div>
-  </div>
+<div class="modal-content">
+<div class="modal-header">
+<h3 class="modal-title"><i class="fas fa-info-circle"></i> <span data-translate="infoTitle">Information</span></h3>
+<button class="modal-close" onclick="closeModal('info-modal')"><i class="fas fa-times"></i></button>
 </div>
-
+<div class="modal-body padded">
+<div class="info-section">
+<div class="info-section-title"><i class="fas fa-bullseye"></i> <span data-translate="appPurpose">App Purpose</span></div>
+<p style="font-size:.78rem;line-height:1.5" data-translate="appPurposeText">Budget Buddy Shop helps you discover the best products with daily discount codes and deals.</p>
+</div>
+<div class="important-notice">
+<div class="important-notice-title"><i class="fas fa-exclamation-triangle"></i> <span data-translate="importantNotice">Important</span></div>
+<p class="important-notice-text" data-translate="importantNoticeText">Always keep the app updated. Deals and links are updated regularly.</p>
+</div>
+<div class="info-item" onclick="rateApp()">
+<div class="info-item-left"><i class="fas fa-star"></i> <span data-translate="rateApp">Rate App</span></div>
+<div class="info-item-right"><i class="fas fa-chevron-right"></i></div>
+</div>
+<div style="margin-bottom:12px">
+<div style="font-size:.75rem;color:var(--gray);margin-bottom:4px" data-translate="contact">Contact</div>
+<div class="email-row">
+<a href="mailto:daastudio42@gmail.com" class="email-text">daastudio42@gmail.com</a>
+<button class="copy-email-btn" onclick="copyEmail(event)"><i class="fas fa-copy"></i></button>
+</div>
+</div>
+<div class="info-item" onclick="closeModal('info-modal');openModal('privacy-modal')">
+<div class="info-item-left"><i class="fas fa-shield-alt"></i> <span data-translate="privacyPolicy">Privacy Policy</span></div>
+<div class="info-item-right"><i class="fas fa-chevron-right"></i></div>
+</div>
+<div class="info-item" onclick="closeModal('info-modal');openModal('terms-modal')">
+<div class="info-item-left"><i class="fas fa-file-contract"></i> <span data-translate="termsAndConditions">Terms &amp; Conditions</span></div>
+<div class="info-item-right"><i class="fas fa-chevron-right"></i></div>
+</div>
+<div style="text-align:center;padding:14px 8px;font-size:.7rem;color:var(--gray)">
+<div>Budget Buddy Shop</div><div>v1.0.0 · © 2026 DaaStudio</div>
+</div>
+</div>
+</div>
+</div>
 <!-- SETTINGS MODAL -->
 <div class="modal-overlay" id="settings-modal" onclick="if(event.target===this)closeModal('settings-modal')">
-  <div class="modal-content">
-    <div class="modal-header">
-      <h3 class="modal-title"><i class="fas fa-cog"></i> <span data-translate="settingsTitle">Settings</span></h3>
-      <button class="modal-close" onclick="closeModal('settings-modal')"><i class="fas fa-times"></i></button>
-    </div>
-    <div class="modal-body padded">
-      <div class="settings-item">
-        <div class="settings-item-label"><i class="fas fa-globe"></i> <span data-translate="language">Language</span></div>
-        <select class="language-select" id="language-select" onchange="changeLanguage(this.value)">
-          <option value="en">🇺🇸 English</option>
-          <option value="tr">🇹🇷 Türkçe</option>
-          <option value="es">🇪🇸 Español</option>
-          <option value="fr">🇫🇷 Français</option>
-          <option value="de">🇩🇪 Deutsch</option>
-          <option value="ru">🇷🇺 Русский</option>
-          <option value="ar">🇸🇦 العربية</option>
-          <option value="zh">🇨🇳 中文</option>
-          <option value="ja">🇯🇵 日本語</option>
-        </select>
-      </div>
-      <div class="settings-item">
-        <div class="settings-item-label">
-          <i class="fas fa-moon" id="theme-icon"></i>
-          <span id="theme-label">Dark Mode</span>
-        </div>
-        <label class="toggle-switch">
-          <input type="checkbox" id="theme-toggle" onchange="handleThemeToggle(this)">
-          <span class="toggle-slider"></span>
-        </label>
-      </div>
-      <div class="settings-item">
-        <div class="settings-item-label">
-          <i class="fas fa-play-circle" id="openmode-icon"></i>
-          <div>
-            <div id="open-mode-label">Open in Media</div>
-            <div style="font-size:.65rem;color:var(--gray);font-weight:400" id="open-mode-desc">Open links in external media/browser apps</div>
-          </div>
-        </div>
-        <label class="toggle-switch">
-          <input type="checkbox" id="open-in-media-toggle" onchange="handleOpenModeToggle(this)" checked>
-          <span class="toggle-slider"></span>
-        </label>
-      </div>
-    </div>
-  </div>
+<div class="modal-content">
+<div class="modal-header">
+<h3 class="modal-title"><i class="fas fa-cog"></i> <span data-translate="settingsTitle">Settings</span></h3>
+<button class="modal-close" onclick="closeModal('settings-modal')"><i class="fas fa-times"></i></button>
 </div>
-
+<div class="modal-body padded">
+<div class="settings-item">
+<div class="settings-item-label"><i class="fas fa-globe"></i> <span data-translate="language">Language</span></div>
+<select class="language-select" id="language-select" onchange="changeLanguage(this.value)">
+<option value="en">🇺🇸 English</option>
+<option value="tr">🇹🇷 Türkçe</option>
+<option value="es">🇪🇸 Español</option>
+<option value="fr">🇫🇷 Français</option>
+<option value="de">🇩🇪 Deutsch</option>
+<option value="ru">🇷🇺 Русский</option>
+<option value="ar">🇸🇦 العربية</option>
+<option value="zh">🇨🇳 中文</option>
+<option value="ja">🇯🇵 日本語</option>
+</select>
+</div>
+<div class="settings-item">
+<div class="settings-item-label">
+<i class="fas fa-moon" id="theme-icon"></i>
+<span id="theme-label">Dark Mode</span>
+</div>
+<label class="toggle-switch">
+<input type="checkbox" id="theme-toggle" onchange="handleThemeToggle(this)">
+<span class="toggle-slider"></span>
+</label>
+</div>
+<!-- OPEN IN APP / MEDIA SWITCH (Productora ile aynı mantık) -->
+<div class="settings-item">
+<div class="settings-item-label">
+<i class="fas fa-play-circle" id="openmode-icon"></i>
+<div>
+<div id="open-mode-label">Open in Media</div>
+<div style="font-size:.65rem;color:var(--gray);font-weight:400" id="open-mode-desc">Open links in external media/browser apps</div>
+</div>
+</div>
+<label class="toggle-switch">
+<input type="checkbox" id="open-in-app-toggle" onchange="handleOpenModeToggle(this)">
+<span class="toggle-slider"></span>
+</label>
+</div>
+</div>
+</div>
+</div>
 <!-- CATEGORIES MODAL -->
 <div class="modal-overlay" id="categories-modal" onclick="if(event.target===this)closeModal('categories-modal')">
-  <div class="modal-content">
-    <div class="modal-header">
-      <h3 class="modal-title"><i class="fas fa-th-large"></i> <span data-translate="allCategoriesModal">All Categories</span></h3>
-      <button class="modal-close" onclick="closeModal('categories-modal')"><i class="fas fa-times"></i></button>
-    </div>
-    <div class="modal-body">
-      <ul class="categories-modal-list" id="categories-modal-list"></ul>
-    </div>
-  </div>
+<div class="modal-content">
+<div class="modal-header">
+<h3 class="modal-title"><i class="fas fa-th-large"></i> <span data-translate="allCategoriesModal">All Categories</span></h3>
+<button class="modal-close" onclick="closeModal('categories-modal')"><i class="fas fa-times"></i></button>
 </div>
-
+<div class="modal-body">
+<ul class="categories-modal-list" id="categories-modal-list"></ul>
+</div>
+</div>
+</div>
 <!-- CONFIRMATION MODAL -->
 <div class="modal-overlay" id="confirmation-modal" onclick="if(event.target===this)closeModal('confirmation-modal')">
-  <div class="modal-content confirmation-content">
-    <div class="modal-header">
-      <h3 class="modal-title"><i class="fas fa-exclamation-triangle"></i> <span data-translate="confirmationTitle">Are you sure?</span></h3>
-      <button class="modal-close" onclick="closeModal('confirmation-modal')"><i class="fas fa-times"></i></button>
-    </div>
-    <div class="confirmation-body">
-      <p class="confirmation-message" data-translate="confirmationMessage">Are you sure you want to clear all your favorite products?</p>
-      <div class="confirmation-actions">
-        <button class="cancel-btn" onclick="closeModal('confirmation-modal')" data-translate="cancelButton">No</button>
-        <button class="confirm-btn" onclick="clearAllFavorites()" data-translate="confirmButton">Yes</button>
-      </div>
-    </div>
-  </div>
+<div class="modal-content confirmation-content">
+<div class="modal-header">
+<h3 class="modal-title"><i class="fas fa-exclamation-triangle"></i> <span data-translate="confirmationTitle">Are you sure?</span></h3>
+<button class="modal-close" onclick="closeModal('confirmation-modal')"><i class="fas fa-times"></i></button>
 </div>
-
+<div class="confirmation-body">
+<p class="confirmation-message" data-translate="confirmationMessage">Are you sure you want to clear all your favorite products?</p>
+<div class="confirmation-actions">
+<button class="cancel-btn" onclick="closeModal('confirmation-modal')" data-translate="cancelButton">No</button>
+<button class="confirm-btn" onclick="clearAllFavorites()" data-translate="confirmButton">Yes</button>
+</div>
+</div>
+</div>
+</div>
 <!-- PRIVACY MODAL -->
 <div class="modal-overlay" id="privacy-modal" onclick="if(event.target===this)closeModal('privacy-modal')">
-  <div class="modal-content">
-    <div class="modal-header">
-      <h3 class="modal-title"><i class="fas fa-shield-alt"></i> <span data-translate="privacyPolicy">Privacy Policy</span></h3>
-      <button class="modal-close" onclick="closeModal('privacy-modal')"><i class="fas fa-times"></i></button>
-    </div>
-    <div class="modal-body padded"><div class="text-modal-content" id="privacy-content"></div></div>
-  </div>
+<div class="modal-content">
+<div class="modal-header">
+<h3 class="modal-title"><i class="fas fa-shield-alt"></i> <span data-translate="privacyPolicy">Privacy Policy</span></h3>
+<button class="modal-close" onclick="closeModal('privacy-modal')"><i class="fas fa-times"></i></button>
 </div>
-
+<div class="modal-body padded"><div class="text-modal-content" id="privacy-content"></div></div>
+</div>
+</div>
 <!-- TERMS MODAL -->
 <div class="modal-overlay" id="terms-modal" onclick="if(event.target===this)closeModal('terms-modal')">
-  <div class="modal-content">
-    <div class="modal-header">
-      <h3 class="modal-title"><i class="fas fa-file-contract"></i> <span data-translate="termsAndConditions">Terms &amp; Conditions</span></h3>
-      <button class="modal-close" onclick="closeModal('terms-modal')"><i class="fas fa-times"></i></button>
-    </div>
-    <div class="modal-body padded"><div class="text-modal-content" id="terms-content"></div></div>
-  </div>
+<div class="modal-content">
+<div class="modal-header">
+<h3 class="modal-title"><i class="fas fa-file-contract"></i> <span data-translate="termsAndConditions">Terms &amp; Conditions</span></h3>
+<button class="modal-close" onclick="closeModal('terms-modal')"><i class="fas fa-times"></i></button>
 </div>
-
+<div class="modal-body padded"><div class="text-modal-content" id="terms-content"></div></div>
+</div>
+</div>
 <script>
 /* ============================================================
-   TRANSLATIONS — 9 LANGUAGES / FULL LEGAL TEXTS
+TRANSLATIONS — 9 LANGUAGES / FULL LEGAL TEXTS
 ============================================================ */
 var translations = {
 en:{
@@ -587,15 +570,13 @@ privacyContent:"<h3>プライバシーポリシー</h3><p>最終更新：2025-12
 termsContent:"<h3>利用規約</h3><p>最終更新：2025-12-20</p><p>本アプリをダウンロードまたは使用すると、これらの規約が自動的に適用されます。使用前に必ず注意深くお読みください。Budget Buddy Shop アプリの作成者および製作者は、いかなる責任や損害についても責任を負いません。すべての責任は利用者に帰属します。本アプリ、その一部、または当社の商標を任何の方法で複製・改変することは禁止されています。ソースコードの抽出を試みること、他言語へ翻訳すること、派生版を作成することも禁止されます。本アプリ自体、および関連するすべての商標、著作権、データベース権、その他の知的財産権は、引き続き [開発者/会社名] に帰属します。</p><p>[開発者/会社名] は本アプリをできる限り有用かつ効率的にすることに努めています。そのため、当社はいつでも、いかなる理由でも本アプリを変更し、またはそのサービスに課金する権利を留保します。お客様が何に対価を支払うのかを明確に説明することなく、本アプリやそのサービスに課金することは決してありません。</p><p>Budget Buddy Shop アプリは、本サービスを提供するため、お客様が提供した個人データを保存・処理します。端末とアプリへのアクセスを安全に保つことはお客様の責任です。したがって、端末の公式 OS が課すソフトウェアの制限を取り除く行為である jailbreak や root を行わないことをお勧めします。これにより端末がマルウェア/ウイルス/悪意あるプログラムに脆弱になり、セキュリティ機能が損なわれ、Budget Buddy Shop アプリが正常に動作しない、あるいは全く動作しなくなる可能性があります。</p><p>本アプリは独自の利用規約を定める第三者サービスを利用しています。利用している第三者サービス提供者の利用規約へのリンク：</p><ul><li>Google Play Services</li><li>AdMob</li><li>Google Analytics for Firebase</li><li>Firebase Crashlytics</li></ul><p>[開発者/会社名] が責任を負わない事項があることをご承知ください。本アプリの一部機能は有効なインターネット接続を必要とします。接続は Wi-Fi または mobile network provider によるものですが、Wi-Fi にアクセスできずデータ残量もない場合に本アプリが完全に機能しないことについて、[開発者/会社名] は責任を負いません。</p><p>Wi-Fi のない場所で本アプリを使用する場合、携帯キャリアとの契約条件が引き続き適用されることにご注意ください。その結果、本アプリへのアクセス中の接続データ料金やその他の第三者料金 carrier から請求される場合があります。本アプリを使用することで、データローミングをオフにせずに居住地域外で利用した場合のローミングデータ料金も含め、かかる料金についての責任をお客様が負うことに同意します。利用端末の料金支払者でない場合、当社は支払者から許可を得ているものとみなします。</p><p>同様に、[開発者/会社名] はお客様のアプリ使用方法について常に責任を負えるわけではありません。端末の充電を維持する必要があります。電池が切れて起動できず本サービスを利用できない場合、当社は責任を負いません。</p><p>お客様のアプリ利用に関する [開発者/会社名] の責任については、当社は常に最新かつ正確であるよう努めているものの、お客様に提供するために第三者から情報提供を受けている点をご留意ください。本アプリのこの機能に全面的に依存した結果として生じる直接的または間接的な損失について、[開発者/会社名] は一切の責任を負いません。</p><p>当社はいつか本アプリを更新する可能性があります。本アプリは現在 Android で提供されています。システム要件（および提供を拡大すると決定した追加システムの要件）は変更される場合があり、利用を続けるには更新をダウンロードする必要があります。[開発者/会社名] は、常にお客様に関連するよう、また端末にインストールされた Android バージョンで動作するよう本アプリを更新し続けると約束するものではありません。ただし、お客様は提供された更新を常に受け入れることを約束します。当社は本アプリの提供を停止し、終了通知を行うことなくいつでも利用を終了させる場合もあります。特に通知しない限り、終了時には（a）本規約で付与された権利およびライセンスは終了し、（b）お客様は本アプリの使用を停止し、（必要であれば）端末から削除しなければなりません。</p><h3>本利用規約の変更</h3><p>当社は本利用規約を随時更新する場合があります。そのため本ページを定期的に確認することをお勧めします。変更がある場合は本ページに新しい利用規約を掲載してお知らせします。本規約は 2025-12-20 より有効です。</p><h3>お問い合わせ</h3><p>本利用規約に関するご質問やご提案は、daastudio42@gmail.com までお気軽にご連絡ください。</p>"
 }
 };
-
 /* ============================================================
-   STATE
+STATE
 ============================================================ */
 var EXCEL_FILE_URL = './data55.xls';
 var APP_PACKAGE = 'com.DaaStudio.BudgetBuddyShop';
 var CONTACT_EMAIL = 'daastudio42@gmail.com';
 var PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=' + APP_PACKAGE;
-
 var allProducts = [];
 var filteredProducts = [];
 var currentDisplayedCount = 0;
@@ -606,16 +587,19 @@ var currentSort = 'default';
 var isLoading = false;
 var categoryListCache = [];
 var imgCounter = 0;
-
 var favorites = [];
 try { favorites = JSON.parse(localStorage.getItem('favorites')) || []; } catch(e){ favorites = []; }
 var currentLanguage = localStorage.getItem('language') || 'en';
 if(!translations[currentLanguage]) currentLanguage = 'en';
 var currentTheme = localStorage.getItem('theme') || 'dark';
-var openInMedia = localStorage.getItem('openInMedia') !== 'false';
-
+/* ============================================================
+🔌 OPEN IN APP / MEDIA — Productora ile AYNI MANTIK
+Varsayılan: KAPALI (false) = Open in Media (dış tarayıcı)
+AÇIK (true)  = Open in App  (Kodular'a URL gönderilir)
+Durum localStorage'da 'openInApp' anahtarıyla saklanır
+============================================================ */
+var openInApp = localStorage.getItem('openInApp') === 'true';
 var CATEGORY_ORDER = ['all','Automotive & Motorcycle','Beauty & Health','Phones & Telecommunications','Home Improvement & Lighting','Jewelry, Watches & Accessories','Womens Clothing','Electronics','Mens Clothing','Home & Garden','Toys & Games','Luggage, Bags & Shoes','Furniture','Computer, Office & Education','Hair Extensions & Wigs','Sports & Entertainment','Baby & Maternity','Plus Sized Clothing','Pet Supplies','__OTHER__'];
-
 var categoryKeywords = {
 'Automotive & Motorcycle':['car','auto','motorcycle','bike','tire','wheel','engine','brake','headlight','helmet','oil','dash cam','alarm'],
 'Beauty & Health':['makeup','skincare','beauty','cream','serum','lipstick','shampoo','perfume','vitamin','massager','brush'],
@@ -636,668 +620,641 @@ var categoryKeywords = {
 'Plus Sized Clothing':['plus size','curvy','full figured'],
 'Pet Supplies':['pet','dog','cat','puppy','kitten','leash','collar','pet bed','pet food']
 };
-
 /* ============================================================
-   HELPERS
+HELPERS
 ============================================================ */
 function $(id){ return document.getElementById(id); }
 function t(key){
-  var L = translations[currentLanguage] || translations.en;
-  if(L[key] !== undefined) return L[key];
-  if(translations.en[key] !== undefined) return translations.en[key];
-  return key;
+var L = translations[currentLanguage] || translations.en;
+if(L[key] !== undefined) return L[key];
+if(translations.en[key] !== undefined) return translations.en[key];
+return key;
 }
 function shuffleArray(a){
-  var arr = a.slice();
-  for(var i=arr.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var tmp=arr[i]; arr[i]=arr[j]; arr[j]=tmp; }
-  return arr;
+var arr = a.slice();
+for(var i=arr.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var tmp=arr[i]; arr[i]=arr[j]; arr[j]=tmp; }
+return arr;
 }
 function showToast(msg){
-  var el=$('toast'), m=$('toast-message');
-  if(!el||!m) return;
-  m.textContent=msg; el.classList.add('show');
-  setTimeout(function(){ el.classList.remove('show'); },2600);
+var el=$('toast'), m=$('toast-message');
+if(!el||!m) return;
+m.textContent=msg; el.classList.add('show');
+setTimeout(function(){ el.classList.remove('show'); },2600);
 }
-
 /* ============================================================
-   🖼️ IMAGE URL CLEANING & ENCODING
+🖼️ IMAGE URL CLEANING & ENCODING
 ============================================================ */
 function cleanImageUrl(url){
-  if(!url) return '';
-  return String(url)
-    .trim()                                          // baş/son boşluk
-    .replace(/^[\u200B-\u200D\uFEFF\u00A0]+/, '')    // görünmez karakterler (BOM, NBSP, zero-width)
-    .replace(/[\u200B-\u200D\uFEFF\u00A0]+$/, '')
-    .replace(/[\r\n\t]+/g, '')                       // yeni satır / tab
-    .replace(/\s+/g, '');                            // tüm boşluklar
+if(!url) return '';
+return String(url)
+.trim()                                          // baş/son boşluk
+.replace(/^[\u200B-\u200D\uFEFF\u00A0]+/, '')    // görünmez karakterler (BOM, NBSP, zero-width)
+.replace(/[\u200B-\u200D\uFEFF\u00A0]+$/, '')
+.replace(/[\r\n\t]+/g, '')                       // yeni satır / tab
+.replace(/\s+/g, '');                            // tüm boşluklar
 }
-
 function safeImageUrl(url){
-  var clean = cleanImageUrl(url);
-  if(!clean) return '';
-  if(clean.toLowerCase()==='null' || clean.toLowerCase()==='undefined' || clean.toLowerCase()==='nan') return '';
-  if(clean.indexOf('http://')!==0 && clean.indexOf('https://')!==0 && clean.indexOf('data:image')!==0) return '';
-  try {
-    var u = new URL(clean);
-    return u.toString();
-  } catch(e) {
-    try { return encodeURI(clean); }
-    catch(err) { return ''; }
-  }
+var clean = cleanImageUrl(url);
+if(!clean) return '';
+if(clean.toLowerCase()==='null' || clean.toLowerCase()==='undefined' || clean.toLowerCase()==='nan') return '';
+if(clean.indexOf('http://')!==0 && clean.indexOf('https://')!==0 && clean.indexOf('data:image')!==0) return '';
+try {
+var u = new URL(clean);
+return u.toString();
+} catch(e) {
+try { return encodeURI(clean); }
+catch(err) { return ''; }
 }
-
+}
 function hasValidImageUrl(p){
-  if(!p || !p.image) return false;
-  return safeImageUrl(p.image) !== '';
+if(!p || !p.image) return false;
+return safeImageUrl(p.image) !== '';
 }
-
 /* ============================================================
-   🔄 IMAGE LOADING WITH RETRY (2 retry = toplam 3 deneme)
+🔄 IMAGE LOADING WITH RETRY (2 retry = toplam 3 deneme)
 ============================================================ */
 function loadImageWithRetry(img, url, loader, retryCount, product){
-  if(!url){
-    if(loader) loader.style.display='flex';
-    return;
-  }
-  var separator = url.indexOf('?')>-1 ? '&' : '?';
-  var finalUrl = url + separator + '_r=' + retryCount + '&_t=' + Date.now();
-  
-  img.onload = function(){
-    img.classList.remove('hidden');
-    if(loader) loader.style.display='none';
-  };
-  
-  img.onerror = function(){
-    if(retryCount < 2){
-      // Retry - loader'da "tekrar deneniyor" yaz
-      if(loader){
-        var txt = loader.querySelector('.image-loader-text');
-        if(txt) txt.textContent = t('imageRetry') + ' (' + (retryCount+1) + '/2)';
-        loader.style.display='flex';
-      }
-      setTimeout(function(){
-        loadImageWithRetry(img, url, loader, retryCount + 1, product);
-      }, 800);
-    } else {
-      // Tüm denemeler başarısız - sonsuz spinner
-      img.classList.add('hidden');
-      if(loader){
-        var txt = loader.querySelector('.image-loader-text');
-        if(txt) txt.textContent = t('imageLoading');
-        loader.style.display='flex';
-      }
-      if(product) product._imgFailed = true;
-    }
-  };
-  
-  img.src = finalUrl;
+if(!url){
+if(loader) loader.style.display='flex';
+return;
 }
-
+var separator = url.indexOf('?')>-1 ? '&' : '?';
+var finalUrl = url + separator + '_r=' + retryCount + '&_t=' + Date.now();
+img.onload = function(){
+img.classList.remove('hidden');
+if(loader) loader.style.display='none';
+};
+img.onerror = function(){
+if(retryCount < 2){
+// Retry - loader'da "tekrar deneniyor" yaz
+if(loader){
+var txt = loader.querySelector('.image-loader-text');
+if(txt) txt.textContent = t('imageRetry') + ' (' + (retryCount+1) + '/2)';
+loader.style.display='flex';
+}
+setTimeout(function(){
+loadImageWithRetry(img, url, loader, retryCount + 1, product);
+}, 800);
+} else {
+// Tüm denemeler başarısız - sonsuz spinner
+img.classList.add('hidden');
+if(loader){
+var txt = loader.querySelector('.image-loader-text');
+if(txt) txt.textContent = t('imageLoading');
+loader.style.display='flex';
+}
+if(product) product._imgFailed = true;
+}
+};
+img.src = finalUrl;
+}
 /* ============================================================
-   IMAGE RANK (sıralama için)
+IMAGE RANK (sıralama için)
 ============================================================ */
 function imageRank(p){
-  if(p._imgFailed) return 2;
-  if(hasValidImageUrl(p)) return 0;
-  return 1;
+if(p._imgFailed) return 2;
+if(hasValidImageUrl(p)) return 0;
+return 1;
 }
-
 /* ============================================================
-   OTHER HELPERS
+OTHER HELPERS
 ============================================================ */
 function predictCategory(title){
-  var s = String(title||'').toLowerCase();
-  for(var cat in categoryKeywords){
-    if(!categoryKeywords.hasOwnProperty(cat)) continue;
-    var ks = categoryKeywords[cat];
-    for(var i=0;i<ks.length;i++){ if(s.indexOf(ks[i])>-1) return cat; }
-  }
-  return '__OTHER__';
+var s = String(title||'').toLowerCase();
+for(var cat in categoryKeywords){
+if(!categoryKeywords.hasOwnProperty(cat)) continue;
+var ks = categoryKeywords[cat];
+for(var i=0;i<ks.length;i++){ if(s.indexOf(ks[i])>-1) return cat; }
+}
+return '__OTHER__';
 }
 function catLabel(cat){
-  if(cat==='all') return t('allCategories');
-  if(cat==='__OTHER__') return t('otherCategory');
-  return cat;
+if(cat==='all') return t('allCategories');
+if(cat==='__OTHER__') return t('otherCategory');
+return cat;
 }
 function extractPrice(v){
-  if(v===null||v===undefined) return 0;
-  var m = String(v).replace(/\s/g,'').match(/[\d.,]+/);
-  if(!m) return 0;
-  var s = m[0];
-  if(s.indexOf(',')>-1 && s.indexOf('.')>-1){ s = s.replace(/\./g,'').replace(',','.'); }
-  else { s = s.replace(/,/g,''); }
-  var n = parseFloat(s); return isNaN(n)?0:n;
+if(v===null||v===undefined) return 0;
+var m = String(v).replace(/\s/g,'').match(/[\d.,]+/);
+if(!m) return 0;
+var s = m[0];
+if(s.indexOf(',')>-1 && s.indexOf('.')>-1){ s = s.replace(/\./g,'').replace(',','.'); }
+else { s = s.replace(/,/g,''); }
+var n = parseFloat(s); return isNaN(n)?0:n;
 }
 function extractDiscount(v){
-  if(v===null||v===undefined) return 0;
-  var m = String(v).match(/\d+/); return m?parseInt(m[0],10):0;
+if(v===null||v===undefined) return 0;
+var m = String(v).match(/\d+/); return m?parseInt(m[0],10):0;
 }
 function copyTextSafe(text, okMsg){
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text).then(function(){ showToast(okMsg); }).catch(function(){ fallbackCopy(text,okMsg); });
-  } else { fallbackCopy(text,okMsg); }
+if(navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(function(){ showToast(okMsg); }).catch(function(){ fallbackCopy(text,okMsg); });
+} else { fallbackCopy(text,okMsg); }
 }
 function fallbackCopy(text, okMsg){
-  try{
-    var ta=document.createElement('textarea');
-    ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
-    document.body.appendChild(ta); ta.focus(); ta.select();
-    document.execCommand('copy'); document.body.removeChild(ta);
-    showToast(okMsg);
-  }catch(e){ showToast(t('copyFailed')); }
+try{
+var ta=document.createElement('textarea');
+ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+document.body.appendChild(ta); ta.focus(); ta.select();
+document.execCommand('copy'); document.body.removeChild(ta);
+showToast(okMsg);
+}catch(e){ showToast(t('copyFailed')); }
 }
 function escapeHtml(s){
-  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
-
 /* ============================================================
-   KODULAR BRIDGE
+🔌 KODULAR BRIDGE — Productora ile AYNI
+window.AppInventor kontrolü ile tarayıcıda hata vermez
 ============================================================ */
 function sendToApp(value){
-  try{
-    if(window.AppInventor && typeof window.AppInventor.setWebViewString === 'function'){
-      window.AppInventor.setWebViewString(value);
-    }
-  }catch(e){}
+try{
+if(window.AppInventor && typeof window.AppInventor.setWebViewString === 'function'){
+window.AppInventor.setWebViewString(value);
 }
-
+}catch(e){}
+}
 /* ============================================================
-   MODALS
+MODALS
 ============================================================ */
 function openModal(id){
-  var m=$(id); if(!m) return;
-  if(id==='categories-modal') renderCategoriesModal();
-  m.classList.add('show');
-  document.body.style.overflow='hidden';
+var m=$(id); if(!m) return;
+if(id==='categories-modal') renderCategoriesModal();
+m.classList.add('show');
+document.body.style.overflow='hidden';
 }
 function closeModal(id){
-  var m=$(id); if(!m) return;
-  m.classList.remove('show');
-  var anyOpen = document.querySelector('.modal-overlay.show');
-  if(!anyOpen) document.body.style.overflow='';
+var m=$(id); if(!m) return;
+m.classList.remove('show');
+var anyOpen = document.querySelector('.modal-overlay.show');
+if(!anyOpen) document.body.style.overflow='';
 }
 function closeAllModals(){
-  var list=document.querySelectorAll('.modal-overlay.show');
-  for(var i=0;i<list.length;i++) list[i].classList.remove('show');
-  document.body.style.overflow='';
+var list=document.querySelectorAll('.modal-overlay.show');
+for(var i=0;i<list.length;i++) list[i].classList.remove('show');
+document.body.style.overflow='';
 }
 function openCategoriesModal(){ openModal('categories-modal'); }
-
 /* ============================================================
-   THEME
+THEME
 ============================================================ */
 function applyTheme(theme){
-  currentTheme = (theme==='light')?'light':'dark';
-  document.documentElement.setAttribute('data-theme', currentTheme);
-  localStorage.setItem('theme', currentTheme);
-  var meta=document.querySelector('meta[name="theme-color"]');
-  if(meta) meta.setAttribute('content', currentTheme==='dark'?'#121212':'#f5f6fa');
-  var cb=$('theme-toggle'); if(cb) cb.checked = (currentTheme==='light');
-  updateThemeLabel();
+currentTheme = (theme==='light')?'light':'dark';
+document.documentElement.setAttribute('data-theme', currentTheme);
+localStorage.setItem('theme', currentTheme);
+var meta=document.querySelector('meta[name="theme-color"]');
+if(meta) meta.setAttribute('content', currentTheme==='dark'?'#121212':'#f5f6fa');
+var cb=$('theme-toggle'); if(cb) cb.checked = (currentTheme==='light');
+updateThemeLabel();
 }
 function handleThemeToggle(cb){ applyTheme(cb.checked ? 'light' : 'dark'); }
 function updateThemeLabel(){
-  var ic=$('theme-icon'), lb=$('theme-label');
-  if(ic) ic.className = (currentTheme==='dark') ? 'fas fa-moon' : 'fas fa-sun';
-  if(lb) lb.textContent = (currentTheme==='dark') ? t('darkMode') : t('lightMode');
+var ic=$('theme-icon'), lb=$('theme-label');
+if(ic) ic.className = (currentTheme==='dark') ? 'fas fa-moon' : 'fas fa-sun';
+if(lb) lb.textContent = (currentTheme==='dark') ? t('darkMode') : t('lightMode');
 }
-
 /* ============================================================
-   OPEN MODE
+🔌 OPEN MODE — Productora ile AYNI MANTIK
+Şalter AÇIK  = openInApp=true  → "Open in App"  → URL'yi Kodular'a gönder
+Şalter KAPALI = openInApp=false → "Open in Media" → dış tarayıcıda aç
 ============================================================ */
 function handleOpenModeToggle(cb){
-  openInMedia = !!cb.checked;
-  localStorage.setItem('openInMedia', openInMedia ? 'true' : 'false');
-  updateOpenModeLabel();
-  sendToApp(openInMedia ? 'webview_acik' : 'webview_kapali');
+openInApp = !!cb.checked;
+localStorage.setItem('openInApp', openInApp ? 'true' : 'false');
+updateOpenModeLabel();
+// Şalter değiştiğinde anlık bildirim gönder
+sendToApp(openInApp ? 'webview_acik' : 'webview_kapali');
 }
 function updateOpenModeLabel(){
-  var lb=$('open-mode-label'), ds=$('open-mode-desc'), ic=$('openmode-icon');
-  if(lb) lb.textContent = openInMedia ? t('openInMedia') : t('openInApp');
-  if(ds) ds.textContent = openInMedia ? t('openInMediaDesc') : t('openInAppDesc');
-  if(ic) ic.className = openInMedia ? 'fas fa-play-circle' : 'fas fa-mobile-alt';
-  var cb=$('open-in-media-toggle'); if(cb) cb.checked = openInMedia;
+var lb=$('open-mode-label'), ds=$('open-mode-desc'), ic=$('openmode-icon');
+if(openInApp){
+if(lb) lb.textContent = t('openInApp');
+if(ds) ds.textContent = t('openInAppDesc');
+if(ic) ic.className = 'fas fa-mobile-alt';
+} else {
+if(lb) lb.textContent = t('openInMedia');
+if(ds) ds.textContent = t('openInMediaDesc');
+if(ic) ic.className = 'fas fa-play-circle';
 }
-
+var cb=$('open-in-app-toggle'); if(cb) cb.checked = openInApp;
+}
 /* ============================================================
-   LANGUAGE
+LANGUAGE
 ============================================================ */
 function changeLanguage(lang){
-  if(!translations[lang]) lang='en';
-  currentLanguage = lang;
-  localStorage.setItem('language', lang);
-  document.documentElement.setAttribute('lang', lang);
-  document.documentElement.setAttribute('dir', lang==='ar'?'rtl':'ltr');
-  var sel=$('language-select'); if(sel) sel.value=lang;
-  updatePageLanguage();
-  renderCategoriesModal();
-  updateCategoryButton();
-  if(allProducts.length>0) refreshView();
+if(!translations[lang]) lang='en';
+currentLanguage = lang;
+localStorage.setItem('language', lang);
+document.documentElement.setAttribute('lang', lang);
+document.documentElement.setAttribute('dir', lang==='ar'?'rtl':'ltr');
+var sel=$('language-select'); if(sel) sel.value=lang;
+updatePageLanguage();
+renderCategoriesModal();
+updateCategoryButton();
+if(allProducts.length>0) refreshView();
 }
 function updatePageLanguage(){
-  var nodes=document.querySelectorAll('[data-translate]');
-  for(var i=0;i<nodes.length;i++){
-    var el=nodes[i], key=el.getAttribute('data-translate');
-    if(el.id==='current-category-label' && currentCategory!=='all') continue;
-    var L=translations[currentLanguage]||translations.en;
-    if(L[key]===undefined) continue;
-    var txt=L[key];
-    if(key==='favoritesCount') txt=txt.replace('{count}', favorites.length);
-    if(el.tagName==='INPUT') el.placeholder=txt; else el.textContent=txt;
-  }
-  updateThemeLabel();
-  updateOpenModeLabel();
-  updateFavoritesUI();
-  var pc=$('privacy-content'), tc=$('terms-content');
-  if(pc) pc.innerHTML = t('privacyContent');
-  if(tc) tc.innerHTML = t('termsContent');
+var nodes=document.querySelectorAll('[data-translate]');
+for(var i=0;i<nodes.length;i++){
+var el=nodes[i], key=el.getAttribute('data-translate');
+if(el.id==='current-category-label' && currentCategory!=='all') continue;
+var L=translations[currentLanguage]||translations.en;
+if(L[key]===undefined) continue;
+var txt=L[key];
+if(key==='favoritesCount') txt=txt.replace('{count}', favorites.length);
+if(el.tagName==='INPUT') el.placeholder=txt; else el.textContent=txt;
 }
-
+updateThemeLabel();
+updateOpenModeLabel();
+updateFavoritesUI();
+var pc=$('privacy-content'), tc=$('terms-content');
+if(pc) pc.innerHTML = t('privacyContent');
+if(tc) tc.innerHTML = t('termsContent');
+}
 /* ============================================================
-   CATEGORIES
+CATEGORIES
 ============================================================ */
 function renderCategoriesModal(){
-  var list=$('categories-modal-list'); if(!list) return;
-  var counts={};
-  for(var i=0;i<allProducts.length;i++){
-    var c=allProducts[i].category||'__OTHER__';
-    counts[c]=(counts[c]||0)+1;
-  }
-  categoryListCache = CATEGORY_ORDER.slice();
-  var html='';
-  for(var k=0;k<categoryListCache.length;k++){
-    var cat=categoryListCache[k];
-    var cnt = (cat==='all') ? allProducts.length : (counts[cat]||0);
-    var active = (currentFilter!=='favorites' && currentCategory===cat) ? ' active' : '';
-    var icon = (cat==='all')?'fa-th-large':(cat==='__OTHER__'?'fa-ellipsis-h':'fa-tag');
-    html += '<li class="category-modal-item'+active+'" onclick="selectCategoryByIndex('+k+')">'+
-            '<span class="category-name"><i class="fas '+icon+'"></i> '+escapeHtml(catLabel(cat))+'</span>'+
-            '<span class="category-count">'+cnt+'</span></li>';
-  }
-  list.innerHTML = html;
+var list=$('categories-modal-list'); if(!list) return;
+var counts={};
+for(var i=0;i<allProducts.length;i++){
+var c=allProducts[i].category||'__OTHER__';
+counts[c]=(counts[c]||0)+1;
+}
+categoryListCache = CATEGORY_ORDER.slice();
+var html='';
+for(var k=0;k<categoryListCache.length;k++){
+var cat=categoryListCache[k];
+var cnt = (cat==='all') ? allProducts.length : (counts[cat]||0);
+var active = (currentFilter!=='favorites' && currentCategory===cat) ? ' active' : '';
+var icon = (cat==='all')?'fa-th-large':(cat==='__OTHER__'?'fa-ellipsis-h':'fa-tag');
+html += '<li class="category-modal-item'+active+'" onclick="selectCategoryByIndex('+k+')">'+
+'<span class="category-name"><i class="fas '+icon+'"></i> '+escapeHtml(catLabel(cat))+'</span>'+
+'<span class="category-count">'+cnt+'</span></li>';
+}
+list.innerHTML = html;
 }
 function selectCategoryByIndex(idx){
-  var cat = categoryListCache[idx];
-  if(cat===undefined) return;
-  currentCategory = cat;
-  currentFilter = 'all';
-  var fm=$('favorites-management'); if(fm) fm.classList.remove('show');
-  setActiveCategoryButton('all-categories-btn');
-  updateCategoryButton();
-  closeModal('categories-modal');
-  refreshView();
-  window.scrollTo({top:0,behavior:'smooth'});
+var cat = categoryListCache[idx];
+if(cat===undefined) return;
+currentCategory = cat;
+currentFilter = 'all';
+var fm=$('favorites-management'); if(fm) fm.classList.remove('show');
+setActiveCategoryButton('all-categories-btn');
+updateCategoryButton();
+closeModal('categories-modal');
+refreshView();
+window.scrollTo({top:0,behavior:'smooth'});
 }
 function updateCategoryButton(){
-  var lbl=$('current-category-label'), cnt=$('all-categories-count');
-  if(lbl) lbl.textContent = catLabel(currentCategory);
-  if(cnt){
-    var n;
-    if(currentCategory==='all') n=allProducts.length;
-    else { n=0; for(var i=0;i<allProducts.length;i++){ if((allProducts[i].category||'__OTHER__')===currentCategory) n++; } }
-    cnt.textContent=n;
-  }
+var lbl=$('current-category-label'), cnt=$('all-categories-count');
+if(lbl) lbl.textContent = catLabel(currentCategory);
+if(cnt){
+var n;
+if(currentCategory==='all') n=allProducts.length;
+else { n=0; for(var i=0;i<allProducts.length;i++){ if((allProducts[i].category||'__OTHER__')===currentCategory) n++; } }
+cnt.textContent=n;
+}
 }
 function setActiveCategoryButton(id){
-  var btns=document.querySelectorAll('.category-btn');
-  for(var i=0;i<btns.length;i++) btns[i].classList.remove('active');
-  var b=$(id); if(b) b.classList.add('active');
+var btns=document.querySelectorAll('.category-btn');
+for(var i=0;i<btns.length;i++) btns[i].classList.remove('active');
+var b=$(id); if(b) b.classList.add('active');
 }
 function showFavorites(){
-  currentFilter='favorites';
-  setActiveCategoryButton('favorites-filter-btn');
-  var fm=$('favorites-management'); if(fm) fm.classList.add('show');
-  refreshView();
-  window.scrollTo({top:0,behavior:'smooth'});
+currentFilter='favorites';
+setActiveCategoryButton('favorites-filter-btn');
+var fm=$('favorites-management'); if(fm) fm.classList.add('show');
+refreshView();
+window.scrollTo({top:0,behavior:'smooth'});
 }
-
 /* ============================================================
-   EXCEL LOAD
+EXCEL LOAD
 ============================================================ */
 function loadExcelFile(){
-  fetch(EXCEL_FILE_URL).then(function(r){
-    if(!r.ok) throw new Error('file not found');
-    return r.arrayBuffer();
-  }).then(function(buf){
-    var wb = XLSX.read(new Uint8Array(buf), {type:'array'});
-    var sheet = wb.Sheets[wb.SheetNames[0]];
-    var rows = XLSX.utils.sheet_to_json(sheet, {defval:''});
-    if(!rows.length) throw new Error('empty');
-
-    var tmp=[];
-    for(var i=0;i<rows.length;i++){
-      var it=rows[i];
-      var title = it['Product Desc'] || it['title'] || 'Product';
-      var p = {
-        id: String(it['ProductId'] || ('p'+i)),
-        title: String(title),
-        image: cleanImageUrl(it['Image Url'] || it['image'] || ''),
-        video: String(it['Video Url'] || ''),
-        originalPrice: String(it['Origin Price'] || ''),
-        discountPrice: String(it['Discount Price'] || ''),
-        discount: String(it['Discount'] || ''),
-        currency: String(it['Currency'] || ''),
-        code: String(it['Code Name'] || ''),
-        codeValue: String(it['Code Value'] || ''),
-        codeStart: String(it['Code Start Time'] || ''),
-        codeEnd: String(it['Code End Time'] || ''),
-        codeQuantity: String(it['Code Quantity'] || ''),
-        codeMinSpend: String(it['Code Minimum Spend'] || ''),
-        link: String(it['Promotion Url'] || '#'),
-        rating: String(it['Positive Feedback'] || '0'),
-        sales: String(it['Sales180Day'] || '0'),
-        directCommission: String(it['Direct linking commission rate (%)'] || ''),
-        indirectCommission: String(it['Indirect linking commission rate (%)'] || ''),
-        category: String(it['Category'] || '').trim(),
-        _imgFailed:false
-      };
-      if(!p.category) p.category = predictCategory(p.title);
-      if(!p.discountPrice) p.discountPrice = p.originalPrice || '—';
-      if(!p.originalPrice) p.originalPrice='';
-      if(!p.discount) p.discount='';
-      tmp.push(p);
-    }
-
-    var good = shuffleArray(tmp.filter(function(p){ return hasValidImageUrl(p); }));
-    var bad  = shuffleArray(tmp.filter(function(p){ return !hasValidImageUrl(p); }));
-    allProducts = good.concat(bad);
-
-    console.log('Loaded '+allProducts.length+' products | with image: '+good.length+' | without: '+bad.length);
-    processProducts();
-  }).catch(function(err){
-    console.error('Excel load error:', err);
-    var s=$('status-info'), h=$('home-page-btn-container');
-    if(s) s.style.display='none';
-    if(h) h.style.display='block';
-  });
+fetch(EXCEL_FILE_URL).then(function(r){
+if(!r.ok) throw new Error('file not found');
+return r.arrayBuffer();
+}).then(function(buf){
+var wb = XLSX.read(new Uint8Array(buf), {type:'array'});
+var sheet = wb.Sheets[wb.SheetNames[0]];
+var rows = XLSX.utils.sheet_to_json(sheet, {defval:''});
+if(!rows.length) throw new Error('empty');
+var tmp=[];
+for(var i=0;i<rows.length;i++){
+var it=rows[i];
+var title = it['Product Desc'] || it['title'] || 'Product';
+var p = {
+id: String(it['ProductId'] || ('p'+i)),
+title: String(title),
+image: cleanImageUrl(it['Image Url'] || it['image'] || ''),
+video: String(it['Video Url'] || ''),
+originalPrice: String(it['Origin Price'] || ''),
+discountPrice: String(it['Discount Price'] || ''),
+discount: String(it['Discount'] || ''),
+currency: String(it['Currency'] || ''),
+code: String(it['Code Name'] || ''),
+codeValue: String(it['Code Value'] || ''),
+codeStart: String(it['Code Start Time'] || ''),
+codeEnd: String(it['Code End Time'] || ''),
+codeQuantity: String(it['Code Quantity'] || ''),
+codeMinSpend: String(it['Code Minimum Spend'] || ''),
+link: String(it['Promotion Url'] || '#'),
+rating: String(it['Positive Feedback'] || '0'),
+sales: String(it['Sales180Day'] || '0'),
+directCommission: String(it['Direct linking commission rate (%)'] || ''),
+indirectCommission: String(it['Indirect linking commission rate (%)'] || ''),
+category: String(it['Category'] || '').trim(),
+_imgFailed:false
+};
+if(!p.category) p.category = predictCategory(p.title);
+if(!p.discountPrice) p.discountPrice = p.originalPrice || '—';
+if(!p.originalPrice) p.originalPrice='';
+if(!p.discount) p.discount='';
+tmp.push(p);
+}
+var good = shuffleArray(tmp.filter(function(p){ return hasValidImageUrl(p); }));
+var bad  = shuffleArray(tmp.filter(function(p){ return !hasValidImageUrl(p); }));
+allProducts = good.concat(bad);
+console.log('Loaded '+allProducts.length+' products | with image: '+good.length+' | without: '+bad.length);
+processProducts();
+}).catch(function(err){
+console.error('Excel load error:', err);
+var s=$('status-info'), h=$('home-page-btn-container');
+if(s) s.style.display='none';
+if(h) h.style.display='block';
+});
 }
 function processProducts(){
-  var s=$('status-info'), h=$('home-page-btn-container'), m=$('main-content');
-  if(!allProducts.length){
-    if(s) s.style.display='none';
-    if(h) h.style.display='block';
-    return;
-  }
-  if(s) s.style.display='none';
-  if(h) h.style.display='none';
-  if(m) m.style.display='block';
-  updateCategoryButton();
-  updateFavoritesUI();
-  renderCategoriesModal();
-  refreshView();
+var s=$('status-info'), h=$('home-page-btn-container'), m=$('main-content');
+if(!allProducts.length){
+if(s) s.style.display='none';
+if(h) h.style.display='block';
+return;
 }
-
+if(s) s.style.display='none';
+if(h) h.style.display='none';
+if(m) m.style.display='block';
+updateCategoryButton();
+updateFavoritesUI();
+renderCategoriesModal();
+refreshView();
+}
 /* ============================================================
-   FILTER / SORT / RENDER
+FILTER / SORT / RENDER
 ============================================================ */
 function refreshView(){
-  var base = allProducts.slice();
-  if(currentFilter==='favorites'){
-    base = base.filter(function(p){ return favorites.indexOf(p.id)>-1; });
-    var fm=$('favorites-management'); if(fm) fm.classList.add('show');
-    if(base.length===0){
-      var g=$('products'); if(g){ g.innerHTML=''; g.style.display='none'; }
-      var nf=$('no-favorites'); if(nf) nf.style.display='block';
-      var er=$('end-of-results'); if(er) er.style.display='none';
-      var li=$('loading-indicator'); if(li) li.style.display='none';
-      filteredProducts=[]; currentDisplayedCount=0;
-      return;
-    }
-  } else {
-    if(currentCategory!=='all'){
-      base = base.filter(function(p){ return (p.category||'__OTHER__')===currentCategory; });
-    }
-    var fm2=$('favorites-management'); if(fm2) fm2.classList.remove('show');
-  }
-  filteredProducts = applySorting(base);
-  currentDisplayedCount = 0;
-  var g2=$('products'); if(g2){ g2.innerHTML=''; g2.style.display='grid'; }
-  var nf2=$('no-favorites'); if(nf2) nf2.style.display='none';
-  loadMoreProducts();
+var base = allProducts.slice();
+if(currentFilter==='favorites'){
+base = base.filter(function(p){ return favorites.indexOf(p.id)>-1; });
+var fm=$('favorites-management'); if(fm) fm.classList.add('show');
+if(base.length===0){
+var g=$('products'); if(g){ g.innerHTML=''; g.style.display='none'; }
+var nf=$('no-favorites'); if(nf) nf.style.display='block';
+var er=$('end-of-results'); if(er) er.style.display='none';
+var li=$('loading-indicator'); if(li) li.style.display='none';
+filteredProducts=[]; currentDisplayedCount=0;
+return;
+}
+} else {
+if(currentCategory!=='all'){
+base = base.filter(function(p){ return (p.category||'__OTHER__')===currentCategory; });
+}
+var fm2=$('favorites-management'); if(fm2) fm2.classList.remove('show');
+}
+filteredProducts = applySorting(base);
+currentDisplayedCount = 0;
+var g2=$('products'); if(g2){ g2.innerHTML=''; g2.style.display='grid'; }
+var nf2=$('no-favorites'); if(nf2) nf2.style.display='none';
+loadMoreProducts();
 }
 function applySorting(arr){
-  var out=arr.slice();
-  if(currentSort==='price-low') out.sort(function(a,b){ return extractPrice(a.discountPrice)-extractPrice(b.discountPrice); });
-  else if(currentSort==='price-high') out.sort(function(a,b){ return extractPrice(b.discountPrice)-extractPrice(a.discountPrice); });
-  else if(currentSort==='discount') out.sort(function(a,b){ return extractDiscount(b.discount)-extractDiscount(a.discount); });
-  else if(currentSort==='rating') out.sort(function(a,b){ return (parseFloat(b.rating)||0)-(parseFloat(a.rating)||0); });
-  else out = shuffleArray(out);
-  var r0=[],r1=[],r2=[];
-  for(var i=0;i<out.length;i++){
-    var r=imageRank(out[i]);
-    if(r===0) r0.push(out[i]); else if(r===1) r1.push(out[i]); else r2.push(out[i]);
-  }
-  return r0.concat(r1).concat(r2);
+var out=arr.slice();
+if(currentSort==='price-low') out.sort(function(a,b){ return extractPrice(a.discountPrice)-extractPrice(b.discountPrice); });
+else if(currentSort==='price-high') out.sort(function(a,b){ return extractPrice(b.discountPrice)-extractPrice(a.discountPrice); });
+else if(currentSort==='discount') out.sort(function(a,b){ return extractDiscount(b.discount)-extractDiscount(a.discount); });
+else if(currentSort==='rating') out.sort(function(a,b){ return (parseFloat(b.rating)||0)-(parseFloat(a.rating)||0); });
+else out = shuffleArray(out);
+var r0=[],r1=[],r2=[];
+for(var i=0;i<out.length;i++){
+var r=imageRank(out[i]);
+if(r===0) r0.push(out[i]); else if(r===1) r1.push(out[i]); else r2.push(out[i]);
+}
+return r0.concat(r1).concat(r2);
 }
 function handleSortChange(sel){
-  currentSort = sel.value;
-  refreshView();
+currentSort = sel.value;
+refreshView();
 }
 function loadMoreProducts(){
-  if(isLoading) return;
-  var start=currentDisplayedCount;
-  var end=Math.min(start+productsPerPage, filteredProducts.length);
-  var li=$('loading-indicator'), er=$('end-of-results');
-  if(start>=filteredProducts.length){
-    if(er) er.style.display = filteredProducts.length? 'block':'none';
-    if(li) li.style.display='none';
-    return;
-  }
-  isLoading=true;
-  if(li) li.style.display='block';
-  if(er) er.style.display='none';
-  setTimeout(function(){
-    renderProducts(filteredProducts.slice(start,end));
-    currentDisplayedCount=end;
-    isLoading=false;
-    var li2=$('loading-indicator'); if(li2) li2.style.display='none';
-    var er2=$('end-of-results'); if(er2) er2.style.display = (currentDisplayedCount>=filteredProducts.length)?'block':'none';
-  },120);
+if(isLoading) return;
+var start=currentDisplayedCount;
+var end=Math.min(start+productsPerPage, filteredProducts.length);
+var li=$('loading-indicator'), er=$('end-of-results');
+if(start>=filteredProducts.length){
+if(er) er.style.display = filteredProducts.length? 'block':'none';
+if(li) li.style.display='none';
+return;
+}
+isLoading=true;
+if(li) li.style.display='block';
+if(er) er.style.display='none';
+setTimeout(function(){
+renderProducts(filteredProducts.slice(start,end));
+currentDisplayedCount=end;
+isLoading=false;
+var li2=$('loading-indicator'); if(li2) li2.style.display='none';
+var er2=$('end-of-results'); if(er2) er2.style.display = (currentDisplayedCount>=filteredProducts.length)?'block':'none';
+},120);
 }
 function handleScroll(){
-  if(isLoading) return;
-  if(document.querySelector('.modal-overlay.show')) return;
-  var st=window.pageYOffset||document.documentElement.scrollTop;
-  if(st+window.innerHeight >= document.documentElement.scrollHeight-600) loadMoreProducts();
+if(isLoading) return;
+if(document.querySelector('.modal-overlay.show')) return;
+var st=window.pageYOffset||document.documentElement.scrollTop;
+if(st+window.innerHeight >= document.documentElement.scrollHeight-600) loadMoreProducts();
 }
-
 function renderProducts(items){
-  var grid=$('products'); if(!grid) return;
-  if(!items.length && currentDisplayedCount===0){
-    grid.innerHTML='<p style="grid-column:1/-1;text-align:center;padding:40px">'+escapeHtml(t('noProductsFound'))+'</p>';
-    return;
-  }
-  grid.style.display='grid';
-  for(var i=0;i<items.length;i++){ grid.appendChild(buildCard(items[i])); }
+var grid=$('products'); if(!grid) return;
+if(!items.length && currentDisplayedCount===0){
+grid.innerHTML='<p style="grid-column:1/-1;text-align:center;padding:40px">'+escapeHtml(t('noProductsFound'))+'</p>';
+return;
 }
-
+grid.style.display='grid';
+for(var i=0;i<items.length;i++){ grid.appendChild(buildCard(items[i])); }
+}
 function buildCard(product){
-  var card=document.createElement('div');
-  card.className='product-card';
-  var uid='im'+(++imgCounter);
-  var safeImg = safeImageUrl(product.image);
-  var hasImg = safeImg !== '' && !product._imgFailed;
-  var isFav=favorites.indexOf(product.id)>-1;
-
-  card.innerHTML =
-    '<div class="product-image-container">'+
-      '<div class="product-badge"></div>'+
-      '<div class="category-badge"></div>'+
-      (currentFilter==='favorites'?'<button class="remove-favorite-btn" type="button"><i class="fas fa-times"></i></button>':'')+
-      '<img class="product-image'+(hasImg?'':' hidden')+'" alt="">'+
-      '<div class="image-loader"'+(hasImg?' style="display:none"':'')+'>'+
-        '<div class="image-spinner"></div><div class="image-loader-text">'+escapeHtml(t('imageLoading'))+'</div>'+
-      '</div>'+
-    '</div>'+
-    '<div class="product-info">'+
-      '<h3 class="product-title"></h3>'+
-      '<div class="product-price"><span class="current-price"></span><span class="original-price"></span><span class="discount"></span></div>'+
-      (product.code?'<div class="product-code"><span class="code-label">'+escapeHtml(t('discountCode'))+'</span><span class="code-value"></span></div>':'')+
-      '<div class="product-actions">'+
-        '<a href="#" class="buy-btn"><i class="fas fa-shopping-cart"></i> <span>'+escapeHtml(t('buyNow'))+'</span></a>'+
-        '<button class="wishlist-btn'+(isFav?' active':'')+'" type="button"><i class="'+(isFav?'fas':'far')+' fa-heart"></i></button>'+
-        '<button class="share-btn" type="button"><i class="fas fa-share-alt"></i></button>'+
-      '</div>'+
-    '</div>';
-
-  card.querySelector('.product-badge').textContent = product.discount||'';
-  card.querySelector('.category-badge').textContent = catLabel(product.category||'__OTHER__');
-  card.querySelector('.product-title').textContent = product.title;
-  card.querySelector('.current-price').textContent = product.discountPrice||'';
-  card.querySelector('.original-price').textContent = product.originalPrice||'';
-  card.querySelector('.discount').textContent = product.discount||'';
-  if(product.code) card.querySelector('.code-value').textContent = product.code;
-
-  var img=card.querySelector('.product-image');
-  var loader=card.querySelector('.image-loader');
-  img.id=uid;
-  
-  // 🔄 RETRY MECHANISM ile resim yükle
-  if(hasImg){
-    loadImageWithRetry(img, safeImg, loader, 0, product);
-  } else {
-    // URL yok - sonsuz spinner
-    loader.style.display='flex';
-  }
-
-  card.querySelector('.product-image-container').addEventListener('click',function(e){
-    if(e.target.closest('.remove-favorite-btn')) return;
-    openProductLink(product.link);
-  });
-  card.querySelector('.product-title').addEventListener('click',function(){ this.classList.toggle('expanded'); });
-  card.querySelector('.buy-btn').addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); openProductLink(product.link); });
-  var wf=card.querySelector('.wishlist-btn');
-  wf.addEventListener('click',function(e){ e.stopPropagation(); toggleFavorite(product.id, wf); });
-  card.querySelector('.share-btn').addEventListener('click',function(e){ e.stopPropagation(); shareProduct(product); });
-  if(product.code){
-    card.querySelector('.code-value').addEventListener('click',function(e){ e.stopPropagation(); copyTextSafe(product.code, t('codeCopied')+': '+product.code); });
-  }
-  var rm=card.querySelector('.remove-favorite-btn');
-  if(rm) rm.addEventListener('click',function(e){ e.stopPropagation(); removeFavorite(product.id); });
-
-  return card;
+var card=document.createElement('div');
+card.className='product-card';
+var uid='im'+(++imgCounter);
+var safeImg = safeImageUrl(product.image);
+var hasImg = safeImg !== '' && !product._imgFailed;
+var isFav=favorites.indexOf(product.id)>-1;
+card.innerHTML =
+'<div class="product-image-container">'+
+'<div class="product-badge"></div>'+
+'<div class="category-badge"></div>'+
+(currentFilter==='favorites'?'<button class="remove-favorite-btn" type="button"><i class="fas fa-times"></i></button>':'')+
+'<img class="product-image'+(hasImg?'':' hidden')+'" alt="">'+
+'<div class="image-loader"'+(hasImg?' style="display:none"':'')+'>'+
+'<div class="image-spinner"></div><div class="image-loader-text">'+escapeHtml(t('imageLoading'))+'</div>'+
+'</div>'+
+'</div>'+
+'<div class="product-info">'+
+'<h3 class="product-title"></h3>'+
+'<div class="product-price"><span class="current-price"></span><span class="original-price"></span><span class="discount"></span></div>'+
+(product.code?'<div class="product-code"><span class="code-label">'+escapeHtml(t('discountCode'))+'</span><span class="code-value"></span></div>':'')+
+'<div class="product-actions">'+
+'<a href="#" class="buy-btn"><i class="fas fa-shopping-cart"></i> <span>'+escapeHtml(t('buyNow'))+'</span></a>'+
+'<button class="wishlist-btn'+(isFav?' active':'')+'" type="button"><i class="'+(isFav?'fas':'far')+' fa-heart"></i></button>'+
+'<button class="share-btn" type="button"><i class="fas fa-share-alt"></i></button>'+
+'</div>'+
+'</div>';
+card.querySelector('.product-badge').textContent = product.discount||'';
+card.querySelector('.category-badge').textContent = catLabel(product.category||'__OTHER__');
+card.querySelector('.product-title').textContent = product.title;
+card.querySelector('.current-price').textContent = product.discountPrice||'';
+card.querySelector('.original-price').textContent = product.originalPrice||'';
+card.querySelector('.discount').textContent = product.discount||'';
+if(product.code) card.querySelector('.code-value').textContent = product.code;
+var img=card.querySelector('.product-image');
+var loader=card.querySelector('.image-loader');
+img.id=uid;
+// 🔄 RETRY MECHANISM ile resim yükle
+if(hasImg){
+loadImageWithRetry(img, safeImg, loader, 0, product);
+} else {
+// URL yok - sonsuz spinner
+loader.style.display='flex';
 }
-
+card.querySelector('.product-image-container').addEventListener('click',function(e){
+if(e.target.closest('.remove-favorite-btn')) return;
+openProductLink(product.link);
+});
+card.querySelector('.product-title').addEventListener('click',function(){ this.classList.toggle('expanded'); });
+card.querySelector('.buy-btn').addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); openProductLink(product.link); });
+var wf=card.querySelector('.wishlist-btn');
+wf.addEventListener('click',function(e){ e.stopPropagation(); toggleFavorite(product.id, wf); });
+card.querySelector('.share-btn').addEventListener('click',function(e){ e.stopPropagation(); shareProduct(product); });
+if(product.code){
+card.querySelector('.code-value').addEventListener('click',function(e){ e.stopPropagation(); copyTextSafe(product.code, t('codeCopied')+': '+product.code); });
+}
+var rm=card.querySelector('.remove-favorite-btn');
+if(rm) rm.addEventListener('click',function(e){ e.stopPropagation(); removeFavorite(product.id); });
+return card;
+}
 /* ============================================================
-   LINK OPEN
+🔗 LINK OPEN — Productora ile AYNI MANTIK
+Şalter KAPALI (openInApp=false) → window.open ile DIŞ TARAYICI
+Şalter AÇIK  (openInApp=true)  → sendToApp(url) ile KODULAR'a
+   (Kodular bloğu "http ile başlar" → GoToURL ile uygulama içi açar)
 ============================================================ */
 function openProductLink(url){
-  if(!url || url==='#') return;
-  if(openInMedia){
-    var w=window.open(url,'_blank');
-    if(!w) window.location.href=url;
-    return;
-  }
-  var m = url.match(/\/(\d+)\.html/) || url.match(/item\/(\d+)/) || url.match(/(\d{9,})/);
-  if(m && m[1]){
-    var pid=m[1];
-    var intent='intent://product/'+pid+'#Intent;scheme=aliexpress;package=com.alibaba.aliexpressmobile;S.browser_fallback_url='+encodeURIComponent(url)+';end';
-    var done=false;
-    var timer=setTimeout(function(){ if(!done){ done=true; var w=window.open(url,'_blank'); if(!w) window.location.href=url; } },1400);
-    try{ window.location.href=intent; }catch(e){ clearTimeout(timer); window.open(url,'_blank'); }
-  } else {
-    var w2=window.open(url,'_blank'); if(!w2) window.location.href=url;
-  }
+if(!url || url==='#') return;
+if(openInApp){
+// Şalter AÇIK: URL'yi Kodular'a gönder, bloklar GoToURL ile açsın
+sendToApp(url);
+} else {
+// Şalter KAPALI: Dış tarayıcıda aç
+var w=window.open(url,'_blank');
+if(!w) window.location.href=url;
 }
-
+}
 /* ============================================================
-   FAVORITES
+FAVORITES
 ============================================================ */
 function toggleFavorite(id, btn){
-  var i=favorites.indexOf(id);
-  if(i===-1){
-    favorites.push(id); showToast(t('addedToFavorites'));
-    if(btn){ btn.classList.add('active'); btn.innerHTML='<i class="fas fa-heart"></i>'; }
-  } else {
-    favorites.splice(i,1); showToast(t('removedFromFavorites'));
-    if(btn){ btn.classList.remove('active'); btn.innerHTML='<i class="far fa-heart"></i>'; }
-  }
-  localStorage.setItem('favorites', JSON.stringify(favorites));
-  updateFavoritesUI();
-  if(currentFilter==='favorites') refreshView();
+var i=favorites.indexOf(id);
+if(i===-1){
+favorites.push(id); showToast(t('addedToFavorites'));
+if(btn){ btn.classList.add('active'); btn.innerHTML='<i class="fas fa-heart"></i>'; }
+} else {
+favorites.splice(i,1); showToast(t('removedFromFavorites'));
+if(btn){ btn.classList.remove('active'); btn.innerHTML='<i class="far fa-heart"></i>'; }
+}
+localStorage.setItem('favorites', JSON.stringify(favorites));
+updateFavoritesUI();
+if(currentFilter==='favorites') refreshView();
 }
 function removeFavorite(id){
-  var i=favorites.indexOf(id);
-  if(i>-1){
-    favorites.splice(i,1);
-    localStorage.setItem('favorites', JSON.stringify(favorites));
-    showToast(t('removedFromFavorites'));
-    updateFavoritesUI();
-    if(currentFilter==='favorites') refreshView();
-  }
+var i=favorites.indexOf(id);
+if(i>-1){
+favorites.splice(i,1);
+localStorage.setItem('favorites', JSON.stringify(favorites));
+showToast(t('removedFromFavorites'));
+updateFavoritesUI();
+if(currentFilter==='favorites') refreshView();
+}
 }
 function clearAllFavorites(){
-  closeModal('confirmation-modal');
-  if(!favorites.length){ showToast(t('noFavoritesTitle')); return; }
-  favorites=[];
-  localStorage.setItem('favorites','[]');
-  showToast(t('allFavoritesCleared'));
-  updateFavoritesUI();
-  if(currentFilter==='favorites') refreshView();
-  else {
-    var btns=document.querySelectorAll('.wishlist-btn');
-    for(var i=0;i<btns.length;i++){ btns[i].classList.remove('active'); btns[i].innerHTML='<i class="far fa-heart"></i>'; }
-  }
+closeModal('confirmation-modal');
+if(!favorites.length){ showToast(t('noFavoritesTitle')); return; }
+favorites=[];
+localStorage.setItem('favorites','[]');
+showToast(t('allFavoritesCleared'));
+updateFavoritesUI();
+if(currentFilter==='favorites') refreshView();
+else {
+var btns=document.querySelectorAll('.wishlist-btn');
+for(var i=0;i<btns.length;i++){ btns[i].classList.remove('active'); btns[i].innerHTML='<i class="far fa-heart"></i>'; }
+}
 }
 function updateFavoritesUI(){
-  var b=$('favorites-count-badge'); if(b) b.textContent=favorites.length;
-  var c=$('favorites-count'); if(c) c.textContent=t('favoritesCount').replace('{count}',favorites.length);
+var b=$('favorites-count-badge'); if(b) b.textContent=favorites.length;
+var c=$('favorites-count'); if(c) c.textContent=t('favoritesCount').replace('{count}',favorites.length);
 }
-
 /* ============================================================
-   SEARCH / SHARE / CONTACT
+SEARCH / SHARE / CONTACT
 ============================================================ */
 function performSearch(){
-  var inp=$('search-input'); if(!inp) return;
-  var term=inp.value.toLowerCase().trim();
-  if(!term){ refreshView(); return; }
-  currentFilter='all';
-  setActiveCategoryButton('all-categories-btn');
-  var res=allProducts.filter(function(p){
-    return p.title.toLowerCase().indexOf(term)>-1 || catLabel(p.category).toLowerCase().indexOf(term)>-1;
-  });
-  filteredProducts=applySorting(res);
-  currentDisplayedCount=0;
-  var g=$('products'); if(g){ g.innerHTML=''; g.style.display='grid'; }
-  var nf=$('no-favorites'); if(nf) nf.style.display='none';
-  var fm=$('favorites-management'); if(fm) fm.classList.remove('show');
-  loadMoreProducts();
+var inp=$('search-input'); if(!inp) return;
+var term=inp.value.toLowerCase().trim();
+if(!term){ refreshView(); return; }
+currentFilter='all';
+setActiveCategoryButton('all-categories-btn');
+var res=allProducts.filter(function(p){
+return p.title.toLowerCase().indexOf(term)>-1 || catLabel(p.category).toLowerCase().indexOf(term)>-1;
+});
+filteredProducts=applySorting(res);
+currentDisplayedCount=0;
+var g=$('products'); if(g){ g.innerHTML=''; g.style.display='grid'; }
+var nf=$('no-favorites'); if(nf) nf.style.display='none';
+var fm=$('favorites-management'); if(fm) fm.classList.remove('show');
+loadMoreProducts();
 }
 function shareProduct(p){
-  var txt=t('shareText')+(p.code?('\n'+t('discountCode')+' '+p.code):'');
-  if(navigator.share){
-    navigator.share({title:p.title,text:txt,url:p.link}).catch(function(){});
-  } else {
-    copyTextSafe(p.title+' - '+p.link+(p.code?('\n'+t('discountCode')+' '+p.code):''), t('linkCopied'));
-  }
+var txt=t('shareText')+(p.code?(' '+t('discountCode')+' '+p.code):'');
+if(navigator.share){
+navigator.share({title:p.title,text:txt,url:p.link}).catch(function(){});
+} else {
+copyTextSafe(p.title+' - '+p.link+(p.code?(' '+t('discountCode')+' '+p.code):''), t('linkCopied'));
+}
 }
 function copyEmail(e){ if(e) e.stopPropagation(); copyTextSafe(CONTACT_EMAIL, t('emailCopied')); }
 function rateApp(){ var w=window.open(PLAY_STORE_URL,'_blank'); if(!w) window.location.href=PLAY_STORE_URL; }
-
 /* ============================================================
-   INIT
+INIT
 ============================================================ */
 (function init(){
-  function boot(){
-    applyTheme(currentTheme);
-    var sel=$('language-select'); if(sel) sel.value=currentLanguage;
-    document.documentElement.setAttribute('lang',currentLanguage);
-    document.documentElement.setAttribute('dir',currentLanguage==='ar'?'rtl':'ltr');
-    updatePageLanguage();
-    updateOpenModeLabel();
-    sendToApp(openInMedia?'webview_acik':'webview_kapali');
-    updateFavoritesUI();
-    window.addEventListener('scroll', handleScroll);
-    document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeAllModals(); });
-    loadExcelFile();
-    console.log('INIT OK');
-  }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', boot);
-  else boot();
+function boot(){
+applyTheme(currentTheme);
+var sel=$('language-select'); if(sel) sel.value=currentLanguage;
+document.documentElement.setAttribute('lang',currentLanguage);
+document.documentElement.setAttribute('dir',currentLanguage==='ar'?'rtl':'ltr');
+updatePageLanguage();
+updateOpenModeLabel();
+// Açılışta mevcut durumu Kodular'a bildir
+sendToApp(openInApp?'webview_acik':'webview_kapali');
+updateFavoritesUI();
+window.addEventListener('scroll', handleScroll);
+document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeAllModals(); });
+loadExcelFile();
+console.log('INIT OK');
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', boot);
+else boot();
 })();
-
 /* ============================================================
-   GLOBAL EXPORTS
+GLOBAL EXPORTS
 ============================================================ */
 window.openModal=openModal; window.closeModal=closeModal; window.closeAllModals=closeAllModals;
 window.openCategoriesModal=openCategoriesModal; window.selectCategoryByIndex=selectCategoryByIndex;
